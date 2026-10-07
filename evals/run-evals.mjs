@@ -24,10 +24,12 @@ function claudeCommand() {
   return ['claude', []];
 }
 
-function runClaude(cwd, prompt, sessionId) {
+// isolated: sin settings ni skills de usuario, para que el caso no dependa del equipo que lo corre.
+function runClaude(cwd, prompt, sessionId, isolated) {
   const [bin, pre] = claudeCommand();
   const cli = [
     ...pre, '-p', prompt,
+    ...(isolated ? ['--setting-sources', 'project,local'] : []),
     '--plugin-dir', plugin,
     '--output-format', 'json',
     '--permission-mode', 'acceptEdits',
@@ -53,7 +55,8 @@ const summary = [`# ${label}`, '', `Plugin: \`${plugin}\``, `Fecha: ${new Date()
 for (const c of cases.filter(c => !only || only.some(o => c.id.startsWith(o)))) {
   const work = path.join(os.tmpdir(), 'ux-evals', label, c.id);
   fs.rmSync(work, { recursive: true, force: true });
-  fs.cpSync(path.join(here, 'fixtures', c.fixture), work, { recursive: true });
+  // Una fixture puede ser una lista: base + overlays, copiados en orden.
+  for (const f of [].concat(c.fixture)) fs.cpSync(path.join(here, 'fixtures', f), work, { recursive: true });
   const before = new Set(tree(work));
   const out = path.join(outRoot, c.id);
   fs.mkdirSync(out, { recursive: true });
@@ -63,7 +66,7 @@ for (const c of cases.filter(c => !only || only.some(o => c.id.startsWith(o)))) 
   let sessionId, cost = 0, turns = 0, error = false, denials = 0;
   for (const [i, p] of prompts.entries()) {
     console.log(`[${c.id}] turno ${i + 1}/${prompts.length}`);
-    const res = runClaude(work, p, sessionId);
+    const res = runClaude(work, p, sessionId, c.isolated);
     fs.writeFileSync(path.join(out, `turn-${i + 1}.json`), JSON.stringify(res, null, 2));
     sessionId = res.session_id ?? sessionId;
     cost += res.total_cost_usd ?? 0;

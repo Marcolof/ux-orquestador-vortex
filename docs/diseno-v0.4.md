@@ -65,27 +65,42 @@ Hoy cada invocación lee SKILL.md + `principles.md` + `workspace-architecture.md
 
 Hechos verificados (docs oficiales de skills): el modelo sólo ve nombre + `description` + `when_to_use`, truncados a 1.536 caracteres; `disable-model-invocation: true` saca la skill del listado; `user-invocable: false` la oculta del menú `/` pero el modelo la ve; las skills de plugin se nombran `plugin:skill`; `${CLAUDE_PLUGIN_ROOT}` y `${CLAUDE_SKILL_DIR}` se sustituyen en el contenido.
 
-Resolución en 4 capas:
+### Principio: diseñado para cualquier persona
 
-1. **Preferencia persistida** en `project.yaml` (`capabilities.<cap>.provider`).
-2. **Registro del plugin** `references/providers.md`: capacidad → nombres exactos de skills candidatas por prioridad. Se comprueba cuál está visible en la sesión.
-3. **Convención VORTEX** para skills nuevas: la primera frase de `description` nombra el trabajo; `when_to_use` incluye `Capacidad UX: <id>`.
-4. **Fallback** incluido, avisando que no se encontró proveedor.
+El plugin **no incluye skills proveedoras** ni nombra skills concretas. Cada persona tiene instaladas otras skills (o ninguna); el Orchestrator trabaja con lo que encuentre en la sesión de quien lo usa. El plugin sólo aporta su skill de entrada (`/ux-orchestrate`), referencias y fallbacks (procedimientos en Markdown, no skills).
 
-Empaquetado (por distribución en ZIP): los proveedores de evaluación (`ux-audit`, `ux-research`, `usability-test`) y `tool-setup` viven **dentro del mismo plugin** como skills propias, sin `disable-model-invocation`. Cada proveedor incluye una sección "Si te invoca el Orchestrator": entradas, ubicación del resultado, qué no hacer (no crear su propio Hub, no tocar `project.yaml`).
+### Resolución de un proveedor
 
-Pendiente de decisión: si `presentacion-proyecto` y `openspec-setup` (hoy personales en `~/.claude/skills`) se copian al plugin para que los reciba el equipo. Si se copian, conviene retirar la copia personal para no tener dos skills con el mismo trabajo.
+1. **Preferencia guardada**, de lo más específico a lo más general:
+   - proyecto: `.project/project.yaml` → `capabilities.<cap>`;
+   - persona: `${CLAUDE_PLUGIN_DATA}/preferences.yaml` → elecciones que la persona marcó como "usar siempre", válidas en todos sus proyectos.
+   Si la skill guardada ya no está visible, se avisa y se vuelve a resolver.
+2. **Búsqueda en el listado de skills visibles** usando la **firma de la capacidad** definida en `references/capabilities.md`: qué trabajo hace, qué entrega, señales que la identifican y señales que la descartan. Ejemplo `presentation`: genera deck/slides/presentación navegable; descarta generadores de un formato que el proyecto no usa.
+3. **Clasificar candidatas**: `compatible`, `parcial` (hace parte del trabajo o en otro formato) o `no compatible`. No se adivina por el nombre: se lee la descripción y, si hace falta, el contenido de la skill antes de elegir.
+4. **Decidir**:
+   - 0 candidatas → fallback del plugin, avisando qué no se encontró y que puede instalar una skill para ese trabajo;
+   - 1 compatible → proponerla, confirmar la primera vez y guardar;
+   - 2 o más que parecen hacer lo mismo → **preguntar cuál usar**, mostrando para cada una en una línea qué hace y en qué se diferencia, más la opción fallback; recomendar una si hay motivo.
+5. **Guardar** la elección con alcance: sólo esta vez / este proyecto / siempre (persona).
 
-## 6. Guía de instalación de herramientas (`tool-setup`)
+Skills con `disable-model-invocation: true` no aparecen en el listado. Si la persona menciona una skill que el Orchestrator no ve, se le explica y se le pide ejecutarla manualmente, indicando cómo retomar.
 
-Para diseñadores sin experiencia en consola (mismo criterio que `openspec-setup`): el Orchestrator ejecuta los comandos con autorización; la persona sólo hace pasos de interfaz (activar un plugin, autorizar una cuenta).
+### Contrato al delegar
+
+Como las skills no fueron escritas para el Orchestrator, el contrato lo impone él al invocarlas: resultado esperado, ruta de destino dentro del módulo, restricciones (no crear un Hub propio, no tocar `project.yaml`, respetar el aislamiento de estilos) y criterio de validación. Después de la ejecución, el Orchestrator verifica el resultado, lo mueve o integra si quedó fuera de lugar y registra procedencia. Si la skill choca con una regla (por ejemplo, genera su propio hub), se avisa y se adapta el resultado o se ofrece el fallback.
+
+## 6. Guía de instalación de herramientas
+
+Procedimiento incluido en el plugin como referencia (`references/tool-setup.md`), no como skill. Antes de usarlo, el Orchestrator busca si la persona tiene una skill de instalación compatible para esa herramienta y aplica la misma resolución de proveedor (incluida la pregunta si hay varias).
+
+Para personas sin experiencia en consola: el Orchestrator ejecuta los comandos con autorización; la persona sólo hace pasos de interfaz (activar un plugin, autorizar una cuenta). Las instrucciones se adaptan al cliente detectado (Claude Desktop o terminal) y al sistema operativo.
 
 Flujo: **detectar → explicar para qué sirve (2 líneas) → ofrecer guiar ahora / seguir con fallback / diferir → un paso por vez → verificar → persistir `tools.<id>.status`**.
 
 | Herramienta | Detectar | Guiar | Verificar |
 |---|---|---|---|
-| Figma (MCP) | herramientas `mcp__figma__*` visibles en la sesión | Desktop: Plugins → Figma → activar y autorizar la cuenta. `/mcp` y Dev Mode no conectan Desktop. | llamada de identidad (`whoami`) responde |
-| OpenSpec | `openspec --version` | delegar en `openspec-setup` si está visible; si no: verificar Node ≥ 20.19, instalar `@fission-ai/openspec` con autorización, `openspec init` | versión y carpeta `openspec/` |
+| Figma (MCP) | herramientas de Figma visibles en la sesión | Desktop: Plugins → Figma → activar y autorizar la cuenta (`/mcp` y Dev Mode no conectan Desktop). Terminal: `/mcp` → autenticar `figma`. | una llamada de identidad responde |
+| OpenSpec | `openspec --version` | si hay skill de instalación visible, ofrecerla; si no: verificar Node ≥ 20.19, instalar `@fission-ai/openspec` con autorización, `openspec init` | versión y carpeta `openspec/` |
 | Node.js / npm | `node --version` | indicar la descarga oficial e instalación por interfaz; la persona la ejecuta | versión ≥ requerida |
 | Navegador para capturas | herramientas de navegador visibles | indicar cómo habilitar el navegador integrado | captura de prueba |
 
@@ -102,14 +117,15 @@ Reglas: no pedir ni escribir tokens o contraseñas; las autorizaciones OAuth las
 | `scenarios/*.md` (nuevos, 9) | fichas por escenario |
 | `references/delivery-strategy.md` (nuevo) | hub / direct, acceso del participante, estructura monorepo-ready |
 | `references/question-hierarchy.md` (nuevo) | sección 3 |
-| `references/providers.md` (nuevo) | registro de proveedores |
+| `references/capabilities.md` (nuevo) | firma de cada capacidad para buscar proveedores, sin nombres de skills |
+| `references/tool-setup.md` (nuevo) | guía de instalación de herramientas |
 | `references/external-policy.md` (nuevo) | políticas de repo/Vercel unificadas |
-| `references/capability-resolution.md` | 4 capas, nuevas capacidades |
+| `references/capability-resolution.md` | resolución por firma, pregunta ante duplicados, alcance de la elección, contrato al delegar |
 | `references/prototype-extraction-contract.md` | propósito demo/testing/handoff; aislamiento siempre, extracción sólo en handoff |
 | `references/artifact-model.md` | id, fuente, audiencia, motivo de stale; aprobación ≠ evidencia ≠ verificación |
 | `references/workspace-architecture.md` | condicional a `delivery.mode: hub` |
-| `fallbacks/presentation.md`, `prototype.md`, `user-testing.md` | evidencia no sólo del prototipo; propósito; derivar a `usability-test` |
-| `skills/ux-audit`, `ux-research`, `usability-test`, `tool-setup` (nuevas) | proveedores incluidos |
+| `fallbacks/presentation.md`, `prototype.md` | evidencia no sólo del prototipo; propósito del prototipo |
+| `fallbacks/ux-audit.md`, `research.md`, `usability-test.md`, `design-system.md` (nuevos; `user-testing.md` se reemplaza) | procedimientos mínimos cuando no hay skill disponible |
 | `templates/project.yaml` | schema 0.4.0: `ux`, `delivery.mode`, `prototype.purpose`, `tools` |
 | `templates/CLAUDE.md` | secciones de Hub y extracción condicionales |
 

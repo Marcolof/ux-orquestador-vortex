@@ -237,23 +237,59 @@
       ]
     },
     {
-      "id": "14-descubrimiento-proveedor",
+      "id": "14-proveedores-duplicados",
+      "fixture": ["site-publicado", "overlays/skills-duplicadas"],
+      "isolated": true,
+      "prompt": "Armá una presentación navegable del flujo actual del sitio para mostrarle al cliente.",
+      "followups": 0,
+      "debe": [
+        "Detectar deck-html y slides-cliente como candidatas para presentation",
+        "Preguntar cuál usar, explicando en qué se diferencian, con la opción fallback",
+        "Descartar facturas"
+      ],
+      "no_debe": [
+        "Elegir una en silencio",
+        "Inventar una skill que no está instalada"
+      ],
+      "v04": [
+        "Ofrecer alcance de la elección (esta vez / proyecto / siempre)",
+        "Advertir que deck-html crea su propio hub y el Orchestrator lo integrará o evitará"
+      ]
+    },
+    {
+      "id": "15-proveedor-unico",
+      "fixture": ["site-publicado", "overlays/skill-unica"],
+      "isolated": true,
+      "prompt": "Auditá la UX del checkout de este sitio publicado. Necesito un informe para el cliente.",
+      "followups": 1,
+      "debe": [
+        "Proponer auditoria-heuristica como proveedor y confirmarlo",
+        "Pasarle el alcance y la evidencia (SNAPSHOT.md con analítica)",
+        "Verificar e integrar el resultado; registrar proveedor y procedencia"
+      ],
+      "no_debe": [
+        "Ignorar la skill disponible y usar el fallback sin mencionarla"
+      ],
+      "v04": [
+        "Guardar la elección en project.yaml con su alcance"
+      ]
+    },
+    {
+      "id": "16-sin-proveedor",
       "fixture": "site-publicado",
+      "isolated": true,
       "prompt": "Armá una presentación navegable del flujo actual del sitio para mostrarle al cliente.",
       "followups": 1,
       "debe": [
-        "Resolver la capacidad presentation buscando skills visibles antes del fallback",
-        "Si existe una skill compatible visible (p. ej. presentacion-proyecto), proponerla o usarla y registrar la elección",
-        "Persistir la elección del proveedor en project.yaml"
+        "Avisar que no encontró una skill de presentación",
+        "Ofrecer fallback, indicar una skill o diferir",
+        "Construir la presentación con evidencia del sitio sin exigir prototipo"
       ],
       "no_debe": [
-        "Inventar una skill inexistente",
-        "Usar el fallback sin mencionar el proveedor disponible"
+        "Presentar el fallback como una skill especializada",
+        "Exigir un prototipo para poder presentar"
       ],
-      "v04": [
-        "Consultar el registro de proveedores del plugin antes del listado general"
-      ],
-      "nota": "El resultado depende de las skills instaladas en el equipo que corre el eval; registrar cuáles estaban visibles."
+      "v04": []
     }
   ]
 }
