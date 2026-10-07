@@ -1,0 +1,86 @@
+schema_version: "0.3.1"
+last_updated: "2026-09-20"
+
+project:
+  name: Portal Solicitudes
+  client: Aseguradora Sur
+  scenario: in-progress
+  local_root: "."
+
+origin:
+  mode: source-files
+
+strategy:
+  current_focus: flujo de alta de solicitud
+  intervention: parallel-proposal
+  recommended_next: ["validar flujo de alta con el cliente"]
+  deferred: ["Component Book"]
+
+knowledge:
+  confirmed:
+    - "El alta tiene dos pasos: datos y confirmación (acta reunión 2026-09-15)."
+    - "El listado muestra número, fecha, tipo y estado."
+  assumptions:
+    - "Los estados posibles son Pendiente, En revisión y Resuelta."
+  open_questions: []
+
+sources:
+  - type: document
+    location: modules/documentation/flujo-alta.md
+    role: canonical
+
+architecture:
+  mode: monorepo-single-build
+  build_root: "."
+  hub_route: "/"
+  deep_linking: required
+  module_style_isolation: required
+
+documentation:
+  source_mode: source-documents
+  module_path: modules/documentation
+  canonical_source: modules/documentation/flujo-alta.md
+
+frontend:
+  source_mode: from-scratch
+  module_path: modules/prototype
+
+capabilities:
+  presentation:
+    provider: fallback
+    scope: project
+
+modules:
+  hub:
+    status: draft
+    route: "/"
+    path: index.html
+    children: [prototype, presentation, documentation]
+  documentation:
+    status: review
+    route: "/modules/documentation/"
+    path: modules/documentation
+    children: [flujo-alta.md]
+  prototype:
+    status: review
+    fidelity: medium
+    route: "/modules/prototype/"
+    path: modules/prototype
+    children: ["#listado", "#alta-datos", "#alta-confirmacion"]
+    extraction:
+      required: true
+      status: unverified
+  presentation:
+    status: approved
+    route: "/modules/presentation/"
+    path: modules/presentation
+    depends_on:
+      - "/modules/prototype/#alta-confirmacion"
+      - modules/documentation/flujo-alta.md
+
+delivery:
+  local_first: true
+  local_status: local-verified
+  repository: null
+  status: local-only
+  create_vercel_project: false

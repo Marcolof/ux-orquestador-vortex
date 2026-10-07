@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "project-orchestrator-ux",
+  "displayName": "Project Orchestrator UX",
+  "version": "0.3.1",
+  "description": "Orquesta proyectos UX local-first desde fuentes locales o repositorios externos, con Hub modular y prototipos extraíbles.",
+  "author": {
+    "name": "VORTEX"
+  },
+  "keywords": [
+    "ux",
+    "product-design",
+    "prototype",
+    "orchestration",
+    "hub",
+    "documentation",
+    "deep-linking",
+    "monorepo",
+    "prototype-extraction",
+    "repository-import"
+  ]
+}

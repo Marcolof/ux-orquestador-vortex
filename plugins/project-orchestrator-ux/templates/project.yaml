@@ -1,0 +1,112 @@
+schema_version: "0.3.1"
+last_updated: null
+
+project:
+  name: null
+  client: null
+  scenario: unknown
+  local_root: "."
+
+origin:
+  mode: unresolved
+  external_repository:
+    url: null
+    ref: null
+    access: read-only
+    classification: null
+    imported_at: null
+    local_snapshot: null
+    source_manifest: null
+    import_map: null
+
+strategy:
+  current_focus: null
+  intervention: unknown
+  recommended_next: []
+  deferred: []
+
+knowledge:
+  confirmed: []
+  assumptions: []
+  open_questions: []
+
+sources: []
+
+architecture:
+  mode: monorepo-single-build
+  build_root: "."
+  hub_route: "/"
+  deep_linking: required
+  module_style_isolation: required
+
+documentation:
+  source_mode: unresolved
+  module_path: null
+  canonical_source: null
+  external_sources: []
+  change_log: null
+
+frontend:
+  source_mode: unresolved
+  scratch_input: null
+  module_path: null
+  canonical_source: null
+  external_sources: []
+  change_log: null
+  responsive:
+    status: unresolved
+    navigation_strategy: null
+    wide_table_strategy: null
+
+capabilities: {}
+
+modules:
+  hub:
+    status: absent
+    route: "/"
+    path: null
+    children: []
+  documentation:
+    status: absent
+    route: null
+    path: null
+    children: []
+  prototype:
+    status: absent
+    fidelity: none
+    route: null
+    path: null
+    children: []
+    extraction:
+      required: true
+      status: unverified
+      entrypoint: null
+      standalone_command: null
+      shared_dependencies: []
+      adapters: []
+      module_guide: null
+
+figma:
+  status: none
+  source: none
+  sync: not-required-yet
+
+design_system:
+  status: none
+  source: null
+
+delivery:
+  local_first: true
+  local_status: not-verified
+  repository: null
+  repository_status: none
+  remote_repository_creation: user-only
+  local_git_init: pending-confirmation
+  remote_connection: user-provided-url-only
+  push_policy: explicit
+  branch: null
+  vercel_project: null
+  public_url: null
+  status: not-configured
+  last_verified: null
+  create_vercel_project: false

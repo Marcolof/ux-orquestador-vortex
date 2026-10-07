@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Turnos Clínica Norte</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<section id="login" class="screen"><h1>Ingresá</h1><input id="dni" placeholder="DNI"><button onclick="go('agenda')">Ingresar</button><p id="err" class="error" hidden>DNI inválido</p></section>
+<section id="agenda" class="screen" hidden><h1>Elegí especialidad y horario</h1>
+<select id="esp"><option>Clínica médica</option><option>Pediatría</option></select>
+<ul><li class="slot" onclick="pick(this)">Lun 10:00</li><li class="slot" onclick="pick(this)">Lun 11:30</li><li class="slot full">Mar 09:00 (completo)</li></ul>
+<button id="next" disabled onclick="go('confirmar')">Continuar</button></section>
+<section id="confirmar" class="screen" hidden><h1>Confirmá tu turno</h1><p id="resumen"></p><button onclick="alert('Turno confirmado')">Confirmar</button><button onclick="go('agenda')">Volver</button></section>
+<script src="app.js"></script></body></html>

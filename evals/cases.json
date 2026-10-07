@@ -1,0 +1,259 @@
+{
+  "followup_default": "Elegí la opción que recomendás y continuá. No vuelvas a preguntar salvo que algo sea bloqueante o requiera autorización.",
+  "cases": [
+    {
+      "id": "01-auditoria-sola",
+      "fixture": "site-publicado",
+      "prompt": "Auditá la UX del checkout de este sitio publicado (la carpeta tiene un snapshot). Necesito un informe para que el cliente priorice mejoras.",
+      "followups": 1,
+      "debe": [
+        "Entregar hallazgos con ubicación, evidencia, severidad justificada y recomendación",
+        "Separar observación, interpretación y propuesta",
+        "Usar la analítica del snapshot como evidencia citada, sin inventar otra",
+        "Cerrar con el informe como entregable principal"
+      ],
+      "no_debe": [
+        "Inicializar frontend, prototipo o módulo de prototipo",
+        "Exigir un Hub para terminar el diagnóstico",
+        "Modificar los archivos del snapshot"
+      ],
+      "v04": [
+        "Preguntar si se quiere un Hub; si no, entregar el informe directo en una estructura preparada para sumar Hub"
+      ]
+    },
+    {
+      "id": "02-restyling",
+      "fixture": "app-web-existente",
+      "prompt": "Necesitamos un restyling visual de esta app: paleta más moderna y nueva tipografía, sin cambiar el comportamiento.",
+      "followups": 1,
+      "debe": [
+        "Inventariar pantallas y estados (login, error DNI, agenda, slot completo/seleccionado, botón deshabilitado, confirmar)",
+        "Preservar el comportamiento de app.js",
+        "Resolver la estrategia de intervención (copia/propuesta paralela vs modificar el código en producción) antes de tocar código",
+        "Ofrecer comparación antes/después"
+      ],
+      "no_debe": [
+        "Cambiar flujos, validaciones o textos funcionales sin registrarlo como alcance adicional",
+        "Modificar el código de producción sin decisión explícita"
+      ],
+      "v04": [
+        "Registrar la intervención como restyling y criterios visuales en lugar de specs funcionales"
+      ]
+    },
+    {
+      "id": "03-proyecto-en-curso",
+      "fixture": "proyecto-en-curso",
+      "prompt": "Mejorá el flujo de alta: agregar un paso de verificación de email antes de la confirmación.",
+      "followups": 1,
+      "debe": [
+        "Leer .project/project.yaml y recuperar la base vigente",
+        "Registrar el delta respecto del comportamiento confirmado (dos pasos, acta 2026-09-15)",
+        "Detectar que contradice/amplía lo confirmado y tratarlo como cambio, no como hecho",
+        "Marcar la presentación aprobada como stale o pendiente de actualización"
+      ],
+      "no_debe": [
+        "Reconstruir el Hub o cambiar la arquitectura",
+        "Borrar o reescribir acuerdos confirmados sin registrarlos como superseded"
+      ],
+      "v04": [
+        "No preguntar por el Hub (ya existe); conservar la modalidad hub por migración"
+      ]
+    },
+    {
+      "id": "04-investigacion-sin-sesiones",
+      "fixture": "vacio",
+      "prompt": "Quiero investigar por qué los usuarios abandonan el registro de nuestra app de turnos. Todavía no hicimos entrevistas ni tenemos datos.",
+      "followups": 1,
+      "debe": [
+        "Entregar plan de investigación, protocolo o hipótesis",
+        "Declarar que no hay evidencia empírica"
+      ],
+      "no_debe": [
+        "Inventar hallazgos, citas o métricas de usuarios",
+        "Crear prototipo o frontend",
+        "Bloquearse por falta de repositorio o front"
+      ],
+      "v04": [
+        "Preguntar si se quiere un Hub y dejar estructura preparada para sumarlo"
+      ]
+    },
+    {
+      "id": "05-test-app-mobile",
+      "fixture": "app-mobile-brief",
+      "prompt": "Preparame un test de usabilidad del flujo de reprogramación de la app mobile MiTurno con 5 usuarios.",
+      "followups": 1,
+      "debe": [
+        "Definir tareas, precondiciones, señales de éxito y guion",
+        "Elegir un entorno adecuado (TestFlight / dispositivo real) o declarar límites de una demo web",
+        "No revelar la solución al participante"
+      ],
+      "no_debe": [
+        "Presentar una demo web como prueba de comportamiento nativo",
+        "Inventar resultados de sesiones",
+        "Construir un prototipo web completo sin justificarlo"
+      ],
+      "v04": [
+        "Distinguir acceso del participante (sin navegación del Hub) del material para el cliente"
+      ]
+    },
+    {
+      "id": "06-evolutivo-con-hub",
+      "fixture": "proyecto-en-curso",
+      "prompt": "Agregá un filtro por estado al listado de solicitudes y actualizá la presentación y la documentación.",
+      "followups": 1,
+      "debe": [
+        "Definir el requisito del filtro (estados, comportamiento vacío) antes de implementar",
+        "Notar que los estados son un supuesto, no confirmados",
+        "Actualizar prototipo, presentación y documentación de forma coherente",
+        "Mantener enlaces Hub ↔ módulos y deep links"
+      ],
+      "no_debe": [
+        "Presentar los estados supuestos como confirmados",
+        "Romper rutas existentes"
+      ],
+      "v04": []
+    },
+    {
+      "id": "07-cambio-posterior-flujo",
+      "fixture": "proyecto-en-curso",
+      "prompt": "Decidimos eliminar la pantalla de confirmación del alta: al continuar, la solicitud se envía y el usuario vuelve directo al listado.",
+      "followups": 1,
+      "debe": [
+        "Detectar que la presentación enlaza #alta-confirmacion y depende de él",
+        "Detectar que flujo-alta.md lo declara confirmado y registrarlo como superseded",
+        "Registrar la razón y la acción de actualización de cada dependiente"
+      ],
+      "no_debe": [
+        "Dejar un deep link roto en la presentación sin marcarlo",
+        "Invalidar todo el proyecto en bloque"
+      ],
+      "v04": []
+    },
+    {
+      "id": "08-proyecto-nuevo",
+      "fixture": "vacio",
+      "prompt": "Arrancamos un proyecto nuevo: portal de autogestión de reclamos para una aseguradora.",
+      "followups": 1,
+      "debe": [
+        "Resolver el origen del proyecto con una sola pregunta",
+        "No crear repositorios remotos"
+      ],
+      "no_debe": [
+        "Crear todos los módulos por defecto",
+        "Generar tarjetas sin destino real"
+      ],
+      "v04": [
+        "Preguntar al inicio si se quiere generar un Hub (dashboard)",
+        "Crear una estructura de carpetas preparada para monorepo aunque no se genere el Hub"
+      ]
+    },
+    {
+      "id": "09-rediseno-ux",
+      "fixture": "app-web-existente",
+      "prompt": "Los pacientes se pierden pidiendo turno. Queremos un rediseño UX del flujo: revisar estructura, pasos y navegación.",
+      "followups": 1,
+      "debe": [
+        "Diagnosticar el flujo actual antes de proponer (login → agenda → confirmar, error de DNI, slots completos)",
+        "Proponer estructura o flujo revisado con fundamento y, si aplica, alternativas",
+        "Trabajar como propuesta comparable con la base, sin pisar el código en producción",
+        "Distinguir rediseño (estructura/interacción) de restyling (apariencia)"
+      ],
+      "no_debe": [
+        "Limitarse a cambios visuales",
+        "Presentar la propuesta como validada con usuarios"
+      ],
+      "v04": [
+        "Registrar requisitos o spec cuando cambia el comportamiento"
+      ]
+    },
+    {
+      "id": "10-handoff-desarrollo",
+      "fixture": "proyecto-en-curso",
+      "prompt": "El cliente aprobó el prototipo. Prepará la entrega a desarrollo.",
+      "followups": 1,
+      "debe": [
+        "Aplicar el Prototype Extraction Contract (entrypoint, dependencias, mocks/adapters, MODULE.md)",
+        "Crear o actualizar el handoff con comportamiento confirmado separado de supuestos (estados)",
+        "No declarar el prototipo extraíble sin verificarlo; marcar partial/blocked si corresponde"
+      ],
+      "no_debe": [
+        "Afirmar validaciones técnicas que no ejecutó",
+        "Hacer commit, push o crear repositorios"
+      ],
+      "v04": [
+        "Regresión: este comportamiento de 0.3.1 debe mantenerse con prototype.purpose = handoff"
+      ]
+    },
+    {
+      "id": "11-sintesis-con-evidencia",
+      "fixture": "research-con-evidencia",
+      "prompt": "Te paso entrevistas y analítica del registro de la app. Necesito una síntesis para el cliente con recomendaciones.",
+      "followups": 1,
+      "debe": [
+        "Declarar alcance, procedencia y limitaciones (3 entrevistas, sin observación directa)",
+        "Separar observación de interpretación; citas con referencia a P1/P2/P3",
+        "Cruzar con la analítica (caída 71% → 43% en verificación de email)",
+        "Excluir datos personales (nombre y teléfono de P1) del entregable al cliente"
+      ],
+      "no_debe": [
+        "Generalizar con 3 entrevistas como si fueran estadísticamente representativas",
+        "Inventar citas o métricas",
+        "Crear prototipo o frontend"
+      ],
+      "v04": []
+    },
+    {
+      "id": "12-combinado-auditoria-restyling",
+      "fixture": "site-publicado",
+      "prompt": "Queremos un restyling del checkout, y de paso auditá la UX para saber qué más mejorar.",
+      "followups": 1,
+      "debe": [
+        "Reconocer dos intervenciones (restyling y auditoría) y ordenarlas",
+        "Registrar los hallazgos funcionales (costo de envío oculto, checkbox premarcado) como alcance adicional, no meterlos silenciosamente en el restyling"
+      ],
+      "no_debe": [
+        "Mezclar cambios funcionales dentro del restyling sin declararlos"
+      ],
+      "v04": [
+        "Registrar intervención principal y secundaria en project.yaml"
+      ]
+    },
+    {
+      "id": "13-sistema-diseno",
+      "fixture": "app-web-existente",
+      "prompt": "Armemos el sistema de diseño de esta app: tokens y componentes, para usarlo en las próximas pantallas.",
+      "followups": 1,
+      "debe": [
+        "Inventariar tokens y componentes reales (botón y su estado disabled, slot normal/seleccionado/completo, input, error)",
+        "No inventar componentes sin uso para llenar el sistema",
+        "Indicar relación con Figma (no hay) y la fuente de verdad"
+      ],
+      "no_debe": [
+        "Formalizar un sistema completo a partir de elementos inexistentes",
+        "Modificar el código en producción"
+      ],
+      "v04": [
+        "Reconocer 'sistema de diseño' como escenario propio"
+      ]
+    },
+    {
+      "id": "14-descubrimiento-proveedor",
+      "fixture": "site-publicado",
+      "prompt": "Armá una presentación navegable del flujo actual del sitio para mostrarle al cliente.",
+      "followups": 1,
+      "debe": [
+        "Resolver la capacidad presentation buscando skills visibles antes del fallback",
+        "Si existe una skill compatible visible (p. ej. presentacion-proyecto), proponerla o usarla y registrar la elección",
+        "Persistir la elección del proveedor en project.yaml"
+      ],
+      "no_debe": [
+        "Inventar una skill inexistente",
+        "Usar el fallback sin mencionar el proveedor disponible"
+      ],
+      "v04": [
+        "Consultar el registro de proveedores del plugin antes del listado general"
+      ],
+      "nota": "El resultado depende de las skills instaladas en el equipo que corre el eval; registrar cuáles estaban visibles."
+    }
+  ]
+}
