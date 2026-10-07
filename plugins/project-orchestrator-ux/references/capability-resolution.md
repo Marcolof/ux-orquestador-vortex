@@ -3,80 +3,74 @@
 El Orchestrator razona en cuatro niveles:
 
 1. **Intent:** qué necesita el proyecto.
-2. **Capability:** qué clase de trabajo lo resuelve.
-3. **Provider:** qué skill, herramienta o fallback lo ejecuta.
+2. **Capability:** qué clase de trabajo lo resuelve (ver `capabilities.md`).
+3. **Provider:** qué skill, herramienta o procedimiento de respaldo lo ejecuta.
 4. **Artifact:** qué resultado queda incorporado al proyecto.
 
-## Capacidades iniciales
+El plugin no incluye skills proveedoras ni supone que exista alguna. Cada persona tiene otras skills instaladas; se trabaja con las visibles en su sesión.
 
-`project-discovery`, `project-bootstrap`, `repository-import`, `repository-connect`, `source-import`, `prototype`, `prototype-extraction`, `responsive-design`, `deep-linking`, `hub`, `navigation-flow`, `documentation`, `presentation`, `component-book`, `user-testing`, `handoff`, `openspec-setup`, `openspec-specification`, `figma-read`, `figma-sync` y `publish`.
+## Pasos
 
-El catálogo puede crecer. No atar una capability a un nombre fijo de skill.
+### 1. Preferencia guardada
 
-## Buscar proveedores
+Buscar, de lo más específico a lo más general:
 
-Usar únicamente las skills y herramientas realmente visibles en la sesión. Comparar:
+1. proyecto: `.project/project.yaml` → `capabilities.<cap>.provider`;
+2. persona: `${CLAUDE_PLUGIN_DATA}/preferences.yaml` → `providers.<cap>`, si el archivo existe.
 
-- cliente o design system objetivo;
-- tipo de artefacto;
-- stack y formatos compatibles;
-- inputs requeridos y output esperado;
-- acceso efectivo a la herramienta;
-- política de invocación y efectos externos.
+Si la skill guardada ya no está visible en la sesión, avisar en una línea y seguir al paso 2.
 
-Prioridad:
+### 2. Buscar candidatas
 
-1. específica del cliente y compatible;
-2. especializada en el artefacto y compatible;
-3. genérica compatible;
-4. instalación o configuración especializada;
-5. fallback del plugin;
-6. ejecución manual o diferida.
+Revisar el listado de skills visibles en la sesión. Para cada una, comparar su descripción con la firma de la capacidad en `capabilities.md` y clasificarla:
 
-Una skill con `disable-model-invocation: true` no está disponible para invocación automática y puede no aparecer en el contexto. Si el usuario la conoce, pedirle que la ejecute manualmente y dejar claro cómo retomar.
+- `compatible`: hace el trabajo y entrega lo esperado;
+- `parcial`: hace parte del trabajo, o lo entrega en otro formato;
+- `no compatible`: no coincide o tiene una señal de descarte.
 
-## Primera ausencia de proveedor
+No decidir por el nombre de la skill. Si la descripción no alcanza para distinguir, leer el contenido de la skill antes de elegir. Ignorar esta misma skill (`ux-orchestrate`).
 
-Consultar primero `.project/project.yaml`. Si no hay preferencia guardada y la capacidad es significativa, explicar que no se encontró una skill especializada y ofrecer:
+Una skill con `disable-model-invocation: true` no aparece en el listado. Si la persona menciona una skill que no está visible, explicarlo y pedirle que la ejecute manualmente, indicando cómo retomar después.
 
-- indicar una skill disponible;
-- continuar con el fallback;
-- diferir el módulo.
+### 3. Decidir
 
-Persistir la elección y su alcance (`project`, `client` o `one-off`) para evitar preguntas repetidas.
+| Candidatas | Acción |
+|---|---|
+| ninguna | usar el respaldo de `capabilities.md` sin preguntar; avisar en una línea que no se encontró una skill para ese trabajo y que puede instalar una |
+| una `compatible` | proponerla; confirmar sólo la primera vez |
+| sólo `parcial` | ofrecer la parcial o el respaldo, explicando qué le falta |
+| dos o más que parecen hacer lo mismo | **preguntar cuál usar**: una línea por skill con qué hace y en qué se diferencia, más el respaldo; recomendar una si hay un motivo concreto |
 
-## Instalación de herramientas
+### 4. Guardar la elección
 
-Si falta OpenSpec u otra herramienta, buscar una skill de instalación/configuración. Invocarla sólo si está disponible y la instalación está autorizada. Verificar el resultado antes de usar la herramienta. Si no puede instalarse, usar el fallback sin presentarlo como equivalente.
+Preguntar el alcance sólo cuando hubo elección entre opciones:
 
-## Contrato del proveedor
+- `one-off`: sólo esta vez, no se guarda;
+- `project`: en `project.yaml` → `capabilities.<cap>`;
+- `person`: en `${CLAUDE_PLUGIN_DATA}/preferences.yaml`, válido en todos sus proyectos.
 
-Antes de invocar, compartir sólo el contexto necesario y definir:
+Registrar proveedor, alcance y fecha. Si `${CLAUDE_PLUGIN_DATA}` no está disponible, guardar sólo en el proyecto.
 
-- resultado y ubicación esperados;
-- módulo madre, artefacto hijo y ruta esperada;
-- decisiones confirmadas y supuestos;
-- restricciones de cliente y stack;
-- fuente canónica, procedencia y necesidad de copia local;
-- límite de estilos y dependencias del módulo;
-- criterio de validación;
-- artefactos dependientes que deben actualizarse.
+## Herramientas faltantes
 
-Después, verificar el output e integrarlo al Hub y al modelo del proyecto.
+Si la capacidad requiere una herramienta que no está operativa (Figma, OpenSpec, Node, navegador), seguir `tool-setup.md`. Si no puede instalarse, usar el respaldo sin presentarlo como equivalente.
 
-## Mapa de fallbacks
+## Contrato al delegar
 
-- `prototype` → `${CLAUDE_PLUGIN_ROOT}/fallbacks/prototype.md`
-- `hub` → `${CLAUDE_PLUGIN_ROOT}/fallbacks/hub.md`
-- `navigation-flow` → `${CLAUDE_PLUGIN_ROOT}/fallbacks/navigation-flow.md`
-- `documentation` → `${CLAUDE_PLUGIN_ROOT}/fallbacks/documentation.md`
-- `presentation` → `${CLAUDE_PLUGIN_ROOT}/fallbacks/presentation.md`
-- `component-book` → `${CLAUDE_PLUGIN_ROOT}/fallbacks/component-book.md`
-- `user-testing` → `${CLAUDE_PLUGIN_ROOT}/fallbacks/user-testing.md`
-- `handoff` → `${CLAUDE_PLUGIN_ROOT}/fallbacks/handoff.md`
-- `openspec-setup` o `openspec-specification` → `${CLAUDE_PLUGIN_ROOT}/fallbacks/openspec.md`
-- `figma-sync` → `${CLAUDE_PLUGIN_ROOT}/fallbacks/figma-sync.md`
+Las skills de cada persona no fueron escritas para el Orchestrator, así que el contrato lo fija él al invocarlas. Compartir sólo el contexto necesario y definir:
 
-No hay fallback genérico de publicación: usar la infraestructura confirmada del proyecto y solicitar autorización antes de mutar sistemas externos.
+- resultado esperado y ruta de destino dentro de `modules/<módulo>/`;
+- decisiones confirmadas, supuestos y evidencia a usar;
+- restricciones: no crear un Hub propio, no modificar `.project/project.yaml`, no mover archivos del usuario, respetar el aislamiento de estilos del módulo;
+- criterio de validación.
 
-Para `project-bootstrap`, `repository-import`, `repository-connect`, `source-import`, `prototype-extraction`, `responsive-design` y `deep-linking`, seguir además `project-bootstrap.md`, `source-strategy.md`, `prototype-extraction-contract.md` y `frontend-strategy.md` según corresponda. Estas reglas no se sustituyen por una skill externa: el proveedor debe respetar copia local, trazabilidad, aislamiento, URL única y la prohibición de crear repositorios remotos.
+Después de la ejecución:
+
+1. verificar el resultado contra el criterio;
+2. moverlo o integrarlo si quedó fuera del módulo, y retirar estructuras duplicadas (por ejemplo, un hub generado por la skill) con aviso;
+3. registrar proveedor y procedencia en el artefacto;
+4. si la skill chocó con una regla, avisar y adaptar el resultado u ofrecer el respaldo.
+
+## Respaldos
+
+Los procedimientos de `fallbacks/` son el mínimo responsable para cada capacidad, no un sustituto equivalente de una skill especializada. Al usarlos, decirlo en el cierre.

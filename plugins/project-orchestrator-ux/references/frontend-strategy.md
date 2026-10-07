@@ -1,5 +1,7 @@
 # Estrategia de front, responsive y deep linking
 
+Aplica cuando el escenario construye o modifica pantallas. Una auditoría, investigación o plan de test no necesita resolver el origen del front.
+
 ## Resolver el origen del front
 
 Antes de crear o intervenir pantallas, componentes, primitives, tokens o estilos, inspecciona el proyecto. Si el origen no está resuelto, presenta estas alternativas:
@@ -41,7 +43,7 @@ Cada deep link debe:
 - usar una ruta, query o hash estable bajo la URL única del proyecto;
 - reconstruir el estado necesario sin depender de navegación previa;
 - funcionar al recargar directamente la URL;
-- ofrecer regreso al módulo y al Hub;
+- ofrecer regreso al módulo y al Hub, si existe;
 - evitar estados efímeros imposibles de compartir.
 
 Para estados complejos, define datos simulados o parámetros deterministas dentro del prototipo y documenta su propósito.
@@ -68,10 +70,10 @@ Valida encabezados, asociación de datos, acciones por fila, densidad y acceso t
 ## Validación mínima
 
 - recorrido principal en desktop y viewport reducido;
-- navegación Hub → módulo → hijo → Hub;
+- con Hub: navegación Hub → módulo → hijo → Hub;
 - recarga directa de deep links;
 - ausencia de enlaces públicos hacia localhost;
 - aislamiento visual entre módulos;
 - fidelidad o cambios respecto de la fuente registrados.
 
-Además, valida el módulo contra `prototype-extraction-contract.md` antes de entregarlo a desarrollo o marcarlo como extraíble.
+Sólo con `prototype.purpose: handoff`, valida además el módulo contra el contrato completo de `prototype-extraction-contract.md`.

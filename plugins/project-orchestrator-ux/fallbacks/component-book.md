@@ -1,6 +1,6 @@
 # Fallback: Component Book
 
-Crear este módulo sólo cuando ya existan patrones repetidos cuya documentación reduzca inconsistencias o facilite handoff.
+Para extraer tokens, ver `design-system.md`. Crear este módulo sólo cuando ya existan patrones repetidos cuya documentación reduzca inconsistencias o facilite handoff.
 
 - inventariar componentes reales del prototipo;
 - mostrar variantes, estados, contenido y comportamiento;

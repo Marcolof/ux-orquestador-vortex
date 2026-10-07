@@ -59,7 +59,7 @@ Si documentación o front están repartidos entre varios repositorios:
 4. normaliza rutas para el build único sin borrar la procedencia;
 5. documenta los cambios por origen.
 
-No mezcles silenciosamente versiones contradictorias ni crees repositorios separados para resolver la dispersión. Consolida dentro del repositorio de trabajo cuando ya exista o mantén la raíz local hasta que el usuario cree o elija uno y proporcione su URL.
+No mezcles silenciosamente versiones contradictorias ni crees repositorios separados para resolver la dispersión. Consolida dentro de la raíz local del proyecto; las reglas de repositorios remotos están en `external-policy.md`.
 
 ## Registro de cambios para PR
 

@@ -20,6 +20,6 @@ Separar como mínimo:
 - preguntas abiertas;
 - cambios o versiones relevantes.
 
-Este módulo contiene documentación para lectura o descarga humana. JSON, fixtures u otros archivos consumidos por el front pertenecen al prototipo. No duplicar OpenSpec ni presentar hipótesis como requisitos. Si el Hub requiere HTML, generar una vista navegable derivada de la fuente canónica y conservar trazabilidad hacia ella.
+Este módulo contiene documentación para lectura o descarga humana. JSON, fixtures u otros archivos consumidos por el front pertenecen al prototipo. No duplicar OpenSpec ni presentar hipótesis como requisitos. Si el Hub requiere HTML, generar una vista navegable derivada de la fuente canónica y conservar trazabilidad hacia ella; con entrega directa, no hace falta.
 
-Mantener una sola landing del módulo con índice de todos los documentos hijos. Actualizar índice, enlaces, procedencia y estado en `project.yaml` al agregar o retirar documentos.
+Con Hub, mantener una sola landing del módulo con índice de los documentos hijos. Actualizar índice, enlaces, procedencia y estado en `project.yaml` al agregar o retirar documentos. Cuando un documento queda desactualizado, agregar el aviso en el propio documento.

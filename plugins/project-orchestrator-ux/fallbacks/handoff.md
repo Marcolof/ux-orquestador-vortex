@@ -5,7 +5,7 @@ Crear o actualizar el handoff cuando la propuesta tenga suficiente estabilidad o
 Incluir:
 
 - alcance y estado de aprobación;
-- enlaces a Hub, prototipo y fuentes relevantes;
+- enlaces al prototipo, al Hub si existe y a las fuentes relevantes;
 - flujos, roles y comportamientos confirmados;
 - componentes, tokens y estados interactivos;
 - datos simulados y dependencias reales esperadas;

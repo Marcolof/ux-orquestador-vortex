@@ -1,15 +1,23 @@
-schema_version: "0.3.1"
+schema_version: "0.4.0"
 last_updated: null
 
 project:
   name: null
   client: null
-  scenario: unknown
   local_root: "."
 
+# Qué trabajo UX se hace (ver references/ux-scenarios.md).
+ux:
+  primary: unknown          # new-product | feature | redesign | restyling | design-system | audit | research | usability-test | handoff
+  secondary: []
+  continuity: new           # new | continuation
+  surface: unknown          # web | mobile | service | flow | component
+  client_decision: unknown  # understand | prioritize | choose | approve | test | transfer
+  research_mode: not-applicable   # plan | synthesis | not-applicable
+
 origin:
-  mode: unresolved
-  external_repository:
+  mode: unresolved          # local-folder | external-repository | source-files | from-scratch
+  external_repository:      # eliminar si no aplica
     url: null
     ref: null
     access: read-only
@@ -21,7 +29,8 @@ origin:
 
 strategy:
   current_focus: null
-  intervention: unknown
+  intervention: unknown     # parallel-proposal | modify-original | not-applicable
+  additional_scope: []      # necesidades detectadas fuera del escenario principal
   recommended_next: []
   deferred: []
 
@@ -29,25 +38,37 @@ knowledge:
   confirmed: []
   assumptions: []
   open_questions: []
+  superseded: []
 
 sources: []
 
-architecture:
-  mode: monorepo-single-build
+# Cómo se entrega (ver references/delivery-strategy.md).
+delivery:
+  mode: pending             # hub | direct
+  primary_artifact: null
+  local_status: not-verified
+  repository: null
+  repository_status: none
+  branch: null
+  public_url: null
+  status: local-only        # local-only | pending | deployed | failed
+  last_verified: null
+
+architecture:               # completar sólo con delivery.mode: hub o front web
   build_root: "."
-  hub_route: "/"
-  deep_linking: required
+  hub_route: null
+  deep_linking: not-applicable
   module_style_isolation: required
 
-documentation:
+documentation:              # eliminar si no aplica
   source_mode: unresolved
   module_path: null
   canonical_source: null
   external_sources: []
   change_log: null
 
-frontend:
-  source_mode: unresolved
+frontend:                   # eliminar si el escenario no construye pantallas
+  source_mode: not-applicable
   scratch_input: null
   module_path: null
   canonical_source: null
@@ -58,33 +79,31 @@ frontend:
     navigation_strategy: null
     wide_table_strategy: null
 
+# Proveedor elegido por capacidad: { provider, scope: one-off | project | person, decided_at }
 capabilities: {}
 
-modules:
-  hub:
-    status: absent
-    route: "/"
-    path: null
-    children: []
-  documentation:
-    status: absent
-    route: null
-    path: null
-    children: []
-  prototype:
-    status: absent
-    fidelity: none
-    route: null
-    path: null
-    children: []
-    extraction:
-      required: true
-      status: unverified
-      entrypoint: null
-      standalone_command: null
-      shared_dependencies: []
-      adapters: []
-      module_guide: null
+# Herramientas: { status: ready | missing | deferred | failed, checked_at }
+tools: {}
+
+modules: {}
+# Ejemplo de módulo y artefacto (ver references/artifact-model.md):
+#   audit:
+#     path: modules/audit
+#     children:
+#       - id: audit-report
+#         path: modules/audit/informe.md
+#         audience: client
+#         provider: fallback
+#         status: draft
+#         evidence: observed
+#         verification: untested
+#         depends_on: []
+#   prototype:
+#     path: modules/prototype
+#     purpose: demo           # demo | testing | handoff
+#     fidelity: medium
+#     extraction:
+#       status: not-applicable  # not-applicable | unverified | partial | verified | blocked
 
 figma:
   status: none
@@ -94,19 +113,3 @@ figma:
 design_system:
   status: none
   source: null
-
-delivery:
-  local_first: true
-  local_status: not-verified
-  repository: null
-  repository_status: none
-  remote_repository_creation: user-only
-  local_git_init: pending-confirmation
-  remote_connection: user-provided-url-only
-  push_policy: explicit
-  branch: null
-  vercel_project: null
-  public_url: null
-  status: not-configured
-  last_verified: null
-  create_vercel_project: false

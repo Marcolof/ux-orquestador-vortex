@@ -1,87 +1,66 @@
 # Inicio del proyecto y repositorio de origen
 
-Usa esta referencia cuando todavía no existe `.project/project.yaml`, el origen del proyecto está sin resolver o la carpeta abierta está vacía o no corresponde al trabajo.
+Usa esta referencia cuando todavía no existe `.project/project.yaml` y el material de partida es un repositorio externo, o cuando la carpeta abierta no corresponde al trabajo. El orden de las preguntas de arranque (tipo de trabajo → origen → Hub) está en `question-hierarchy.md`.
 
-## Pregunta inicial
+## Resolver el origen sin bloquear
 
-Inspecciona primero la carpeta abierta. Si el origen no puede deducirse con seguridad, pregunta: **¿De dónde nace este proyecto?**
+Inspeccionar primero la carpeta abierta:
 
-1. usar la carpeta local abierta;
-2. partir de un repositorio externo;
-3. partir de documentos o archivos entregados;
-4. comenzar desde cero a partir de un prompt.
+- con archivos relevantes → origen `local-folder`, no preguntar;
+- vacía con un pedido claro → `from-scratch`, no preguntar;
+- con documentos o capturas entregados → `source-files`;
+- si la persona menciona un repositorio o la carpeta no corresponde al trabajo → preguntar.
 
-Esta decisión ocurre antes de diseñar el Hub o crear módulos. Pregunta una sola vez y regístrala en `project.yaml`.
+Registrar la decisión en `project.yaml` y no repetirla.
 
 ## Proyecto nacido de un repositorio externo
 
-El repositorio externo es una fuente de origen, no el repositorio de trabajo definitivo.
+El repositorio externo es una fuente de origen, no el repositorio de trabajo.
 
-1. Solicita la URL exacta y, cuando importe, rama, tag o commit.
-2. Confirma que el acceso será de lectura. No hagas push, PR ni cambios en el origen.
-3. Obtén un snapshot local temporal o de staging y léelo antes de decidir la estructura final.
-4. Clasifica el contenido:
+1. Solicitar la URL exacta y, cuando importe, rama, tag o commit.
+2. Confirmar que el acceso será de lectura. No hacer push, PR ni cambios en el origen.
+3. Obtener un snapshot local temporal y leerlo antes de decidir la estructura.
+4. Clasificar el contenido:
    - `frontend-or-mobile`: código, pantallas, componentes, estilos, assets y lógica de interacción;
    - `documentation-only`: documentos sin un front relevante;
-   - `mixed`: documentación y producto dentro del mismo repositorio;
+   - `mixed`: documentación y producto en el mismo repositorio;
    - `other`: requiere una decisión explícita antes de importar.
-5. Crea una copia local independiente dentro de la nueva raíz del proyecto. Excluye `.git` del origen, secretos, credenciales, variables privadas, caches, dependencias instaladas y artefactos de build.
-6. Reorganiza la copia según la clasificación y registra el mapeo entre rutas originales y locales.
-7. Después de importar, el proyecto debe poder continuar sin consultar ni ejecutar el repositorio externo. No configures sincronización, pulls automáticos, submódulos ni dependencias remotas salvo pedido explícito.
+5. Crear una copia local independiente dentro de la raíz del proyecto. Excluir `.git` del origen, secretos, credenciales, variables privadas, caches, dependencias instaladas y artefactos de build.
+6. Ubicar la copia según la clasificación (ver abajo) y registrar el mapeo entre rutas originales y locales.
+7. Después de importar, el proyecto continúa sin consultar el repositorio externo. No configurar sincronización, pulls automáticos, submódulos ni dependencias remotas salvo pedido explícito.
 
 ## Distribución por módulos
 
 ### Frontend o aplicación mobile
 
-El código y los recursos relevantes pasan al módulo `prototype`. Conserva la estructura original cuando ayude a fidelidad y extracción, pero integra su entrada navegable al Hub mediante un adaptador local. Si una aplicación mobile no puede ejecutarse dentro del build web del Hub, conserva el código fuente como hijo del módulo y crea una superficie de preview separada sin presentar esa preview como la aplicación nativa real.
+El código y los recursos pasan a `modules/prototype/`. Conservar la estructura original cuando ayude a la fidelidad. Si el proyecto tiene Hub, integrar su entrada mediante un adaptador local. Si una app mobile no puede ejecutarse en el build web, conservar el código como hijo del módulo y crear una preview separada sin presentarla como la app nativa real.
 
 ### Sólo documentación
 
-Los documentos pasan al módulo `documentation`. No crees un módulo de prototipo vacío.
+Los documentos pasan a `modules/documentation/`. No crear un módulo de prototipo vacío.
 
 ### Repositorio mixto
 
-Separa:
-
-- documentación humana → módulo `documentation`;
-- front, componentes, assets, datos y lógica de interacción → módulo `prototype`;
+- documentación humana → `modules/documentation/`;
+- front, componentes, assets, datos y lógica → `modules/prototype/`;
 - configuración compartida imprescindible para el build → raíz o paquete compartido explícito.
 
-No dupliques archivos para simplificar la separación. Define una ubicación canónica y documenta las dependencias reales.
+No duplicar archivos. Definir una ubicación canónica y documentar las dependencias reales.
 
 ## Trazabilidad de la importación
 
-Crea o actualiza:
+Crear o actualizar:
 
 - `SOURCE.md`: URL, referencia, fecha, alcance y licencia o restricciones conocidas;
 - `IMPORT-MAP.md`: ruta original → módulo y ruta local;
 - `CHANGES.md`: cambios realizados después del snapshot.
 
-Registra en `project.yaml` la clasificación, el snapshot, la copia local y estos documentos.
+Registrar en `project.yaml` la clasificación, el snapshot y estos documentos.
 
-## Repositorio remoto del proyecto
+## Repositorio de trabajo
 
-Una vez creada y validada la copia local independiente, pregunta:
-
-1. continuar trabajando sólo en local;
-2. conectar un repositorio remoto existente mediante una URL proporcionada por el usuario.
-
-El Orchestrator nunca crea el repositorio remoto. Si el usuario aún no tiene uno, indícale que cree un repositorio vacío en GitHub, GitLab u otro proveedor de su elección y que luego proporcione su URL exacta. No uses una skill, API o CLI para crear ese remoto.
-
-Inicializar Git dentro de la copia local es distinto de crear un repositorio remoto y está permitido sólo después de explicar el cambio y obtener confirmación. Antes de conectar el remoto proporcionado, verifica:
-
-- URL, proveedor, propietario y visibilidad esperados;
-- que no sea la URL del repositorio externo de origen;
-- rama de destino y estado del árbol local;
-- que no haya secretos, credenciales ni archivos excluidos pendientes;
-- si el remoto está vacío o si su historial es compatible.
-
-Configura como `origin` únicamente el repositorio de destino confirmado por el usuario. La fuente externa debe quedar sólo en `SOURCE.md`, sin remoto Git; si existe una razón explícita para conservarla como remoto de lectura, usa un nombre inequívoco como `upstream-source` y no la habilites como destino de push.
-
-La autorización para conectar el remoto no autoriza crear commits ni hacer push. Solicita confirmaciones separadas para inicializar Git local, configurar el remoto, crear el commit inicial y subir cambios. Si el remoto tiene contenido o un historial no relacionado, detente, presenta el conflicto y no fuerces ni reescribas nada.
-
-No crees un proyecto nuevo de Vercel. Si más adelante se publica, reutiliza un proyecto y una URL autorizados por el usuario.
+Trabajar sólo en local es válido. Si la persona quiere un repositorio remoto, seguir `external-policy.md`: el Orchestrator nunca lo crea, y git local, conexión, commit y push requieren autorizaciones separadas.
 
 ## Actualizaciones posteriores del origen
 
-La copia local no depende del repositorio externo. Si el usuario solicita incorporar una versión posterior, trata la operación como una nueva importación controlada: compara referencias, muestra el delta, protege cambios locales y actualiza trazabilidad. No hagas pull automático.
+La copia local no depende del repositorio externo. Si se pide incorporar una versión posterior, tratarlo como una nueva importación controlada: comparar referencias, mostrar el delta, proteger cambios locales y actualizar trazabilidad. No hacer pull automático.

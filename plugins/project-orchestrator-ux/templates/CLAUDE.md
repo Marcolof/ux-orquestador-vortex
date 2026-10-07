@@ -6,31 +6,37 @@
 
 ## Cómo trabajar en este proyecto
 
-- Leer `.project/project.yaml` para conocer estado y estrategia actuales.
-- Confirmar el alcance antes de intervenir código existente cuando la estrategia no esté resuelta.
+- Leer `.project/project.yaml` para conocer escenario, entrega y estado actuales.
 - Distinguir requisitos confirmados, supuestos y preguntas abiertas.
-- Mantener el Hub como home y los módulos alineados con sus artefactos hijos reales.
-- Diseñar y validar primero en localhost.
-- Mantener un solo build y rutas internas bajo la URL del proyecto.
-- Nunca crear repositorios remotos ni proyectos nuevos de Vercel. El usuario crea o elige el repositorio y proporciona su URL; inicializar Git local, conectar el remoto, crear commits y hacer push requieren autorizaciones separadas.
-- Respetar el stack, los tokens y las convenciones documentadas en el proyecto.
+- Confirmar la estrategia antes de intervenir código existente.
+- No mover ni reorganizar archivos originales; lo nuevo va en `modules/`.
+- Excluir datos personales de los entregables al cliente.
+- Diseñar y validar primero en local.
+- Respetar el stack, los tokens y las convenciones documentadas.
+- Git y publicación: nunca crear repositorios remotos ni proyectos de despliegue; cada acción (git local, conectar, commit, push, publicar) requiere su propia autorización.
+
+## Trabajo y entrega
+
+- Escenario: {{UX_SCENARIO}}
+- Entrega: {{DELIVERY_MODE}}
+- Entregable principal: {{PRIMARY_ARTIFACT}}
 
 ## Fuentes de verdad
 
 - Estado del proyecto: `.project/project.yaml`
 - Comportamiento funcional: {{FUNCTIONAL_SOURCE}}
 - Documentación narrativa: {{DOCUMENTATION_SOURCE}}
+- Evidencia (auditoría, investigación, testing): {{EVIDENCE_SOURCES}}
 - Prototipo: {{PROTOTYPE_SOURCE}}
 - Diseño/Figma: {{DESIGN_SOURCE}}
 
-Los documentos para personas viven en el módulo de documentación. Los datos consumidos por el front viven en el módulo del prototipo. Las fuentes externas se trabajan desde copias locales trazables.
-
-## Navegación y módulos
+<!-- Incluir sólo si delivery.mode = hub -->
+## Hub y módulos
 
 - Hub: {{HUB_ROUTE}}
 - Módulos y deep links: {{MODULE_ROUTES}}
-- Registros de cambios de fuentes externas: {{SOURCE_CHANGE_LOGS}}
 
+<!-- Incluir sólo si prototype.purpose = handoff -->
 ## Extracción del prototipo
 
 - Entry point: {{PROTOTYPE_ENTRYPOINT}}
@@ -38,11 +44,13 @@ Los documentos para personas viven en el módulo de documentación. Los datos co
 - Paquetes compartidos imprescindibles: {{PROTOTYPE_SHARED_DEPENDENCIES}}
 - Adapters e integraciones pendientes: {{PROTOTYPE_ADAPTERS}}
 
-## Validación y publicación
+## Fuentes externas
 
-{{VALIDATION_AND_PUBLISHING_RULES}}
+- Registros de cambios: {{SOURCE_CHANGE_LOGS}}
 
-Al cerrar un hito local, preguntar si se continúa en local, se conecta un repositorio existente mediante la URL proporcionada por el usuario o se suben cambios al remoto ya conectado.
+## Validación
+
+{{VALIDATION_RULES}}
 
 ## Decisiones abiertas
 

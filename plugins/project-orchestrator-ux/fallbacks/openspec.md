@@ -1,16 +1,19 @@
-# Fallback: OpenSpec
+# Respaldo: especificación y OpenSpec
+
+## Cuándo especificar
+
+Según `references/ux-scenarios.md` (sección Especificación): siempre que cambie comportamiento, navegación funcional, datos, permisos o validaciones. Un restyling usa criterios visuales y lista de preservación; una auditoría puede citar requisitos sin crear cambios.
+
+## Si el proyecto ya usa OpenSpec
+
+Verificar versión y convenciones locales antes de escribir. Especificar comportamiento, no decisiones visuales. Respetar el flujo de changes y archive del proyecto y validar con la herramienta real.
 
 ## Si OpenSpec no está disponible
 
-1. Buscar una skill visible para instalar o configurar OpenSpec.
-2. Solicitar autorización antes de instalar o inicializar herramientas.
-3. Si no se instala, ofrecer documentación funcional temporal en Markdown o diferir la formalización.
-4. No llamar “OpenSpec” al Markdown temporal ni simular comandos o estructura que no se hayan verificado.
+1. Si el proyecto lo necesita, ofrecer instalarlo según `references/tool-setup.md`, buscando antes una skill de instalación compatible.
+2. Si no se instala, escribir la especificación en Markdown en la fuente funcional del proyecto (`modules/documentation/` o la indicada en `CLAUDE.md`).
+3. No llamar “OpenSpec” al Markdown ni simular comandos o estructura no verificados.
 
-## Documentación temporal
+## Especificación en Markdown
 
-Registrar comportamiento confirmado con requisitos claros y escenarios de ejemplo, además de supuestos y preguntas abiertas separados. Mantener una ruta de migración para llevar sólo lo confirmado a OpenSpec más adelante.
-
-## Si OpenSpec está disponible
-
-Verificar su versión y las convenciones locales antes de escribir. Especificar comportamiento, no decisiones visuales. Respetar el flujo de changes y archive adoptado por el proyecto y validar el resultado con la herramienta real.
+Por requisito: identificador, enunciado verificable, escenarios de ejemplo (dado / cuando / entonces), recorrido o estado del prototipo que lo muestra, y estado (`confirmed` o `assumption`). Supuestos y preguntas abiertas en secciones separadas. Mantener una ruta de migración para llevar sólo lo confirmado a OpenSpec más adelante.

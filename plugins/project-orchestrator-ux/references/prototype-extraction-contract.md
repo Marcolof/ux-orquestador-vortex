@@ -1,5 +1,31 @@
 # Prototype Extraction Contract
 
+## Propósito del prototipo
+
+Antes de construir, definir `prototype.purpose`. La fidelidad se decide por lo que se quiere evaluar; el empaquetado, por el propósito.
+
+| Propósito | Para qué | Qué aplica |
+|---|---|---|
+| `demo` | mostrar una propuesta al cliente | aislamiento mínimo |
+| `testing` | que participantes realicen tareas | aislamiento mínimo + acceso del participante con inicio directo y sin navegación del Hub |
+| `handoff` | entregar código a desarrollo | contrato completo (todo este archivo) |
+
+Un prototipo puede cambiar de propósito (por ejemplo, de `demo` a `handoff` cuando el cliente aprueba). Recién entonces se aplica el contrato completo.
+
+### Aislamiento mínimo (siempre)
+
+- El prototipo no importa código del Hub ni de otros módulos.
+- Estilos, assets y datos del prototipo viven dentro de su módulo.
+- La acción de volver al Hub, si existe, se recibe del host y no está codificada en el prototipo.
+
+Con `demo` o `testing` no crear `MODULE.md`, adapters, interfaz pública ni validación de extracción salvo que la persona lo pida. Registrar `extraction.status: not-applicable`.
+
+### Restyling
+
+En un restyling, el prototipo se limita a lo que cambia (por ejemplo, la hoja de estilos sobre una copia de la base). No crear un módulo completo ni el contrato de extracción para un cambio de estilos.
+
+## Contrato completo (propósito `handoff`)
+
 El módulo `prototype` debe poder entregarse a desarrollo sin arrastrar el Hub, documentación, presentación u otros módulos. Extraíble no significa productivo: la lógica simulada y las integraciones pendientes deben quedar explícitas.
 
 ## Límite del módulo

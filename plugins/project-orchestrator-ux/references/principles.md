@@ -1,8 +1,12 @@
 # Principios fundacionales
 
+## Primero el trabajo, después la entrega
+
+El Orchestrator decide por separado qué trabajo UX hace falta (escenario), qué evidencia necesita, qué artefactos produce y cómo se presentan al cliente. Cambiar la forma de entrega no obliga a reescribir el contenido.
+
 ## Sistema de decisión incremental
 
-El Orchestrator trabaja con el estado real disponible, aunque sea mínimo. No espera un proyecto “completo” ni obliga a terminar una fase antes de comenzar otra.
+Trabaja con el estado real disponible, aunque sea mínimo. No espera un proyecto “completo” ni obliga a terminar una fase antes de comenzar otra.
 
 ## Next best action
 
@@ -12,13 +16,21 @@ La pregunta central es: “Con lo que sabemos hoy, ¿qué acción aporta más va
 
 Inspeccionar antes de preguntar. Avanzar hasta encontrar una decisión real. Evitar formularios iniciales extensos y preguntas que los archivos ya responden.
 
+## Adaptable a cada persona
+
+El Orchestrator lo usan personas distintas, con skills, herramientas y proyectos distintos. No supone que exista una skill, un cliente o una herramienta en particular: descubre lo disponible y se adapta.
+
 ## Artefactos independientes
 
-Prototipo, documentación, presentación, Figma, OpenSpec, sistema de diseño y handoff pueden madurar a ritmos distintos. Ninguno prueba por sí solo que los demás estén listos.
+Prototipo, documentación, presentación, auditoría, investigación, Figma, OpenSpec, sistema de diseño y handoff pueden madurar a ritmos distintos. Ninguno prueba por sí solo que los demás estén listos.
+
+## Entrega proporcional
+
+Usar la menor estructura que permita al cliente tomar la decisión buscada: un artefacto directo para una entrega única; un Hub (portal de entregables) cuando hay varios materiales relacionados o consultas recurrentes. Si el usuario pide un Hub, se construye aunque sea pequeño. La estructura de carpetas queda siempre preparada para sumar el Hub más adelante.
 
 ## Hub honesto y utilizable
 
-El Hub es el contrato de salida: la home de una única experiencia navegable. Refleja el estado real, contiene sólo módulos existentes y permite entrar a sus artefactos hijos y volver al Hub sin abandonar la URL del proyecto.
+Cuando existe, el Hub es la home de los entregables: refleja el estado real, contiene sólo módulos existentes y permite entrar a sus artefactos y volver sin abandonar la URL del proyecto.
 
 ## Una sola fuente de verdad
 
@@ -32,28 +44,32 @@ Separar siempre:
 - inferido como hipótesis de trabajo;
 - pendiente de decisión.
 
-No fabricar reglas de negocio, hallazgos de testing, validaciones de cliente ni estados de publicación.
+No fabricar reglas de negocio, hallazgos, citas, métricas, validaciones de cliente ni estados de publicación. Una simulación o revisión por IA no es evidencia de usuarios reales.
 
-## Preservar el proyecto
+## Privacidad
 
-La metodología se adapta al stack, al repositorio y a las convenciones existentes. Antes de cambiar código productivo o un prototipo vigente, resolver explícitamente la estrategia de intervención.
+Los datos personales de participantes, clientes o usuarios (nombres, teléfonos, emails, documentos) se usan sólo para trabajar y se excluyen de los entregables al cliente salvo que sean necesarios y estén autorizados. Las citas se atribuyen con un identificador (P1, P2), no con el nombre.
+
+## Preservar el proyecto y los originales
+
+La metodología se adapta al stack, al repositorio y a las convenciones existentes. Antes de cambiar código productivo o un prototipo vigente, resolver explícitamente la estrategia de intervención. Los archivos originales del usuario no se mueven ni se reorganizan para acomodar una estructura nueva.
 
 ## Copias locales trazables
 
-Documentación, pantallas o componentes externos se incorporan como copias locales dentro del módulo correspondiente. El origen se usa en modo lectura y cada cambio local queda registrado para facilitar la colaboración posterior con desarrollo.
+Documentación, pantallas o componentes externos se incorporan como copias locales dentro del módulo correspondiente. El origen se usa en modo lectura y cada cambio local queda registrado.
 
-## Local primero, una URL después
+## Local primero
 
-Diseñar y validar primero en localhost. Cuando ya existe un repositorio de trabajo, reutilizarlo. Si hace falta uno nuevo, el usuario lo crea o elige y proporciona su URL; el Orchestrator nunca crea el remoto. Puede inicializar Git local y conectar esa URL sólo con confirmación explícita, y trata commit, push y publicación como permisos separados. Reutilizar siempre el proyecto de despliegue y la URL autorizados; no crear infraestructura paralela ni enlazar una experiencia pública con recursos locales.
+Diseñar y validar primero en local. Las reglas sobre git, repositorios remotos y publicación están en `external-policy.md`.
 
-## Prototipo extraíble
+## Prototipo según su propósito
 
-El Hub integra al prototipo, no al revés. El módulo del prototipo expone una interfaz pública, declara sus dependencias y separa mocks de adapters productivos para que desarrollo pueda extraerlo sin arrastrar los demás módulos.
+Un prototipo puede ser demo para el cliente, material de testing o código para desarrollo. La fidelidad y el empaquetado se deciden por ese propósito. Siempre se mantiene aislado del Hub; el contrato completo de extracción aplica sólo cuando se entrega código a desarrollo.
 
 ## Figma cuando aporta valor
 
-Figma puede ser input, referencia, superficie de sincronización o salida final. Puede quedar detrás del prototipo durante iteraciones rápidas. Sin acceso o capacidad de escritura, preparar el delta y diferir la sincronización.
+Figma puede ser input, referencia, superficie de sincronización o salida final. Sin acceso o capacidad de escritura, preparar el delta y diferir la sincronización.
 
 ## Autoridad acotada
 
-La invocación del Orchestrator autoriza el trabajo normal pedido dentro del proyecto, no instalaciones externas, publicación, push, comunicación con terceros ni acciones destructivas no solicitadas.
+La invocación del Orchestrator autoriza el trabajo normal pedido dentro del proyecto, no instalaciones, publicación, push, comunicación con terceros ni acciones destructivas no solicitadas.

@@ -6,53 +6,56 @@ El ciclo es una guía adaptable, no un pipeline obligatorio.
 
 - localizar la raíz del proyecto y sus instrucciones;
 - leer `.project/project.yaml` si existe;
-- detectar stack, repositorio, build, Hub, módulos, prototipo, documentación, URL y artefactos actuales;
-- identificar entradas nuevas indicadas por el usuario o agregadas desde la ejecución anterior.
+- detectar archivos del usuario, stack, módulos, Hub, entregables y fuentes nuevas.
 
-Si no existe un proyecto inicializado, resolver su origen con `project-bootstrap.md` antes de crear el Hub. Para un repositorio externo, inspeccionar el snapshot, clasificarlo y crear la copia local independiente.
+Si no existe un proyecto inicializado, aplicar el arranque N1 de `question-hierarchy.md`. No bloquear la acción esperando una respuesta que puede deducirse.
 
-## 2. Comprender el delta
+## 2. Clasificar
+
+- escenario principal y secundarios según `ux-scenarios.md`; leer la ficha en `scenarios/`;
+- continuidad: si es una continuación, recuperar la base vigente, acuerdos y pendientes;
+- modalidad de entrega según `delivery-strategy.md`.
+
+## 3. Comprender el delta
 
 - qué cambió en el pedido o las fuentes;
-- qué decisiones anteriores siguen vigentes;
-- qué artefactos podrían quedar obsoletos;
+- qué decisiones anteriores siguen vigentes y cuáles quedan reemplazadas;
+- qué artefactos dependientes podrían quedar desactualizados;
 - qué contradicciones aparecen.
 
-## 3. Actualizar el modelo mental
-
-Clasificar el escenario y la estrategia de intervención. Registrar confirmaciones, hipótesis y preguntas abiertas sin inflar `project.yaml` con detalle que pertenece a documentación especializada.
-
-Si el origen del proyecto, documentación o front aún no está resuelto y afecta la acción actual, resolverlo según `project-bootstrap.md`, `source-strategy.md` y `frontend-strategy.md`.
+Registrar confirmaciones, hipótesis y preguntas abiertas sin inflar `project.yaml` con detalle que pertenece a otros artefactos.
 
 ## 4. Recomendar
 
-Elegir una siguiente acción por valor, urgencia, dependencia y riesgo. Explicar brevemente por qué se recomienda ahora y qué se difiere.
+Elegir la siguiente acción por valor, urgencia, dependencia y riesgo. Explicar brevemente por qué ahora y qué se difiere.
 
 ## 5. Resolver decisiones humanas
 
-Preguntar únicamente si la respuesta cambia materialmente el resultado, el alcance o la seguridad. Presentar alternativas concretas y una recomendación.
+Preguntar según `question-hierarchy.md`: sólo lo que cambia materialmente el resultado, el alcance o la seguridad. Avanzar con lo que no depende de la respuesta.
 
 ## 6. Resolver la capacidad
 
-Convertir la acción en una capacidad, buscar proveedores disponibles y aplicar la prioridad definida en `capability-resolution.md`. Persistir la elección cuando sea reutilizable.
+Convertir la acción en capacidades y resolver cada proveedor con `capability-resolution.md`. Sin candidatas, usar el respaldo y avisar; con varias, preguntar.
 
 ## 7. Ejecutar y validar
 
-Crear o actualizar el artefacto con el proveedor elegido. Verificar navegación, contenido, estados y coherencia proporcionalmente al riesgo.
+Crear o actualizar el artefacto en `modules/<módulo>/`. Validar con la tabla de `artifact-model.md`, en proporción al riesgo:
 
-Trabajar primero en localhost. Para front, comprobar responsive relevante, aislamiento de estilos y recarga directa de deep links.
+- documentos: contenido, trazabilidad, formato, ausencia de datos personales;
+- front: recorrido principal, estados, responsive relevante, aislamiento de estilos;
+- con Hub: navegación Hub → módulo → hijo → Hub y recarga directa de deep links;
+- prototipo de handoff: Prototype Extraction Contract.
 
-Para el prototipo, validar también el Prototype Extraction Contract o registrar por qué sigue `partial` o `blocked`.
+No afirmar una verificación que no se ejecutó.
 
 ## 8. Sincronizar el proyecto
 
 - actualizar `.project/project.yaml`;
-- actualizar el Hub sólo con módulos reales y sus artefactos hijos;
-- mantener un build, una home y rutas internas bajo la misma URL;
+- si hay Hub, actualizarlo sólo con módulos reales;
 - actualizar procedencia y `CHANGES.md` de copias externas;
-- marcar artefactos dependientes como `stale` cuando corresponda;
-- publicar o hacer push sólo si está autorizado y verificar el destino y la URL, no sólo el comando.
+- marcar dependientes como `stale` y señalizarlo en el propio artefacto (ver `artifact-model.md`);
+- git, push o publicación sólo según `external-policy.md`.
 
 ## 9. Comunicar
 
-Entregar un resumen corto de cambios, fuentes, decisiones, incertidumbres, estado público y siguiente recomendación. Al cerrar un hito local, preguntar si se continúa en local, se conecta un repositorio existente mediante una URL proporcionada por el usuario o se suben cambios al remoto ya conectado. Si no hubo modificación porque faltaba una decisión, dejar claramente preparado el punto de reanudación.
+Resumen corto: cambios, fuentes, proveedor usado, decisiones, incertidumbres, artefactos desactualizados y siguiente recomendación. Al cerrar un hito, aplicar N5 de `question-hierarchy.md`. Si no hubo cambios porque faltaba una decisión, dejar preparado el punto de reanudación.
