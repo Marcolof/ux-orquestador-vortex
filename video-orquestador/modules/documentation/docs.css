@@ -1,0 +1,24 @@
+:root{--bg:#F5F6FA;--ink:#121A2F;--mute:#68718F;--line:#D5DAE8;--card:#fff;--accent:#7C3AED;--tint:#F0E8FF;--code:#EEF0F7}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1424;--ink:#E8ECF8;--mute:#9AA3C2;--line:#2A3250;--card:#171D33;--accent:#A78BFA;--tint:#2A2150;--code:#1F2742}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{display:flex;gap:20px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card);font-size:14px;position:sticky;top:0}
+.bar a{color:var(--ink);text-decoration:none;font-weight:600}.bar a:hover{color:var(--accent)}
+.bar .back{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.doc{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 12px}h2{font-size:21px;margin:32px 0 8px}h3{font-size:17px}
+p,li{color:var(--ink)}
+code{background:var(--code);padding:1px 6px;border-radius:6px;font:13px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px 16px;border-radius:10px;overflow:auto}pre code{background:none;padding:0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--tint);font-weight:700;white-space:nowrap}tr:last-child td{border-bottom:0}
+.src{color:var(--mute);font-size:13px;margin-top:32px}
+.list{list-style:none;padding:0;display:grid;gap:12px;margin:20px 0}
+.list a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.list a:hover{border-color:var(--accent)}.list strong{display:block;font-size:17px}.list span{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#B45309;background:#FDF0DC;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.tag.rev{color:#6D28D9;background:#F0E8FF}
+@media (prefers-color-scheme:dark){.tag{color:#FBBF24;background:#3B2A0E}.tag.rev{color:#C4B5FD;background:#2A2150}}

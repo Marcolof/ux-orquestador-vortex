@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "project-orchestrator-ux",
+  "displayName": "Project Orchestrator UX",
+  "version": "0.4.1",
+  "description": "Orquesta trabajos UX local-first —producto nuevo, feature, rediseño, restyling, sistema de diseño, auditoría, investigación, test y handoff— con entrega adaptable y Hub opcional como portal de entregables.",
+  "author": {
+    "name": "VORTEX"
+  },
+  "keywords": [
+    "ux",
+    "product-design",
+    "prototype",
+    "orchestration",
+    "hub",
+    "documentation",
+    "deep-linking",
+    "monorepo",
+    "prototype-extraction",
+    "repository-import",
+    "ux-audit",
+    "ux-research",
+    "usability-testing",
+    "design-system"
+  ]
+}

@@ -1,0 +1,150 @@
+schema_version: "0.4.0"
+last_updated: "2026-10-08"
+
+project:
+  name: Cómo funciona Project Orchestrator UX
+  client: VORTEX (uso interno)
+  local_root: "."
+
+ux:
+  primary: unknown          # No encaja en los 9 escenarios: material explicativo (documentación + presentación). Hueco del catálogo.
+  secondary: []
+  continuity: continuation  # Actualiza un video existente de la v0.3.1 a la v0.4.0
+  surface: flow
+  client_decision: understand
+  research_mode: not-applicable
+
+origin:
+  mode: local-folder
+
+strategy:
+  current_focus: "Resumen del workflow del Orquestador v0.4.0, con Hub desde el cual ver la presentación (video)"
+  intervention: modify-original   # Autorizado por la persona: "podés mover carpetas sin preocuparte, no es un proyecto importante"
+  additional_scope: []
+  recommended_next:
+    - "Completar GUION.md como fuente única (locución literal, textos en pantalla, mensajes de pie)"
+    - "Actualizar src/script.ts y las escenas 2 a 8 a la v0.4.0"
+    - "Renderizar el MP4 si se necesita (out/ está vacía)"
+  deferred: []
+
+knowledge:
+  confirmed:
+    - "El video actual describe la v0.3.1: 8 escenas, 3:00, 1920x1080, 30 fps (modules/documentation/GUION.md, modules/presentation/src/theme.ts)"
+    - "Hub creado en la raíz y servido en http://localhost:4740 (2026-10-08); git y publicación quedan para después, con autorización aparte"
+    - "Hoy sólo existe el reproductor web (modules/presentation/dist/index.html); no hay MP4 renderizado"
+    - "La persona pidió un Hub para ver la presentación y un resumen del workflow del nuevo orquestador"
+  assumptions:
+    - "La v0.3.1 del video no necesita conservarse como versión aparte (la persona indicó que el proyecto no es importante); no hay git para recuperarla"
+  open_questions:
+    - "¿Se necesita el MP4 renderizado además del reproductor web?"
+  superseded: []
+
+decisions:
+  - decision: "Estructura de monorepo: modules/presentation (proyecto Remotion completo, movido como unidad), modules/documentation (GUION.md), Hub en la raíz"
+    basis: user
+    date: "2026-10-08"
+  - decision: "Entrega con Hub"
+    basis: user
+    date: "2026-10-08"
+
+sources:
+  - type: document
+    location: modules/documentation/GUION.md
+    role: canonical-draft
+    note: "Incompleto: la locución literal está en src/script.ts y faltan 3 mensajes de pie"
+  - type: code
+    location: modules/presentation/src/script.ts
+    role: canonical (locución y mensajes de pie)
+
+delivery:
+  mode: hub
+  primary_artifact: presentation-video
+  local_status: local-verified
+  repository: null
+  repository_status: none
+  branch: null
+  public_url: null
+  status: local-only
+  last_verified: null
+
+architecture:
+  build_root: "."
+  hub_route: "/"
+  deep_linking: not-applicable
+  module_style_isolation: required
+
+capabilities: {}
+tools: {}
+
+modules:
+  hub:
+    status: draft
+    route: "/"
+    path: index.html
+    provider: fallback
+    server: "node serve.mjs   # http://localhost:4740 (start-hub.cmd)"
+    children: [presentation, documentation]
+    verification: local-verified   # 2026-10-08: rutas, enlaces Hub<->módulos, móvil y bloqueo de node_modules/.project
+  documentation:
+    path: modules/documentation
+    landing: modules/documentation/index.html
+    children:
+      - id: historial
+        path: modules/documentation/HISTORIAL.md
+        view: modules/documentation/historial.html
+        audience: internal
+        provider: fallback
+        status: draft
+        freshness: current
+        evidence: observed      # versiones y fechas tomadas de los ZIP, el git del plugin y este estado
+        verification: content-reviewed
+        update_action: "Sumar una fila al historial y actualizar el roadmap en cada cambio relevante"
+      - id: handoff
+        path: modules/documentation/HANDOFF.md
+        view: modules/documentation/handoff.html
+        audience: internal
+        provider: fallback
+        status: draft
+        freshness: current
+        evidence: observed
+        verification: content-reviewed
+        depends_on: [video-player, guion, hub]
+      - id: guion
+        path: modules/documentation/GUION.md
+        view: modules/documentation/guion.html   # derivada: node modules/documentation/build.mjs
+        audience: internal
+        provider: manual
+        status: review          # 2026-10-08: reescrito para la v0.4.0, pendiente de revisión de la persona
+        freshness: current
+        evidence: assumption    # contenido basado en las reglas del plugin 0.4.0; ejemplo ilustrativo
+        verification: content-reviewed
+  presentation:
+    path: modules/presentation
+    purpose: demo
+    fidelity: high
+    children:
+      - id: video-player
+        path: modules/presentation/dist/index.html
+        audience: client
+        provider: manual
+        status: review          # 2026-10-08: actualizado a la v0.4.0 según GUION.md y estilizado; pendiente de revisión
+        freshness: current
+        depends_on: [guion]
+        evidence: assumption    # ejemplo ilustrativo; sin locución grabada
+        note: "2:00 (línea interna de 180 s a 1,5×, TIME_SCALE en src/theme.ts); velocidades 0.75/1/1.5/2×. Fotogramas de revisión en out/stills/. MP4 sin renderizar."
+        verification: local-verified   # abre desde el Hub, reproduce y vuelve al Hub
+    commands:
+      studio: "npm run dev   # puerto 4730"
+      web_build: "npm run web   # genera dist/index.html"
+      render: "npm run render   # genera out/*.mp4"
+    extraction:
+      status: not-applicable
+
+figma:
+  status: none
+  source: none
+  sync: not-required-yet
+
+design_system:
+  status: none
+  source: null

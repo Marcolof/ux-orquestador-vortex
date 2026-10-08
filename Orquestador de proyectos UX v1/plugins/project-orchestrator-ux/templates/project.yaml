@@ -1,0 +1,120 @@
+schema_version: "0.4.0"
+last_updated: null
+
+project:
+  name: null
+  client: null
+  local_root: "."
+
+# Qué trabajo UX se hace (ver references/ux-scenarios.md).
+ux:
+  primary: unknown          # new-product | feature | redesign | restyling | design-system | audit | research | usability-test | handoff
+  secondary: []
+  continuity: new           # new | continuation
+  surface: unknown          # web | mobile | service | flow | component
+  client_decision: unknown  # understand | prioritize | choose | approve | test | transfer
+  research_mode: not-applicable   # plan | synthesis | not-applicable
+
+origin:
+  mode: unresolved          # local-folder | external-repository | source-files | from-scratch
+  external_repository:      # eliminar si no aplica
+    url: null
+    ref: null
+    access: read-only
+    classification: null
+    imported_at: null
+    local_snapshot: null
+    source_manifest: null
+    import_map: null
+
+strategy:
+  current_focus: null
+  intervention: unknown     # parallel-proposal | modify-original | not-applicable
+  additional_scope: []      # necesidades detectadas fuera del escenario principal
+  recommended_next: []
+  deferred: []
+
+knowledge:
+  confirmed: []             # sólo lo explícito en una fuente o confirmado por la persona
+  assumptions: []
+  open_questions: []
+  superseded: []
+
+# Decisiones tomadas: { decision, basis: user | recommended-default | deduced, date }
+decisions: []
+
+sources: []
+
+# Cómo se entrega (ver references/delivery-strategy.md).
+delivery:
+  mode: pending             # hub | direct
+  primary_artifact: null
+  local_status: not-verified  # not-verified | content-reviewed | local-verified
+  repository: null
+  repository_status: none
+  branch: null
+  public_url: null
+  status: local-only        # local-only | pending | deployed | failed
+  last_verified: null
+
+architecture:               # completar sólo con delivery.mode: hub o front web
+  build_root: "."
+  hub_route: null
+  deep_linking: not-applicable
+  module_style_isolation: required
+
+documentation:              # eliminar si no aplica
+  source_mode: unresolved
+  module_path: null
+  canonical_source: null
+  external_sources: []
+  change_log: null
+
+frontend:                   # eliminar si el escenario no construye pantallas
+  source_mode: not-applicable
+  scratch_input: null
+  module_path: null
+  canonical_source: null
+  external_sources: []
+  change_log: null
+  responsive:
+    status: unresolved
+    navigation_strategy: null
+    wide_table_strategy: null
+
+# Sólo elecciones entre opciones con alcance project: { provider, scope: project, decided_at }.
+# Respaldo sin elegir, elecciones one-off y capacidades internas (hub) no se registran aquí.
+capabilities: {}
+
+# Herramientas: { status: ready | missing | deferred | failed, checked_at }
+tools: {}
+
+modules: {}
+# Ejemplo de módulo y artefacto (ver references/artifact-model.md):
+#   audit:
+#     path: modules/audit
+#     children:
+#       - id: audit-report
+#         path: modules/audit/informe.md
+#         audience: client
+#         provider: fallback
+#         status: draft           # draft | review | approved
+#         freshness: current      # current | stale (+ stale_reason, update_action)
+#         evidence: observed
+#         verification: untested  # untested | content-reviewed | local-verified | public-verified | failed
+#         depends_on: []
+#   prototype:
+#     path: modules/prototype
+#     purpose: demo           # demo | testing | handoff
+#     fidelity: medium
+#     extraction:
+#       status: not-applicable  # not-applicable | unverified | partial | verified | blocked
+
+figma:
+  status: none
+  source: none
+  sync: not-required-yet
+
+design_system:
+  status: none
+  source: null
