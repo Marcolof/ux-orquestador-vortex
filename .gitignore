@@ -1,0 +1,15 @@
+# Documentos internos que no se publican
+documentos externos/
+
+# Dependencias, builds y artefactos generados
+**/node_modules/
+video-orquestador/modules/presentation/out/
+*.zip
+*.pptx
+
+# Corridas de evals (se regeneran; los resultados están en evals/results/)
+Orquestador de proyectos UX v1/evals/runs/
+
+# Sistema
+.DS_Store
+Thumbs.db
