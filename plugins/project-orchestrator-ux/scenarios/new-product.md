@@ -12,7 +12,7 @@ Pasar de una idea o brief a una propuesta que el cliente pueda recorrer y evalua
 
 ## Pregunta N2
 
-Si falta algo que cambia la propuesta (por ejemplo, qué cuenta como “reclamo” o quién es el usuario principal), preguntarlo una vez y avanzar con hipótesis marcadas en lo demás.
+Si falta algo que cambia la propuesta (por ejemplo, qué cuenta como “reclamo” o quién es el usuario principal), preguntarlo una vez y avanzar con hipótesis marcadas en lo demás. Esta pregunta va antes que la del Hub y es bloqueante para subir de fidelidad: sin respuesta, no construir más allá del brief, el flujo y, como máximo, un wireframe de baja fidelidad del camino común a las hipótesis.
 
 ## Capacidades típicas
 

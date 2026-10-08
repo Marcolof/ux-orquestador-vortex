@@ -46,14 +46,19 @@ Una carpeta vacía con un pedido claro se interpreta como “desde cero”; no b
 
 Explicar en una línea: el Hub reúne los entregables en una página con tarjetas y navegación de ida y vuelta.
 
-| Escenario | Recomendación |
+| Escenario | Acción |
 |---|---|
-| Construir | Sí, si habrá varios materiales (prototipo + presentación + documentación) |
-| Evaluar con un solo entregable | No por ahora; la estructura queda lista para sumarlo |
-| Evaluar con varias entregas | Sí |
-| Handoff | Usar el existente si lo hay; si no, no |
+| Construir con varios materiales previstos (prototipo + presentación + documentación) | Preguntar, recomendando Sí |
+| Construir con un único entregable (restyling, sistema de diseño) | No preguntar: `direct` y avisar en una línea que se puede sumar después |
+| Evaluar con un solo entregable (auditoría, plan o síntesis, plan de test) | No preguntar: `direct` y avisar en una línea que se puede sumar después |
+| Evaluar con varias entregas | Preguntar, recomendando Sí |
+| Handoff | Usar el existente si lo hay; si no, `direct` |
 
-Opciones: `Sí, generar Hub` · `No por ahora (entregables directos)`. Registrar `delivery.mode`. En ambos casos crear la estructura de `delivery-strategy.md`.
+Si el pedido menciona un Hub, portal o dashboard, aplicarlo sin preguntar. Opciones cuando se pregunta: `Sí, generar Hub` · `No por ahora (entregables directos)`. Registrar `delivery.mode`. En todos los casos crear la estructura de `delivery-strategy.md`.
+
+### Prioridad entre preguntas
+
+El Hub es reversible; el contenido no. Si el escenario tiene una pregunta N2 que cambia la propuesta (por ejemplo, qué cuenta como “reclamo” en un producto nuevo), va antes que la del Hub. Si la del Hub queda pendiente, se recomienda al cierre.
 
 ## N2 · Preguntas por escenario
 

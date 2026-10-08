@@ -20,6 +20,10 @@ Entregar a desarrollo lo necesario para implementar la propuesta aprobada sin co
 - `HANDOFF.md` (desde `templates/HANDOFF.md`) con comportamiento confirmado separado de supuestos, componentes y estados, datos e integraciones, criterios de aceptación y pendientes;
 - enlaces directos a pantallas y estados relevantes.
 
+## Prototipo aprobado
+
+Si el prototipo está `approved`, la opción recomendada es no modificarlo: documentar cada acoplamiento y marcar la extracción `partial`, o hacer las adecuaciones técnicas en una copia de trabajo. Modificar el aprobado sólo con pedido explícito.
+
 ## No hacer
 
 - Declarar el prototipo extraíble sin ejecutar las verificaciones.

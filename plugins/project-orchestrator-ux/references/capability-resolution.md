@@ -51,6 +51,8 @@ Preguntar el alcance sólo cuando hubo elección entre opciones:
 
 Registrar proveedor, alcance y fecha. Si `${CLAUDE_PLUGIN_DATA}` no está disponible, guardar sólo en el proyecto.
 
+Si se usó el respaldo sin elegir entre opciones, o la elección fue `one-off`, no escribir `capabilities.<cap>`: alcanza con `provider` en el contrato del artefacto. Las capacidades internas (por ejemplo `hub`) no se registran.
+
 ## Herramientas faltantes
 
 Si la capacidad requiere una herramienta que no está operativa (Figma, OpenSpec, Node, navegador), seguir `tool-setup.md`. Si no puede instalarse, usar el respaldo sin presentarlo como equivalente.
@@ -68,9 +70,9 @@ Después de la ejecución:
 
 1. verificar el resultado contra el criterio;
 2. moverlo o integrarlo si quedó fuera del módulo, y retirar estructuras duplicadas (por ejemplo, un hub generado por la skill) con aviso;
-3. registrar proveedor y procedencia en el artefacto;
+3. registrar proveedor y procedencia en el contrato del artefacto en `project.yaml` y en el cierre al usuario, no en el cuerpo de entregables para el cliente (ver `artifact-model.md`);
 4. si la skill chocó con una regla, avisar y adaptar el resultado u ofrecer el respaldo.
 
 ## Respaldos
 
-Los procedimientos de `fallbacks/` son el mínimo responsable para cada capacidad, no un sustituto equivalente de una skill especializada. Al usarlos, decirlo en el cierre.
+Los procedimientos de `fallbacks/` son el mínimo responsable para cada capacidad, no un sustituto equivalente de una skill especializada. Al usarlos, decirlo en el cierre al usuario, no dentro del entregable.

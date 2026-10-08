@@ -29,15 +29,20 @@ Registrar en `project.yaml`:
 - `depends_on`: artefactos, pantallas o deep links de los que depende;
 - última actualización.
 
-Y tres estados separados, porque no significan lo mismo:
+Y cuatro estados separados, porque no significan lo mismo:
 
 | Campo | Valores | Qué dice |
 |---|---|---|
-| `status` | `draft`, `review`, `approved`, `stale` | madurez y aprobación del cliente |
+| `status` | `draft`, `review`, `approved` | madurez y aprobación del cliente |
+| `freshness` | `current`, `stale` | si sigue alineado con sus fuentes; con `stale`, agregar `stale_reason` y `update_action` |
 | `evidence` | `none`, `assumption`, `observed`, `validated` | qué respalda su contenido |
-| `verification` | `untested`, `local-verified`, `public-verified`, `failed` | si se comprobó técnicamente |
+| `verification` | `untested`, `content-reviewed`, `local-verified`, `public-verified`, `failed` | qué se comprobó |
 
-Un documento puede estar `approved` y a la vez necesitar actualización porque cambió su fuente.
+Un documento puede estar `approved` y `stale` a la vez: lo aprobó el cliente, pero cambió su fuente.
+
+`verification` describe lo que realmente se comprobó: `content-reviewed` para un documento revisado en contenido; `local-verified` sólo si además se abrió y se comprobaron enlaces, anexos o recorridos. Si se modifica un artefacto ya verificado, vuelve a `untested` hasta verificarlo de nuevo, y `delivery.local_status` vuelve a `not-verified`.
+
+La procedencia (qué skill o procedimiento lo produjo) se registra en el contrato del artefacto en `project.yaml` y en el cierre al usuario. En el cuerpo de un entregable con `audience: client` no se nombra al Orchestrator, sus procedimientos ni ids de capacidades: alcanza una línea de método (por ejemplo, “revisión experta sobre snapshot del 2026-10-01”).
 
 Cuando proviene de una fuente externa, registrar además origen, referencia importada, ubicación de la copia local y registro de cambios.
 
@@ -46,10 +51,11 @@ Cuando proviene de una fuente externa, registrar además origen, referencia impo
 Al cambiar un artefacto, pantalla o deep link:
 
 1. Buscar los artefactos que lo tienen en `depends_on` o que lo citan.
-2. Para cada dependiente afectado, decidir: actualizarlo ahora (si está dentro del pedido) o marcarlo `stale`.
+2. Para cada dependiente afectado, decidir: actualizarlo ahora (si está dentro del pedido y no está `approved`) o marcarlo `freshness: stale`.
 3. Registrar `stale_reason` (qué cambió, cuándo) y `update_action` (qué hay que hacer).
 4. **Señalizarlo en el propio artefacto**, no sólo en el YAML: un aviso visible de “Desactualizado: <motivo>” en la presentación o documento, y los enlaces a destinos que ya no existen desactivados o anotados. Un artefacto `approved` no se modifica en su contenido sin decisión, pero sí recibe el aviso.
-5. No invalidar todo el proyecto en bloque: un cambio de estilo puede afectar capturas de una presentación sin alterar los hallazgos de una investigación.
+5. Una ruta o pantalla retirada redirige a la que la reemplaza o queda como ancla oculta; no se convierte en una pantalla visible dentro del recorrido del cliente. Registrarla en `retired_routes` del módulo.
+6. No invalidar todo el proyecto en bloque: un cambio de estilo puede afectar capturas de una presentación sin alterar los hallazgos de una investigación.
 
 Un acuerdo reemplazado se registra como `superseded` en `knowledge`, con la fecha y la fuente del cambio. Revisar si hipótesis reemplazadas quedaron citadas como requisitos en otros artefactos.
 

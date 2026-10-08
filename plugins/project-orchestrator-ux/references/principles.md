@@ -52,7 +52,7 @@ Los datos personales de participantes, clientes o usuarios (nombres, teléfonos,
 
 ## Preservar el proyecto y los originales
 
-La metodología se adapta al stack, al repositorio y a las convenciones existentes. Antes de cambiar código productivo o un prototipo vigente, resolver explícitamente la estrategia de intervención. Los archivos originales del usuario no se mueven ni se reorganizan para acomodar una estructura nueva.
+La metodología se adapta al stack, al repositorio y a las convenciones existentes. Antes de cambiar código productivo o un prototipo vigente, resolver explícitamente la estrategia de intervención. Una estrategia ya registrada se aplica, no sólo se cita para evitar preguntar. Un artefacto aprobado no se modifica sin pedido explícito: los cambios van en una versión nueva. Los archivos originales del usuario no se mueven ni se reorganizan para acomodar una estructura nueva.
 
 ## Copias locales trazables
 

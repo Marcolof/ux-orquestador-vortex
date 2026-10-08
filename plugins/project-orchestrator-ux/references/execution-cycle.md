@@ -53,7 +53,7 @@ No afirmar una verificación que no se ejecutó.
 - actualizar `.project/project.yaml`;
 - si hay Hub, actualizarlo sólo con módulos reales;
 - actualizar procedencia y `CHANGES.md` de copias externas;
-- marcar dependientes como `stale` y señalizarlo en el propio artefacto (ver `artifact-model.md`);
+- marcar dependientes como `freshness: stale` y señalizarlo en el propio artefacto (ver `artifact-model.md`);
 - git, push o publicación sólo según `external-policy.md`.
 
 ## 9. Comunicar

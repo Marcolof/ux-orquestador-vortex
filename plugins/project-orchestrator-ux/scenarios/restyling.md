@@ -35,7 +35,8 @@ Si aparece una necesidad funcional (un texto engañoso, un dato oculto, un conse
 
 ## No hacer
 
-- Crear Hub, módulo de prototipo completo o paquete de extracción para un cambio que es esencialmente de estilos.
+- Crear por defecto un Hub, un módulo de prototipo completo o un paquete de extracción para un cambio que es esencialmente de estilos. La entrega es `direct` salvo que la persona pida Hub.
+- Abrir otros módulos (por ejemplo, sistema de diseño) que no se pidieron; ofrecerlos al cierre.
 - Cambiar textos funcionales, flujos o validaciones.
 
 ## Validación

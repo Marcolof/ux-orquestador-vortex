@@ -14,4 +14,4 @@ Usar cuando la presentación aporta valor y no hay una skill compatible.
 7. Exportar a otro formato sólo si la persona lo necesita.
 8. Validar legibilidad, navegación, enlaces, aislamiento y vigencia respecto de sus fuentes.
 
-Registrar en `depends_on` las pantallas, deep links e informes que cita. Cuando cambien, marcarla `stale` y agregar un aviso visible en la propia presentación (ver `references/artifact-model.md`).
+Registrar en `depends_on` las pantallas, deep links e informes que cita. Cuando cambien, marcarla `freshness: stale` y agregar un aviso visible en la propia presentación (ver `references/artifact-model.md`).

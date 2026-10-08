@@ -35,10 +35,13 @@ strategy:
   deferred: []
 
 knowledge:
-  confirmed: []
+  confirmed: []             # sólo lo explícito en una fuente o confirmado por la persona
   assumptions: []
   open_questions: []
   superseded: []
+
+# Decisiones tomadas: { decision, basis: user | recommended-default | deduced, date }
+decisions: []
 
 sources: []
 
@@ -46,7 +49,7 @@ sources: []
 delivery:
   mode: pending             # hub | direct
   primary_artifact: null
-  local_status: not-verified
+  local_status: not-verified  # not-verified | content-reviewed | local-verified
   repository: null
   repository_status: none
   branch: null
@@ -79,7 +82,8 @@ frontend:                   # eliminar si el escenario no construye pantallas
     navigation_strategy: null
     wide_table_strategy: null
 
-# Proveedor elegido por capacidad: { provider, scope: one-off | project | person, decided_at }
+# Sólo elecciones entre opciones con alcance project: { provider, scope: project, decided_at }.
+# Respaldo sin elegir, elecciones one-off y capacidades internas (hub) no se registran aquí.
 capabilities: {}
 
 # Herramientas: { status: ready | missing | deferred | failed, checked_at }
@@ -94,9 +98,10 @@ modules: {}
 #         path: modules/audit/informe.md
 #         audience: client
 #         provider: fallback
-#         status: draft
+#         status: draft           # draft | review | approved
+#         freshness: current      # current | stale (+ stale_reason, update_action)
 #         evidence: observed
-#         verification: untested
+#         verification: untested  # untested | content-reviewed | local-verified | public-verified | failed
 #         depends_on: []
 #   prototype:
 #     path: modules/prototype

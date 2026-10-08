@@ -8,11 +8,12 @@ Agregar o modificar una funcionalidad dentro de un producto o flujo existente, c
 
 - Recuperar la base vigente: comportamiento confirmado, acuerdos, versión del prototipo y artefactos que dependen de ella.
 - Identificar entrada al flujo, reglas, permisos, datos y estados afectados.
-- Detectar si el pedido contradice algo confirmado. Si lo hace, tratarlo como cambio a un acuerdo y registrar el anterior como `superseded`, no sobrescribirlo.
+- Detectar si el pedido contradice algo confirmado. Si contradice un acuerdo del cliente (acta, aprobación), el nuevo comportamiento queda como propuesta pendiente de validación del cliente (`knowledge.assumptions` o `strategy.additional_scope`), no en `knowledge.confirmed`, y el acuerdo vigente no se reescribe. El acuerdo anterior pasa a `superseded` sólo cuando el cliente acepta el cambio; hasta entonces se registra el conflicto.
+- Si el proyecto ya registra una estrategia de intervención (por ejemplo `parallel-proposal`), aplicarla: no editar en el lugar lo que la estrategia protege.
 
 ## Pregunta N2
 
-La que defina el comportamiento si la base no lo resuelve (por ejemplo, qué estados filtra un filtro, qué pasa si no hay resultados). Si el proyecto no tiene formato de especificación, preguntar también si usar OpenSpec o Markdown.
+La que defina el comportamiento si la base no lo resuelve (por ejemplo, qué estados filtra un filtro, qué pasa si no hay resultados). Si el proyecto no tiene formato de especificación, preguntar también si usar OpenSpec o Markdown. Mientras se espera la respuesta, redactar el delta con la decisión pendiente marcada.
 
 ## Especificación
 
@@ -25,7 +26,8 @@ Antes de implementar, escribir los requisitos verificables del delta en la fuent
 ## Resultado mínimo
 
 - delta especificado;
-- prototipo actualizado con el delta, conservando las rutas existentes;
+- prototipo con el delta. Si la estrategia es `parallel-proposal`, o si un artefacto `approved` depende de las pantallas que cambian, hacerlo en una versión nueva dentro del módulo (otra ruta o carpeta) y conservar la vigente. Si no se cumple ninguna de las dos, preguntar antes de editar en el lugar;
+- rutas existentes conservadas. Una ruta retirada redirige a la pantalla que la reemplaza o queda como ancla oculta; no se agrega una pantalla visible al recorrido del cliente;
 - dependientes revisados: documentación y presentación actualizadas o marcadas como desactualizadas en el propio archivo.
 
 ## No hacer

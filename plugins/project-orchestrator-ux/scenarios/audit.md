@@ -26,7 +26,7 @@ Informe con, por hallazgo: ubicación, tarea o pantalla, evidencia, problema, cr
 
 ## Entrega
 
-Con un único informe, `delivery.mode: direct` salvo que la persona pida Hub. El informe vive en `modules/audit/`.
+Con un único informe, `delivery.mode: direct` salvo que la persona pida Hub. El informe vive en `modules/audit/`. Si es para el cliente, ofrecer al cierre (sin crearla por defecto) una vista legible derivada del informe, por ejemplo HTML o PDF.
 
 ## No hacer
 

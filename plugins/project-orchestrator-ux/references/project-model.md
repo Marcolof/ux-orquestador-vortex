@@ -12,6 +12,9 @@ Al crear el archivo, partir de `${CLAUDE_PLUGIN_ROOT}/templates/project.yaml` y 
 - No duplicar instrucciones de `CLAUDE.md`, documentación funcional, OpenSpec ni las reglas de `external-policy.md`.
 - Valores desconocidos como `unknown` o `null`; no completarlos por intuición. Distinguir `pending` (falta decidir) de `not-applicable` (no aplica a este escenario).
 - Actualizar `last_updated` sólo cuando cambie el estado registrado.
+- Los pedidos del usuario van en `strategy.current_focus`, no en `knowledge.confirmed`.
+- Una decisión tomada por defecto, o aceptada con “elegí la que recomendás”, se registra en `decisions` con `basis: recommended-default`; no como `confirmed` ni como “elegida por el usuario”.
+- No borrar campos heredados de versiones anteriores; si dejan de aplicar, anotarlo.
 
 ## Núcleo mínimo
 
@@ -28,9 +31,11 @@ Al crear el archivo, partir de `${CLAUDE_PLUGIN_ROOT}/templates/project.yaml` y 
 
 ## Estados sugeridos
 
-- artefacto: `absent`, `draft`, `review`, `approved`, `stale`;
+- artefacto: `absent`, `draft`, `review`, `approved`;
+- vigencia: `current`, `stale`;
 - evidencia: `none`, `assumption`, `observed`, `validated`;
-- verificación: `untested`, `local-verified`, `public-verified`, `failed`;
+- verificación: `untested`, `content-reviewed`, `local-verified`, `public-verified`, `failed`;
+- `delivery.local_status`: `not-verified`, `content-reviewed`, `local-verified`;
 - fidelidad del prototipo: `none`, `wireframe`, `medium`, `high`;
 - propósito del prototipo: `not-applicable`, `demo`, `testing`, `handoff`;
 - extracción: `not-applicable`, `unverified`, `partial`, `verified`, `blocked`;
@@ -49,6 +54,7 @@ Si `schema_version` es anterior a `0.4.0`:
 
 - leerlo como `delivery.mode: hub` y conservar Hub, rutas y módulos;
 - inferir `ux.primary` del pedido actual, sin reescribir la historia;
-- `prototype.purpose`: `handoff` si `extraction.required: true` y ya hubo entrega a desarrollo; si no, `demo`;
+- `prototype.purpose`: `handoff` si `extraction.required: true` y ya hubo entrega a desarrollo; si no, `demo`. Conservar `extraction.required` tal como estaba y, si queda `purpose: demo`, poner `extraction.status: not-applicable` con `extraction.note: "se aplica al pasar a handoff"`;
+- un artefacto con `status: stale` pasa a `freshness: stale` y conserva su último `status` de aprobación;
 - agregar los campos nuevos sólo cuando se escriba el archivo por otro motivo, y actualizar `schema_version`;
 - no reorganizar carpetas ni cambiar la modalidad automáticamente.

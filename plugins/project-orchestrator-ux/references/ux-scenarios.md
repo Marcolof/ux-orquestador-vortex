@@ -16,6 +16,8 @@ El escenario dice qué trabajo UX se hace. Se registra en `project.yaml` (`ux.pr
 | | `usability-test` | Test de usabilidad: plan, guion y acceso del participante | delega o ejecuta el respaldo | `scenarios/usability-test.md` |
 | Transferir | `handoff` | Entrega a desarrollo | ejecuta | `scenarios/handoff.md` |
 
+En cada ficha, “Capacidades típicas” son opciones, no una lista a cumplir: producir lo que pide el **Resultado mínimo** y ofrecer el resto al cierre.
+
 ## Señales de clasificación
 
 | Señal en el pedido o los archivos | Escenario probable |
