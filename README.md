@@ -4,7 +4,7 @@ Plugin de uso interno para diseñadores que trabajan con Claude. Orquesta trabaj
 
 ## Estado
 
-Versión `0.4.0`.
+Versión `0.4.1` (plantilla de handoff alineada con la 0.4).
 
 - **9 escenarios de trabajo:** producto nuevo, feature o evolutivo, rediseño UX, restyling, sistema de diseño, auditoría, investigación, test de usabilidad y handoff a desarrollo. Cada uno con su resultado mínimo y su validación.
 - **Entrega adaptable:** al iniciar un proyecto pregunta si se genera un Hub (portal de entregables). La estructura de carpetas queda siempre preparada para sumarlo después.
@@ -20,7 +20,7 @@ Nunca crea repositorios remotos ni proyectos de despliegue, y no publica ni hace
 ## Instalar el ZIP en Claude Desktop
 
 1. Abrir `Plugins` y elegir la opción para importar un archivo.
-2. Seleccionar `project-orchestrator-ux-0.4.0-claude.zip`.
+2. Seleccionar `project-orchestrator-ux-0.4.1-claude.zip`.
 3. Confirmar que `Project Orchestrator UX` quede activo. Si había una versión anterior, reemplazarla.
 4. Abrir la carpeta del proyecto en una sesión de Code.
 5. Escribir `/ux-orchestrate` y el pedido, por ejemplo: `/ux-orchestrate Auditá el checkout de este sitio`.
