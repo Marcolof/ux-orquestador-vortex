@@ -1,0 +1,247 @@
+import React from "react";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { GOLPES, Icono, K, PASO, Piezas, lupa, sans } from "./piezas";
+import { FPS, animacion, golpe, ida, lin, mix, prog, resorte, suave } from "./tiempo";
+
+const letra = (s: number, c: string, w = 700): React.CSSProperties => ({ fontFamily: sans, fontSize: s, fontWeight: w, color: c, letterSpacing: s > 60 ? "-.045em" : "-.015em", lineHeight: 1.06 });
+
+/** Título que sube palabra por palabra desde una máscara y se va hacia arriba */
+const Titulo: React.FC<{ t: number; a: number; b: number; lineas: string[]; x: number; y: number; s: number; c: string; centro?: boolean }> = ({ t, a, b, lineas, x, y, s, c, centro }) => {
+  if (t < a || t > b + 0.7) return null;
+  let n = 0;
+  return (
+    <div style={{ position: "absolute", left: centro ? 0 : x, width: centro ? 1920 : undefined, textAlign: centro ? "center" : "left", top: y, ...letra(s, c, 800), whiteSpace: "nowrap", zIndex: 5 }}>
+      {lineas.map((l) => (
+        <div key={l}>
+          {l.split(" ").map((p, j) => {
+            const k = n++, e = prog(t, a + k * 0.075, 0.95), f = ida(t, b + k * 0.025, 0.42);
+            return (
+              <span key={j} style={{ display: "inline-block", overflow: "hidden", padding: "0 .06em .16em", margin: "0 -.06em -.16em", marginRight: ".17em", verticalAlign: "top" }}>
+                <span style={{ display: "inline-block", transform: `translateY(${(1 - e) * 115 - f * 120}%) rotate(${(1 - e) * 7}deg)`, transformOrigin: "0 100%" }}>{p}</span>
+              </span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+/** Antes → ahora: la línea de la 0.5 gira y deja ver la de la 6.2 */
+const Versus: React.FC<{ t: number; a: number; b: number; gira: number; antes: string; ahora: string; x: number; y: number; oscuro?: boolean }> = ({ t, a, b, gira, antes, ahora, x, y, oscuro }) => {
+  if (t < a || t > b + 0.6) return null;
+  const e = prog(t, a, 0.7) * (1 - ida(t, b, 0.4)), g = resorte(t, gira, 0.9);
+  const cara = (v: string, texto: string, ang: number, nuevo: boolean) => (
+    <div style={{ position: "absolute", left: 0, top: 0, display: "flex", alignItems: "center", gap: 18, transform: `rotateX(${ang}deg) translateZ(34px)`, backfaceVisibility: "hidden", whiteSpace: "nowrap", ...letra(36, oscuro ? K.blanco : K.tinta, 600) }}>
+      <span style={{ background: nuevo ? (oscuro ? K.blanco : K.violeta) : "transparent", boxShadow: nuevo ? "none" : `inset 0 0 0 3px ${oscuro ? K.claro : K.gris}`, color: nuevo ? (oscuro ? K.hondo : K.blanco) : oscuro ? K.lila : K.gris, borderRadius: 99, padding: "13px 24px", fontWeight: 800, fontSize: 32 }}>{v}</span>
+      <span style={{ opacity: nuevo ? 1 : 0.86 }}>{texto}</span>
+    </div>
+  );
+  return (
+    <div style={{ position: "absolute", left: x, top: y, height: 68, opacity: e, transform: `translateY(${(1 - prog(t, a, 0.7)) * 30}px)`, perspective: 1400, zIndex: 5 }}>
+      <div style={{ transformStyle: "preserve-3d", height: 68, transform: `translateZ(-34px) rotateX(${g * 90}deg)` }}>
+        {cara("0.5", antes, 0, false)}
+        {cara("6.2", ahora, -90, true)}
+      </div>
+    </div>
+  );
+};
+
+/** Color que inunda la pantalla desde un punto */
+const Inunda: React.FC<{ t: number; a: number; x: number; y: number; c: string }> = ({ t, a, x, y, c }) => {
+  if (t < a) return null;
+  const r = suave(t, a, a + 0.95) * 2300;
+  return <div style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: "50%", background: c }} />;
+};
+
+const PEDIDO = "Revisá si este checkout es accesible";
+
+const Chip: React.FC<{ t: number; a: number; y: number; icono: "clave" | "nota"; texto: string; reposo: number }> = ({ t, a, y, icono, texto, reposo }) => {
+  if (t < a || t > 29.9) return null;
+  const choque = a + 0.75, w = 400, tope = 1190 - w / 2;
+  const va = lin(t, a, choque) ** 1.7;
+  const x = t < choque ? mix(-300, tope, va) : mix(tope, reposo, resorte(t, choque, 1.1));
+  const f = prog(t, choque, 0.4);
+  return (
+    <div style={{ position: "absolute", left: x - w / 2, top: y - 52, width: w, height: 104, borderRadius: 30, background: K.tinta, boxShadow: `inset 0 0 0 4px ${f > 0 ? K.rojo : K.claro}`, display: "flex", alignItems: "center", justifyContent: "center", gap: 20, transform: `rotate(${golpe(t, choque, 0.7) * -7}deg)`, opacity: 1 - ida(t, 29.2, 0.35), zIndex: 3, ...letra(36, K.blanco, 700) }}>
+      <svg width={44} height={44} viewBox="0 0 24 24" fill="none" stroke={f > 0 ? K.rojo : K.claro} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+        {icono === "clave" ? <><circle cx="8" cy="15" r="4.5" /><path d="m11.3 11.7 8.2-8.2M16 7l3 3" /></> : <path d="M5 4h14v11l-5 5H5zM19 15h-5v5M9 9h6M9 13h3" />}
+      </svg>
+      {texto}
+    </div>
+  );
+};
+
+const ARTEFACTOS = ["Prototipo", "Presentación", "Especificación", "Informe"];
+
+export const Comparacion: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = animacion(frame / FPS);
+
+  // Cámara: deriva lenta y un empuje en los cambios de escena.
+  const cam = 1 + 0.018 * Math.sin((frame / FPS) * 0.42) + 0.05 * (golpe(t, 6.1, 1.1) + golpe(t, 21.2, 1) + golpe(t, 36.4, 1) + golpe(t, 49.1, 1.2));
+  const sacude = GOLPES.reduce((s, g) => s + Math.sin((t - g.t) * 70) * 9 * Math.max(0, 1 - Math.abs(t - g.t - 0.14) / 0.16), 0);
+
+  const hojaSale = ida(t, 6.2, 0.55);
+  const tipeo = Math.round(lin(t, 15.0, 16.75) * PEDIDO.length);
+  const barraO = prog(t, 14.4, 0.8) * (1 - ida(t, 21.0, 0.4));
+  const cliente = prog(t, 22.3, 0.9) * (1 - ida(t, 29.2, 0.45));
+  const entra = suave(t, PASO, PASO + 1.75);
+  const L = lupa(t);
+  const listo = resorte(t, 34.95, 0.9);
+  const lamina = resorte(t, 29.6, 1) * (1 - ida(t, 36.35, 0.4));
+  const red = 1 - ida(t, 43.8, 0.35);
+  const cifras = 1 - ida(t, 48.9, 0.4);
+  const cambio = resorte(t, 39.25, 0.8);
+  const cuenta = (a: number, de: number, h: number) => Math.round(mix(de, h, suave(t, a, a + 1.2))).toLocaleString("es-AR", { useGrouping: "always" } as unknown as Intl.NumberFormatOptions);
+
+  const filaCifra = (n: number, y: number, a: number, nombre: string, de: number, h: number) => {
+    const e = prog(t, a, 0.8);
+    return (
+      <div key={nombre} style={{ position: "absolute", left: 120, top: y - 75, width: 830, height: 150, opacity: e * cifras, transform: `translateY(${(1 - e) * 50}px)`, display: "flex", alignItems: "center" }}>
+        <span style={{ ...letra(38, K.lila, 600), width: 330, lineHeight: 1.2 }}>{nombre}</span>
+        <span style={{ ...letra(42, K.claro, 600), width: 160, textAlign: "right" }}>{de.toLocaleString("es-AR", { useGrouping: "always" } as unknown as Intl.NumberFormatOptions)}</span>
+        <svg width={50} height={30} viewBox="0 0 50 30" style={{ margin: "0 22px" }} fill="none" stroke={K.claro} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round"><path d="M4 15h40M32 4l12 11-12 11" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(t, a + 0.4, 0.6)} opacity={t > a + 0.4 ? 1 : 0} /></svg>
+        <span style={{ ...letra(n === 2 ? 76 : 96, K.blanco, 800), fontVariantNumeric: "tabular-nums" }}>{cuenta(a + 0.4, de, h)}</span>
+      </div>
+    );
+  };
+
+  return (
+    <AbsoluteFill style={{ background: K.papel, overflow: "hidden" }}>
+      <Inunda t={t} a={6.2} x={1360} y={540} c={K.violeta} />
+      <Inunda t={t} a={21.2} x={1210} y={742} c={K.tinta} />
+      <Inunda t={t} a={29.2} x={1210} y={540} c={K.lila} />
+      <Inunda t={t} a={36.4} x={1370} y={540} c={K.papel} />
+      <Inunda t={t} a={43.8} x={400} y={720} c={K.hondo} />
+      <Inunda t={t} a={49.1} x={960} y={390} c={K.violeta} />
+
+      <AbsoluteFill style={{ transform: `translateX(${sacude}px) scale(${cam})` }}>
+        {/* 1 · El manual */}
+        {t < 6.9 && (
+          <>
+            <div style={{ position: "absolute", left: 1010, top: 130, width: 700, height: 820, borderRadius: 26, background: K.blanco, boxShadow: "0 40px 90px rgba(20,30,60,.16)", transform: `translateY(${(1 - prog(t, -0.6, 1.1)) * 80}px) scale(${1 - hojaSale * 0.25}) rotate(${hojaSale * -8}deg)`, opacity: 1 - hojaSale }}>
+              {Array.from({ length: 20 }, (_, i) => (
+                <div key={i} style={{ position: "absolute", left: 80, top: 126 + Math.floor(i / 2) * 68 + (i % 2) * 20, height: 8, borderRadius: 4, background: K.linea, width: (400 + ((i * 97) % 150)) * prog(t, 0.45 + i * 0.09, 0.6) }} />
+              ))}
+            </div>
+            <Titulo t={t} a={0.5} b={5.9} x={120} y={330} s={132} c={K.tinta} lineas={["Primero", "fue un", "manual."]} />
+            <div style={{ position: "absolute", left: 124, top: 796, ...letra(40, K.gris, 500), lineHeight: 1.35, opacity: prog(t, 2.1, 0.9) * (1 - ida(t, 5.8, 0.4)), transform: `translateY(${(1 - prog(t, 2.1, 0.9)) * 26}px)` }}>Todo el criterio UX,<br />escrito en un solo lugar.</div>
+          </>
+        )}
+
+        {/* 2 · El equipo */}
+        <Titulo t={t} a={7.3} b={13.4} x={120} y={218} s={150} c={K.blanco} lineas={["Ahora es un equipo."]} />
+        <Versus t={t} a={7.9} b={13.4} gira={9.7} antes="Una sola skill" ahora="Diez especialidades que trabajan juntas" x={124} y={118} oscuro />
+
+        {/* 3 · Con tus palabras */}
+        <Titulo t={t} a={14.3} b={20.9} x={0} y={120} s={124} c={K.blanco} lineas={["Pedilo con tus palabras."]} centro />
+        {barraO > 0 && (
+          <div style={{ position: "absolute", left: 410, top: 350, width: 1100, height: 140, borderRadius: 70, background: K.tinta, opacity: barraO, transform: `scale(${0.9 + 0.1 * resorte(t, 14.4, 1) - 0.03 * golpe(t, 17.0, 0.35)})`, boxShadow: "0 26px 60px rgba(45,10,110,.35)", display: "flex", alignItems: "center", paddingLeft: 60, boxSizing: "border-box", ...letra(46, K.blanco, 600) }}>
+            <span style={{ whiteSpace: "pre" }}>{PEDIDO.slice(0, tipeo)}</span>
+            <span style={{ width: 4, height: 54, marginLeft: 6, background: K.claro, opacity: t < 16.9 && (tipeo < PEDIDO.length && t > 15 ? true : Math.floor(t * 2.4) % 2 === 0) ? 1 : 0 }} />
+            <span style={{ position: "absolute", right: 24, top: 24, width: 92, height: 92, borderRadius: 46, background: K.violeta, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${1 + 0.18 * golpe(t, 17.0, 0.4)})` }}>
+              <svg width={44} height={44} viewBox="0 0 24 24" fill="none" stroke={K.blanco} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" /></svg>
+            </span>
+          </div>
+        )}
+        {t > 17.2 && t < 21.5 && (
+          <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: 1 - ida(t, 20.9, 0.35) }} fill="none" stroke={K.claro} strokeWidth={6} strokeLinecap="round">
+            {[660, 1260].map((x, i) => <path key={x} d={`M960 494 C960 590 ${x} 540 ${x} 622`} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(t, 17.2 + i * 0.3, 0.7)} />)}
+          </svg>
+        )}
+        <div style={{ position: "absolute", left: 0, width: 1920, top: 826, textAlign: "center", ...letra(38, K.blanco, 600), opacity: prog(t, 18.7, 0.7) * (1 - ida(t, 20.8, 0.35)) }}>El orquestador elige quién lo resuelve.</div>
+
+        {/* 4 · Seguridad */}
+        <Titulo t={t} a={22.4} b={28.9} x={120} y={196} s={104} c={K.blanco} lineas={["Frena lo que", "no debe salir."]} />
+        <Versus t={t} a={21.7} b={28.9} gira={23.95} antes="Reglas escritas" ahora="Controles automáticos" x={124} y={98} oscuro />
+        {cliente > 0 && (
+          <div style={{ position: "absolute", left: 1330, top: 300, width: 480, height: 640, borderRadius: 40, background: K.blanco, opacity: cliente, transform: `translateX(${(1 - cliente) * 160}px) scale(${1 + 0.03 * golpe(t, PASO + 1.6, 0.5)})`, boxSizing: "border-box", padding: "42px 44px" }}>
+            <div style={letra(36, K.tinta, 800)}>Lo que ve el cliente</div>
+            <div style={{ marginTop: 34, height: 250, borderRadius: 24, background: K.lila }} />
+            <div style={{ marginTop: 28, height: 18, width: 330, borderRadius: 9, background: K.linea }} />
+          </div>
+        )}
+        <Chip t={t} a={GOLPES[0].t - 0.75} y={GOLPES[0].y} icono="clave" texto="Clave de API" reposo={760} />
+        <Chip t={t} a={GOLPES[1].t - 0.75} y={GOLPES[1].y} icono="nota" texto="Nota interna" reposo={560} />
+        {t > PASO && t < 29.9 && (
+          <div style={{ position: "absolute", left: mix(-300, 1570, entra) - 196, top: mix(864, 858, entra) - 46, width: 392, height: 92, borderRadius: 26, background: K.verde, display: "flex", alignItems: "center", justifyContent: "center", gap: 16, opacity: 1 - ida(t, 29.2, 0.4), zIndex: 6, ...letra(36, K.blanco, 700) }}>
+            Propuesta
+            <svg width={42} height={42} viewBox="0 0 24 24" fill="none" stroke={K.blanco} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.6 4.6L19 7.5" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(t, PASO + 1.6, 0.5)} opacity={t > PASO + 1.6 ? 1 : 0} /></svg>
+          </div>
+        )}
+
+        {/* 5 · Revisión */}
+        {lamina > 0 && t > 29.4 && t < 37 && <div style={{ position: "absolute", left: 920, top: 156, width: 900, height: 800, borderRadius: 40, background: K.blanco, boxShadow: "0 40px 90px rgba(70,30,150,.18)", opacity: Math.min(1, lamina), transform: `scale(${0.9 + 0.1 * lamina})` }} />}
+        <Titulo t={t} a={30.3} b={36.0} x={120} y={404} s={112} c={K.tinta} lineas={["Una segunda", "mirada antes", "de entregar."]} />
+        <Versus t={t} a={29.75} b={36.0} gira={31.95} antes="Revisaba su propio trabajo" ahora="Un revisor independiente" x={124} y={300} />
+
+        {/* 6 · Impacto */}
+        <Titulo t={t} a={37.5} b={43.4} x={120} y={214} s={104} c={K.tinta} lineas={["Un cambio,", "y todo lo que", "mueve."]} />
+        <Versus t={t} a={36.95} b={43.4} gira={39.15} antes="Actualizaba o avisaba" ahora="También respeta tus pausas" x={124} y={112} />
+        {t > 37.4 && t < 44.3 && (
+          <>
+            <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: red }} fill="none" strokeLinecap="round">
+              {ARTEFACTOS.map((n, i) => {
+                const y = 180 + i * 240;
+                return <path key={n} d={`M680 720 C930 720 950 ${y} 1200 ${y}`} stroke={i === 1 ? K.ambar : K.violeta} strokeWidth={6} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(t, 38.0 + i * 0.12, 1)} />;
+              })}
+            </svg>
+            <div style={{ position: "absolute", left: 120, top: 610, width: 560, height: 220, opacity: prog(t, 37.8, 0.6) * red, zIndex: 5, boxSizing: "border-box", padding: "40px 50px" }}>
+              <div style={letra(34, K.lila, 600)}>El alta tiene</div>
+              <div style={{ position: "relative", height: 92, marginTop: 10, overflow: "hidden", ...letra(76, K.blanco, 800) }}>
+                <div style={{ position: "absolute", transform: `translateY(${-cambio * 110}%)` }}>dos pasos</div>
+                <div style={{ position: "absolute", transform: `translateY(${(1 - cambio) * 110}%)` }}>tres pasos</div>
+              </div>
+            </div>
+            {ARTEFACTOS.map((n, i) => {
+              const v = prog(t, 40.6 + i * 0.28, 0.5);
+              return (
+                <div key={n} style={{ position: "absolute", left: 1200, top: 180 + i * 240 - 89, width: 600, height: 178, opacity: prog(t, 37.9 + i * 0.08, 0.6) * red, zIndex: 5, boxSizing: "border-box", padding: "42px 48px" }}>
+                  <div style={{ ...letra(44, K.tinta, 800), transform: `translateY(${(1 - v) * 24}px)` }}>{n}</div>
+                  <div style={{ ...letra(32, i === 1 ? "#92400E" : "#0B7A55", 700), marginTop: 12, opacity: v }}>{i === 1 ? "En pausa, como pediste" : "Actualizado"}</div>
+                </div>
+              );
+            })}
+          </>
+        )}
+
+        {/* 7 · Cifras y cierre */}
+        <Titulo t={t} a={44.5} b={48.8} x={120} y={120} s={112} c={K.blanco} lineas={["Más capacidad, menos texto."]} />
+        {t > 44.6 && t < 49.6 && (
+          <>
+            {filaCifra(0, 470, 44.9, "Especialidades", 1, 10)}
+            {filaCifra(1, 670, 45.3, "Casos de prueba", 22, 57)}
+            {filaCifra(2, 870, 45.7, "Palabras de instrucciones", 19900, 14800)}
+            {[[670, 22 / 57, 1, 45.7], [870, 1, 14.8 / 19.9, 46.1]].map(([y, de, h, a]) => (
+              <div key={y} style={{ position: "absolute", left: 987, top: y - 35, width: 844, height: 70, borderRadius: 18, background: "rgba(255,255,255,.14)", opacity: prog(t, a - 0.4, 0.6) * cifras, overflow: "hidden" }}>
+                <div style={{ width: 844 * mix(0, mix(de, h, suave(t, a + 0.1, a + 1.3)), prog(t, a - 0.4, 0.7)), height: 70, borderRadius: 18, background: K.blanco }} />
+              </div>
+            ))}
+          </>
+        )}
+        {t > 49.8 && (
+          <div style={{ position: "absolute", left: 890, top: 320, width: 140, height: 140, borderRadius: 70, background: K.tinta, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${resorte(t, 49.9, 1)})`, zIndex: 3 }}><Icono n="Orquestar" s={78} c={K.blanco} /></div>
+        )}
+        <Titulo t={t} a={50.4} b={99} x={0} y={690} s={150} c={K.blanco} lineas={["Orquestador UX 6.2"]} centro />
+        <div style={{ position: "absolute", left: 0, width: 1920, top: 880, textAlign: "center", ...letra(44, K.blanco, 500), opacity: prog(t, 51.2, 1), transform: `translateY(${(1 - prog(t, 51.2, 1)) * 24}px)` }}>Un equipo UX que recuerda, revisa y cuida tus entregas.</div>
+
+        <Piezas t={t} />
+
+        {/* La lupa pasa por encima de las piezas */}
+        {t > 30.9 && t < 35.8 && (
+          <svg width={440} height={440} viewBox="-220 -220 440 440" style={{ position: "absolute", left: L.x - 220, top: L.y - 220, zIndex: 6, transform: `rotate(${Math.sin(t * 2.2) * 5}deg)` }}>
+            <path d="M108 108 190 190" stroke={K.tinta} strokeWidth={30} strokeLinecap="round" />
+            <circle r={142} fill="rgba(124,58,237,.10)" stroke={K.tinta} strokeWidth={16} />
+            <path d="M-98 -44A108 108 0 0 1 -44 -98" stroke={K.blanco} strokeWidth={12} strokeLinecap="round" fill="none" />
+          </svg>
+        )}
+        {t > 34.95 && t < 36.9 && (
+          <div style={{ position: "absolute", left: 1735, top: 80, width: 160, height: 160, borderRadius: 80, background: K.verde, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${listo * (1 - ida(t, 36.3, 0.35))})`, zIndex: 7 }}>
+            <svg width={92} height={92} viewBox="0 0 24 24" fill="none" stroke={K.blanco} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.6 4.6L19 7.5" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(t, 35.1, 0.5)} /></svg>
+          </div>
+        )}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};

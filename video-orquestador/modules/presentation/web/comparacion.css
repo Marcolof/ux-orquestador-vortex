@@ -1,0 +1,25 @@
+:root{--bg:#F5F6FA;--ink:#121A2F;--mute:#56607D;--line:#D5DAE8;--card:#fff;--accent:#7C3AED;--tint:#F0E8FF}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1424;--ink:#E8ECF8;--mute:#9AA3C2;--line:#2A3250;--card:#171D33;--accent:#A78BFA;--tint:#2A2150}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,"Segoe UI",sans-serif}
+main{width:min(100%,max(480px,calc((100dvh - 250px)*16/9 + 32px)));margin:0 auto;padding:16px 16px 32px}
+.volver{display:inline-block;padding:6px 0;font-weight:700;font-size:15px;color:var(--accent);text-decoration:none}
+h1{font-size:26px;line-height:1.2;margin:4px 0 14px;letter-spacing:-.02em}
+.marco{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 14px 44px rgba(20,30,60,.18)}
+.tapa{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0;border-radius:18px}
+.tapa span{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:#121A2F;color:#fff;opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s}
+.tapa.ver span{opacity:1;transform:none}
+.tapa.ver:hover span{transform:scale(1.08)}
+.controles{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.controles input{flex:1 1 160px;accent-color:var(--accent);height:44px}
+.controles button,nav button{font:600 15px/1.3 inherit;font-family:inherit;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.controles button:hover,nav button:hover{border-color:var(--accent)}
+.controles .principal{min-width:124px;background:#7C3AED;border-color:#7C3AED;color:#fff}
+.controles .principal:hover{background:#6D28D9}
+.tiempo{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:18px}
+nav button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
+nav button[aria-current]{background:var(--tint);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.tapa:focus-visible{outline-offset:-6px;outline-color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

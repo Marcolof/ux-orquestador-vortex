@@ -2,51 +2,66 @@
 
 Traspaso para quien continúe este proyecto: qué hay, en qué estado está y cómo se trabaja.
 
-- **Fecha:** 2026-10-08
-- **Versión que se entrega:** video y guion v0.4.0 (contenido del Orquestador 0.4.x)
+- **Fecha:** 2026-12-23
+- **Versión que se entrega:** video nuevo de la 6.2 (0:55). El video y el guion v0.4.0 se conservan como versión anterior.
 - **Recorrido y pendientes:** ver `historial.html` en esta misma documentación.
 
 ## Estado y alcance
 
-El proyecto explica cómo funciona Project Orchestrator UX con un video de 2 minutos y su guion, reunidos en un Hub local. Todo funciona en local; no está publicado ni en un repositorio.
+El proyecto explica cómo funciona Project Orchestrator UX con un video de 2 minutos y su guion, reunidos en un Hub. Se trabaja en local y se versiona en el monorepo del Orquestador, junto con el plugin.
 
-**Fuera de alcance:** publicación, locución grabada y MP4 renderizado (están en el roadmap).
+**Fuera de alcance por ahora:** actualizar el video y el guion a la 0.5.0 (decisión de la persona responsable: no se tocan hasta nuevo aviso), locución grabada y MP4 renderizado.
 
 ## Qué se entrega y en qué estado
 
 | Artefacto | Aprobación | Vigencia | Ubicación |
 |---|---|---|---|
-| Video explicativo (reproductor web) | para revisar | vigente | `modules/presentation/dist/index.html` |
-| Guion del video | para revisar | vigente | `modules/documentation/GUION.md` |
-| Historial y roadmap | borrador | vigente | `modules/documentation/HISTORIAL.md` |
+| Video nuevo: el anterior frente a la 6.2 | para revisar | vigente | `modules/presentation/dist/comparacion/index.html` |
+| Video explicativo (reproductor web) | para revisar | desactualizado: muestra la 0.4.0 | `modules/presentation/dist/index.html` |
+| Guion del video | para revisar | desactualizado: describe la 0.4.0 | `modules/documentation/GUION.md` |
+| Historial y roadmap | borrador | vigente (incluye la 0.5.0) | `modules/documentation/HISTORIAL.md` |
 | Hub | borrador | vigente | `index.html` |
 
 Ningún artefacto está aprobado todavía.
 
+### Cómo cambiar el video nuevo
+
+El código está en `modules/presentation/src/comparacion/`: `Comparacion.tsx` (escenas y textos), `piezas.tsx` (las diez piezas que se transforman) y `tiempo.ts` (duración, partes y ritmo). El reproductor es `web/comparacion.tsx`. En `modules/presentation`, `npm run web:comparacion` lo reconstruye. Las cifras (1 a 10 especialidades, 22 a 57 casos, 19.900 a 14.800 palabras) se contaron en las carpetas de la 0.5.0 y la 6.2.
+
+### Qué le falta al video respecto de la 0.5.0
+
+- Repositorios externos: copia local, rama propia en el repo del cliente (con autorización) o sólo lectura, con el espacio de trabajo al lado del repo.
+- Datos sensibles: sin secretos ni datos personales reales; servicios simulados, nunca producción.
+- Métodos UX: propuesta agrupada y evidencia declarada (hipótesis o plantilla).
+- Tarjetas del Hub sólo con ícono, título, descripción breve y estado.
+
 ## Enlaces
 
-- Hub: http://localhost:4740
-- Video: http://localhost:4740/modules/presentation/dist/index.html
-- Documentación: http://localhost:4740/modules/documentation/
+- Local: Hub en http://localhost:4740 · video en `/modules/presentation/dist/index.html` · documentación en `/modules/documentation/`.
+- Repositorio: https://github.com/Marcolof/ux-orquestador-vortex (rama `main`; este proyecto vive en `video-orquestador/`).
+- Publicación: proyecto de Vercel existente, https://ux-orquestador-vortex.vercel.app/, con *Root Directory* `video-orquestador`. Cada push a `main` despliega solo. `.vercelignore` deja afuera el estado interno (`.project/`).
 
 ## Estructura
 
 ```
-video-orquestador/
-├── index.html · serve.mjs · start-hub.cmd   Hub y servidor local
-├── .project/project.yaml                    estado del proyecto
-└── modules/
-    ├── presentation/                        proyecto Remotion del video
-    │   ├── src/script.ts                    locución y mensajes de pie
-    │   ├── src/Video.tsx                    escenas y animación (reloj global en segundos)
-    │   ├── src/theme.ts                     colores, tamaño y títulos de escena
-    │   └── web/                             reproductor web que se ve desde el Hub
-    └── documentation/                       guion, historial, este handoff y sus vistas
+ux-orquestador-vortex/                       monorepo (git)
+├── Orquestador de proyectos UX v1/          el plugin
+└── video-orquestador/                       este proyecto
+    ├── index.html · serve.mjs · start-hub.cmd   Hub y servidor local
+    ├── .project/project.yaml                    estado del proyecto
+    └── modules/
+        ├── presentation/                        proyecto Remotion del video
+        │   ├── src/script.ts                    locución y mensajes de pie
+        │   ├── src/Video.tsx                    escenas y animación (reloj global en segundos)
+        │   ├── src/theme.ts                     colores, tamaño y títulos de escena
+        │   └── web/                             reproductor web que se ve desde el Hub
+        └── documentation/                       guion, historial, este handoff y sus vistas
 ```
 
 ## Fuentes de verdad
 
 - **Contenido del video:** `GUION.md`. Primero se cambia el guion; después `script.ts`, `theme.ts` y `Video.tsx`.
+- **Qué hace el Orquestador:** el plugin en `Orquestador de proyectos UX v1/plugins/project-orchestrator-ux/`; su historial, en `HISTORIAL.md`.
 - **Estado de cada entregable:** `.project/project.yaml`.
 - **Vistas HTML de la documentación:** son derivadas de los `.md`; no se editan a mano.
 
@@ -61,7 +76,7 @@ npm run render   # genera out/orquestador-ux-0.4.0.mp4
 npx remotion still Orquestador out/stills/x.png --frame=N --scale=0.5   # un fotograma para revisar
 ```
 
-Desde la raíz del proyecto:
+Desde `video-orquestador/`:
 
 ```
 start-hub.cmd                          # o: node serve.mjs → http://localhost:4740
@@ -75,6 +90,7 @@ node modules/documentation/build.mjs   # regenera las vistas de todos los .md
 3. Revisar fotogramas de las escenas afectadas y correr `npx tsc --noEmit`.
 4. Reconstruir el reproductor con `npm run web` y comprobarlo desde el Hub.
 5. Actualizar el estado en `.project/project.yaml` y sumar la fila en `HISTORIAL.md`.
+6. Commit y push al monorepo, cada uno con autorización explícita. Vercel despliega desde el mismo proyecto y la misma URL; no crear otro.
 
 ## Validación
 
@@ -84,10 +100,13 @@ node modules/documentation/build.mjs   # regenera las vistas de todos los .md
   - enlaces Hub ↔ módulos;
   - el video entra en la pantalla con sus controles en 1366×768, 1920×1080 y 1280×650;
   - documentación sin scroll horizontal en móvil.
-- **Pendiente:** ver el video completo en reproducción continua, y la revisión de contenido de la persona responsable.
+- **Ejecutada (2026-10-09):** vistas de la documentación regeneradas con el historial 0.5.0.
+- **Pendiente:**
+  - ver el video completo en reproducción continua;
+  - revisión de contenido de la persona responsable.
 
 ## Riesgos y pendientes
 
-- La carpeta no tiene git: un cambio no se puede deshacer salvo con copias manuales.
-- El Hub enlaza a archivos locales; para compartirlo hay que copiar la carpeta completa (sin `node_modules`) o publicarlo con autorización.
+- El video y el guion describen la 0.4.0: quien lo vea no conoce lo nuevo de la 0.5.0. Mostrarlo aclarando la versión o actualizarlo cuando se decida.
+- La URL pública no debe enlazar a `localhost`; el Hub usa rutas relativas.
 - El ejemplo del video es ilustrativo; no muestra resultados reales.

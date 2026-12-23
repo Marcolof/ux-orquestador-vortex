@@ -1,0 +1,134 @@
+import React from "react";
+import { interpolateColors } from "remotion";
+import { sans as inter } from "../theme";
+import { golpe, lin, mix, prog, recorrido, resorte } from "./tiempo";
+
+export const sans = `${inter}, system-ui, "Segoe UI", sans-serif`;
+export const K = {
+  papel: "#F5F6FA", tinta: "#121A2F", violeta: "#7C3AED", hondo: "#5B21B6", lila: "#F0E8FF", claro: "#C4B5FD",
+  verde: "#0E9F6E", ambar: "#F59E0B", rojo: "#FF6B6B", linea: "#D5DAE8", gris: "#56607D", blanco: "#FFFFFF",
+};
+
+const ICONOS: Record<string, React.ReactNode> = {
+  Orquestar: <><circle cx="12" cy="12" r="3.2" /><circle cx="5" cy="5" r="2" /><circle cx="19" cy="5" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="19" cy="19" r="2" /><path d="M6.5 6.5 9.7 9.7M17.5 6.5l-3.2 3.2M6.5 17.5l3.2-3.2M17.5 17.5l-3.2-3.2" /></>,
+  Interfaz: <><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M3 9h18M9 9v11" /></>,
+  Investigación: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></>,
+  Prototipo: <><path d="M5 3.5 19 11l-6 2-2.5 6z" /></>,
+  Presentación: <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M12 16v4M8 20h8M10.5 7.8v4.4L14 10z" /></>,
+  Hub: <><rect x="3.5" y="3.5" width="7" height="7" rx="1.8" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.8" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.8" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.8" /></>,
+  Alineación: <><path d="M12 3v18M4 7h5v4H4zM15 7h5v4h-5zM4 15h5M15 15h5" /></>,
+  Accesibilidad: <><circle cx="12" cy="4.6" r="1.8" /><path d="M4.5 8.5c5 1.4 10 1.4 15 0M12 9.6v5M12 14.4 8.8 21M12 14.4l3.2 6.6" /></>,
+  Specs: <><path d="M6 3h8.5L19 7.5V21H6zM14 3v5h5M9.5 12.5h6M9.5 16.5h6" /></>,
+  Configuración: <><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2.2" /><circle cx="9" cy="17" r="2.2" /></>,
+};
+export const NOMBRES = Object.keys(ICONOS);
+export const Icono: React.FC<{ n: string; s: number; c: string }> = ({ n, s, c }) => (
+  <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">{ICONOS[n]}</svg>
+);
+
+type Forma = {
+  x: number; y: number; w: number; h: number; r: number; g: number; c: string; o: number;
+  i: [number, number, number, number]; // ícono: dx, dy, tamaño, opacidad
+  l: [number, number, number, number]; // nombre: dx, dy, tamaño, opacidad
+  k: string;
+};
+const F = (x: number, y: number, w: number, h: number, r: number, c: string, extra: Partial<Forma> = {}): Forma => ({
+  x, y, w, h, r, g: 0, c, o: 1, i: [0, 0, 10, 0], l: [0, 0, 10, 0], k: K.violeta, ...extra,
+});
+
+const ANCHOS = [430, 540, 500, 552, 360, 540, 520, 470, 548, 300];
+const pagina = (n: number) => F(1090 + ANCHOS[n] / 2, 236 + n * 68, ANCHOS[n], n ? 20 : 36, n ? 10 : 12, n ? "#8E98B8" : K.tinta);
+const ficha = (n: number) => F(280 + (n % 5) * 340, n < 5 ? 602 : 870, 316, 244, 34, n ? K.blanco : K.tinta, {
+  i: [-94, -58, 72, 1], l: [-128, 66, 33, 1], k: n ? K.violeta : K.blanco,
+});
+const fila = (n: number) => F(960 + (n - 4.5) * 134, 976, 108, 108, 28, n ? K.blanco : K.tinta, { i: [0, 0, 54, 1], k: n ? K.violeta : K.blanco });
+const ELEGIDAS: Record<number, number> = { 7: 660, 1: 1260 };
+const elegida = (n: number) => F(ELEGIDAS[n], 716, 540, 168, 42, K.blanco, { i: [-190, 0, 84, 1], l: [-120, 0, 46, 1] });
+const barrera = (n: number) => F(1210, 54 + n * 108, 30, 100, 15, K.claro);
+const nodo = (n: number) => n === 0 ? F(400, 720, 560, 220, 44, K.violeta)
+  : n < 5 ? F(1500, 180 + (n - 1) * 240, 600, 178, 38, K.blanco)
+  : n < 9 ? F(680, 720, 26, 26, 13, n === 6 ? K.ambar : K.verde) : F(400, 720, 40, 40, 20, K.violeta);
+const cuadro = (n: number) => F(1022 + n * 86, 470, 70, 70, 18, K.blanco, { i: [0, 0, 38, 1] });
+export const anillo = (n: number, t: number) => {
+  const a = (n / 10) * Math.PI * 2 - Math.PI / 2 + Math.max(0, t - 49.6) * 0.16;
+  return F(960 + Math.cos(a) * 190, 390 + Math.sin(a) * 190, 76, 76, 38, K.blanco, { i: [0, 0, 40, 1] });
+};
+// Pantalla en revisión: [mal, bien]
+const pantalla = (n: number): [Forma, Forma] => {
+  const b = [
+    F(1370, 236, 800, 60, 16, K.tinta), F(1160, 432, 380, 268, 24, K.claro), F(1575, 338, 390, 38, 12, K.tinta),
+    F(1545, 400, 330, 20, 10, "#AEB6CE"), F(1563, 440, 366, 20, 10, "#AEB6CE"), F(1485, 524, 210, 72, 20, K.violeta),
+    F(1090, 742, 240, 256, 24, K.lila), F(1370, 742, 240, 256, 24, K.lila), F(1650, 742, 240, 256, 24, K.lila), F(1370, 916, 800, 14, 7, K.linea),
+  ][n];
+  const m: Record<number, Partial<Forma>> = { 5: { c: "#E9EBF3" }, 4: { x: 1668, w: 580 }, 7: { g: 9, y: 790, x: 1392 } };
+  return [{ ...b, ...m[n] }, b];
+};
+const ARREGLO: Record<number, number> = { 5: 32.35, 4: 33.35, 7: 34.45 };
+
+const unir = (a: Forma, b: Forma, p: number, arco = 0): Forma => {
+  const q = Math.max(0, Math.min(1, p));
+  const dx = b.x - a.x, dy = b.y - a.y, largo = Math.hypot(dx, dy) || 1, curva = Math.sin(q * Math.PI) * arco;
+  const par = (u: number[], v: number[]) => u.map((z, j) => mix(z, v[j], j === 3 ? q : p)) as Forma["i"];
+  return {
+    x: mix(a.x, b.x, p) - (dy / largo) * curva, y: mix(a.y, b.y, p) + (dx / largo) * curva,
+    w: Math.max(2, mix(a.w, b.w, p)), h: Math.max(2, mix(a.h, b.h, p)), r: Math.max(0, mix(a.r, b.r, p)), g: mix(a.g, b.g, p), o: mix(a.o, b.o, q),
+    c: interpolateColors(q, [0, 1], [a.c, b.c]), k: interpolateColors(q, [0, 1], [a.k, b.k]), i: par(a.i, b.i), l: par(a.l, b.l),
+  };
+};
+
+export const GOLPES = [{ t: 24.4, y: 540 }, { t: 25.55, y: 702 }];
+export const PASO = 26.7;
+
+const forma = (n: number, t: number): Forma => {
+  let f = pagina(n);
+  f = { ...f, w: Math.max(2, f.w * prog(t, 0.25 + n * 0.16, 0.7)) };
+  f = { ...f, x: 1090 + f.w / 2 };
+  const pasar = (hasta: Forma, a: number, d = 1.15, arco = 0) => { if (t > a) f = unir(f, hasta, resorte(t, a, d), arco); };
+  pasar(ficha(n), 6.45 + n * 0.055, 1.35, n % 2 ? 150 : -150);
+  pasar(fila(n), 13.95 + n * 0.035, 1.1);
+  if (n in ELEGIDAS) pasar(elegida(n), n === 7 ? 17.5 : 17.85, 1.0, 40);
+  pasar(barrera(n), 21.35 + Math.abs(n - 4.5) * 0.045, 1.15, 110);
+  if (t > 23 && t < 29.5) {
+    for (const g of GOLPES) {
+      const fuerza = golpe(t, g.t, 0.42) * Math.max(0, 1 - Math.abs(f.y - g.y) / 170);
+      f = { ...f, x: f.x + 26 * fuerza, c: interpolateColors(Math.min(1, fuerza * 1.3), [0, 1], [f.c, K.rojo]) };
+    }
+    const abre = prog(t, PASO + 0.35, 0.5) - prog(t, PASO + 1.55, 0.6);
+    if (n === 7 || n === 8) f = { ...f, y: f.y + (n === 7 ? -44 : 44) * abre, h: f.h - 24 * abre, c: interpolateColors(abre, [0, 1], [f.c, K.verde]) };
+  }
+  const [mal, bien] = pantalla(n);
+  pasar(mal, 29.35 + n * 0.045, 1.15, 90);
+  if (n in ARREGLO) pasar(bien, ARREGLO[n], 0.9);
+  pasar(nodo(n), 36.55 + n * 0.045, 1.15, -110);
+  if (n > 4 && n < 9 && t > 39.6) {
+    const a = 39.7 + (n - 5) * 0.28, y = 180 + (n - 5) * 240, p = lin(t, a, a + 0.75), e = 1 - (1 - p) ** 2;
+    const u = 1 - e, bez = (p0: number, p1: number, p2: number, p3: number) => u ** 3 * p0 + 3 * u * u * e * p1 + 3 * u * e * e * p2 + e ** 3 * p3;
+    const s = resorte(t, a + 0.7, 0.8);
+    f = { ...f, x: mix(bez(680, 930, 950, 1200), 1730, prog(t, a + 0.7, 0.5)), y: bez(720, 720, y, y), w: mix(26, 66, s), h: mix(26, 66, s), r: 33 };
+  }
+  pasar(cuadro(n), 44.0 + n * 0.05, 1.15, 120);
+  pasar(anillo(n, t), 49.3 + n * 0.04, 1.3, -160);
+  return f;
+};
+
+export const Piezas: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    {NOMBRES.map((nombre, n) => {
+      const f = forma(n, t);
+      const alta = t > 6.6 && t < 21.4;
+      return (
+        <div key={nombre} style={{
+          position: "absolute", left: f.x - f.w / 2, top: f.y - f.h / 2, width: f.w, height: f.h, borderRadius: f.r, background: f.c, opacity: f.o,
+          transform: `rotate(${f.g}deg)`, zIndex: n in ELEGIDAS && t > 17 && t < 22 ? 3 : n > 4 && t > 36.6 && t < 44 ? 4 : 2,
+          boxShadow: alta ? "0 18px 44px rgba(45,10,110,.24)" : t > 37 && t < 44 && n > 0 && n < 5 ? "0 14px 40px rgba(20,30,60,.10)" : "none",
+        }}>
+          {f.i[3] > 0.01 && <div style={{ position: "absolute", left: "50%", top: "50%", transform: `translate(-50%,-50%) translate(${f.i[0]}px,${f.i[1]}px)`, opacity: f.i[3], display: "flex" }}><Icono n={nombre} s={Math.max(1, f.i[2])} c={f.k} /></div>}
+          {f.l[3] > 0.01 && <div style={{ position: "absolute", left: "50%", top: "50%", transform: `translate(${f.l[0]}px,-50%) translateY(${f.l[1]}px)`, opacity: f.l[3], fontFamily: sans, fontWeight: 700, fontSize: Math.max(1, f.l[2]), color: n ? K.tinta : K.blanco, whiteSpace: "nowrap", letterSpacing: "-.02em" }}>{nombre}</div>}
+          {n > 4 && n < 9 && t > 40 && t < 44.1 && <svg viewBox="0 0 24 24" width={38} height={38} style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)" }} fill="none" stroke={n === 6 ? K.tinta : K.blanco} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round"><path pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(t, 40.65 + (n - 5) * 0.28, 0.45)} opacity={t > 40.65 + (n - 5) * 0.28 ? 1 : 0} d={n === 6 ? "M8.5 6v12M15.5 6v12" : "m5.5 12.5 4.3 4.3 9-9.6"} /></svg>}
+        </div>
+      );
+    })}
+  </>
+);
+
+export const lupa = (t: number) => recorrido(t, [[30.9, 2060, 120], [32.2, 1485, 524], [32.65, 1485, 524], [33.3, 1690, 440], [33.65, 1690, 440], [34.4, 1385, 770], [34.8, 1385, 770], [35.7, 2120, 980]]);

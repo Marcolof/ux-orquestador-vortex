@@ -1,5 +1,5 @@
 schema_version: "0.4.0"
-last_updated: "2026-10-08"
+last_updated: "2026-12-23"
 
 project:
   name: Cómo funciona Project Orchestrator UX
@@ -40,6 +40,9 @@ knowledge:
   superseded: []
 
 decisions:
+  - decision: "No actualizar el video ni el guion a la 0.5.0 por ahora"
+    basis: user
+    date: "2026-10-09"
   - decision: "Estructura de monorepo: modules/presentation (proyecto Remotion completo, movido como unidad), modules/documentation (GUION.md), Hub en la raíz"
     basis: user
     date: "2026-10-08"
@@ -60,12 +63,12 @@ delivery:
   mode: hub
   primary_artifact: presentation-video
   local_status: local-verified
-  repository: null
-  repository_status: none
-  branch: null
-  public_url: null
-  status: local-only
-  last_verified: null
+  repository: https://github.com/Marcolof/ux-orquestador-vortex   # monorepo; este proyecto en video-orquestador/
+  repository_status: connected
+  branch: main
+  public_url: https://ux-orquestador-vortex.vercel.app/   # Root Directory: video-orquestador
+  status: deployed          # cada push a main despliega solo
+  last_verified: "2026-12-23"
 
 architecture:
   build_root: "."
@@ -105,7 +108,7 @@ modules:
         audience: internal
         provider: fallback
         status: draft
-        freshness: current
+        freshness: current      # 2026-10-09: actualizado con la 0.5.0, repo y publicación
         evidence: observed
         verification: content-reviewed
         depends_on: [video-player, guion, hub]
@@ -115,7 +118,9 @@ modules:
         audience: internal
         provider: manual
         status: review          # 2026-10-08: reescrito para la v0.4.0, pendiente de revisión de la persona
-        freshness: current
+        freshness: stale
+        stale_reason: "El Orquestador pasó a la 0.5.0 (repos externos, datos sensibles, métodos UX, tarjetas del Hub)"
+        update_action: "No se toca hasta que la persona lo pida (decisión 2026-10-09); el aviso está en HANDOFF.md"
         evidence: assumption    # contenido basado en las reglas del plugin 0.4.0; ejemplo ilustrativo
         verification: content-reviewed
   presentation:
@@ -123,12 +128,23 @@ modules:
     purpose: demo
     fidelity: high
     children:
+      - id: video-comparacion
+        path: modules/presentation/dist/comparacion/index.html
+        audience: client
+        provider: manual
+        status: review          # 2026-12-23: 0:55, 0.5 frente a 6.2, sólo ventajas; pendiente de revisión
+        freshness: current
+        evidence: observed      # cifras contadas en las carpetas de ambos plugins
+        note: "Fuente en src/comparacion/; se construye con npm run web:comparacion. MP4 sin renderizar."
+        verification: local-verified
       - id: video-player
         path: modules/presentation/dist/index.html
         audience: client
         provider: manual
         status: review          # 2026-10-08: actualizado a la v0.4.0 según GUION.md y estilizado; pendiente de revisión
-        freshness: current
+        freshness: stale
+        stale_reason: "Muestra la 0.4.0; el Orquestador va por la 0.5.0"
+        update_action: "Actualizar después del guion, cuando la persona lo pida"
         depends_on: [guion]
         evidence: assumption    # ejemplo ilustrativo; sin locución grabada
         note: "2:00 (línea interna de 180 s a 1,5×, TIME_SCALE en src/theme.ts); velocidades 0.75/1/1.5/2×. Fotogramas de revisión en out/stills/. MP4 sin renderizar."

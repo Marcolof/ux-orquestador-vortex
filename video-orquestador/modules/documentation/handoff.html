@@ -4,41 +4,47 @@
 <body><header class="bar"><a class="back" href="../../">← Volver al Hub</a><a href="./">Documentación</a></header>
 <main class="doc"><h1>Handoff — Hub y video del Orquestador UX</h1>
 <p>Traspaso para quien continúe este proyecto: qué hay, en qué estado está y cómo se trabaja.</p>
-<ul><li><strong>Fecha:</strong> 2026-10-08</li><li><strong>Versión que se entrega:</strong> video y guion v0.4.0 (contenido del Orquestador 0.4.x)</li><li><strong>Recorrido y pendientes:</strong> ver <code>historial.html</code> en esta misma documentación.</li></ul>
+<ul><li><strong>Fecha:</strong> 2026-12-23</li><li><strong>Versión que se entrega:</strong> video nuevo de la 6.2 (0:55). El video y el guion v0.4.0 se conservan como versión anterior.</li><li><strong>Recorrido y pendientes:</strong> ver <code>historial.html</code> en esta misma documentación.</li></ul>
 <h2>Estado y alcance</h2>
-<p>El proyecto explica cómo funciona Project Orchestrator UX con un video de 2 minutos y su guion, reunidos en un Hub local. Todo funciona en local; no está publicado ni en un repositorio.</p>
-<p><strong>Fuera de alcance:</strong> publicación, locución grabada y MP4 renderizado (están en el roadmap).</p>
+<p>El proyecto explica cómo funciona Project Orchestrator UX con un video de 2 minutos y su guion, reunidos en un Hub. Se trabaja en local y se versiona en el monorepo del Orquestador, junto con el plugin.</p>
+<p><strong>Fuera de alcance por ahora:</strong> actualizar el video y el guion a la 0.5.0 (decisión de la persona responsable: no se tocan hasta nuevo aviso), locución grabada y MP4 renderizado.</p>
 <h2>Qué se entrega y en qué estado</h2>
-<div class="tw"><table><thead><tr><th>Artefacto</th><th>Aprobación</th><th>Vigencia</th><th>Ubicación</th></tr></thead><tbody><tr><td>Video explicativo (reproductor web)</td><td>para revisar</td><td>vigente</td><td><code>modules/presentation/dist/index.html</code></td></tr><tr><td>Guion del video</td><td>para revisar</td><td>vigente</td><td><code>modules/documentation/GUION.md</code></td></tr><tr><td>Historial y roadmap</td><td>borrador</td><td>vigente</td><td><code>modules/documentation/HISTORIAL.md</code></td></tr><tr><td>Hub</td><td>borrador</td><td>vigente</td><td><code>index.html</code></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Artefacto</th><th>Aprobación</th><th>Vigencia</th><th>Ubicación</th></tr></thead><tbody><tr><td>Video nuevo: el anterior frente a la 6.2</td><td>para revisar</td><td>vigente</td><td><code>modules/presentation/dist/comparacion/index.html</code></td></tr><tr><td>Video explicativo (reproductor web)</td><td>para revisar</td><td>desactualizado: muestra la 0.4.0</td><td><code>modules/presentation/dist/index.html</code></td></tr><tr><td>Guion del video</td><td>para revisar</td><td>desactualizado: describe la 0.4.0</td><td><code>modules/documentation/GUION.md</code></td></tr><tr><td>Historial y roadmap</td><td>borrador</td><td>vigente (incluye la 0.5.0)</td><td><code>modules/documentation/HISTORIAL.md</code></td></tr><tr><td>Hub</td><td>borrador</td><td>vigente</td><td><code>index.html</code></td></tr></tbody></table></div>
 <p>Ningún artefacto está aprobado todavía.</p>
+<h3>Cómo cambiar el video nuevo</h3>
+<p>El código está en <code>modules/presentation/src/comparacion/</code>: <code>Comparacion.tsx</code> (escenas y textos), <code>piezas.tsx</code> (las diez piezas que se transforman) y <code>tiempo.ts</code> (duración, partes y ritmo). El reproductor es <code>web/comparacion.tsx</code>. En <code>modules/presentation</code>, <code>npm run web:comparacion</code> lo reconstruye. Las cifras (1 a 10 especialidades, 22 a 57 casos, 19.900 a 14.800 palabras) se contaron en las carpetas de la 0.5.0 y la 6.2.</p>
+<h3>Qué le falta al video respecto de la 0.5.0</h3>
+<ul><li>Repositorios externos: copia local, rama propia en el repo del cliente (con autorización) o sólo lectura, con el espacio de trabajo al lado del repo.</li><li>Datos sensibles: sin secretos ni datos personales reales; servicios simulados, nunca producción.</li><li>Métodos UX: propuesta agrupada y evidencia declarada (hipótesis o plantilla).</li><li>Tarjetas del Hub sólo con ícono, título, descripción breve y estado.</li></ul>
 <h2>Enlaces</h2>
-<ul><li>Hub: http://localhost:4740</li><li>Video: http://localhost:4740/modules/presentation/dist/index.html</li><li>Documentación: http://localhost:4740/modules/documentation/</li></ul>
+<ul><li>Local: Hub en http://localhost:4740 · video en <code>/modules/presentation/dist/index.html</code> · documentación en <code>/modules/documentation/</code>.</li><li>Repositorio: https://github.com/Marcolof/ux-orquestador-vortex (rama <code>main</code>; este proyecto vive en <code>video-orquestador/</code>).</li><li>Publicación: proyecto de Vercel existente, https://ux-orquestador-vortex.vercel.app/, con *Root Directory* <code>video-orquestador</code>. Cada push a <code>main</code> despliega solo. <code>.vercelignore</code> deja afuera el estado interno (<code>.project/</code>).</li></ul>
 <h2>Estructura</h2>
-<pre><code>video-orquestador/
-├── index.html · serve.mjs · start-hub.cmd   Hub y servidor local
-├── .project/project.yaml                    estado del proyecto
-└── modules/
-    ├── presentation/                        proyecto Remotion del video
-    │   ├── src/script.ts                    locución y mensajes de pie
-    │   ├── src/Video.tsx                    escenas y animación (reloj global en segundos)
-    │   ├── src/theme.ts                     colores, tamaño y títulos de escena
-    │   └── web/                             reproductor web que se ve desde el Hub
-    └── documentation/                       guion, historial, este handoff y sus vistas</code></pre>
+<pre><code>ux-orquestador-vortex/                       monorepo (git)
+├── Orquestador de proyectos UX v1/          el plugin
+└── video-orquestador/                       este proyecto
+    ├── index.html · serve.mjs · start-hub.cmd   Hub y servidor local
+    ├── .project/project.yaml                    estado del proyecto
+    └── modules/
+        ├── presentation/                        proyecto Remotion del video
+        │   ├── src/script.ts                    locución y mensajes de pie
+        │   ├── src/Video.tsx                    escenas y animación (reloj global en segundos)
+        │   ├── src/theme.ts                     colores, tamaño y títulos de escena
+        │   └── web/                             reproductor web que se ve desde el Hub
+        └── documentation/                       guion, historial, este handoff y sus vistas</code></pre>
 <h2>Fuentes de verdad</h2>
-<ul><li><strong>Contenido del video:</strong> <code>GUION.md</code>. Primero se cambia el guion; después <code>script.ts</code>, <code>theme.ts</code> y <code>Video.tsx</code>.</li><li><strong>Estado de cada entregable:</strong> <code>.project/project.yaml</code>.</li><li><strong>Vistas HTML de la documentación:</strong> son derivadas de los <code>.md</code>; no se editan a mano.</li></ul>
+<ul><li><strong>Contenido del video:</strong> <code>GUION.md</code>. Primero se cambia el guion; después <code>script.ts</code>, <code>theme.ts</code> y <code>Video.tsx</code>.</li><li><strong>Qué hace el Orquestador:</strong> el plugin en <code>Orquestador de proyectos UX v1/plugins/project-orchestrator-ux/</code>; su historial, en <code>HISTORIAL.md</code>.</li><li><strong>Estado de cada entregable:</strong> <code>.project/project.yaml</code>.</li><li><strong>Vistas HTML de la documentación:</strong> son derivadas de los <code>.md</code>; no se editan a mano.</li></ul>
 <h2>Cómo se trabaja</h2>
 <p>Requiere Node.js. Comandos desde <code>modules/presentation/</code>:</p>
 <pre><code>npm run dev      # Studio en http://localhost:4730 para editar el video
 npm run web      # reconstruye el reproductor (dist/index.html)
 npm run render   # genera out/orquestador-ux-0.4.0.mp4
 npx remotion still Orquestador out/stills/x.png --frame=N --scale=0.5   # un fotograma para revisar</code></pre>
-<p>Desde la raíz del proyecto:</p>
+<p>Desde <code>video-orquestador/</code>:</p>
 <pre><code>start-hub.cmd                          # o: node serve.mjs → http://localhost:4740
 node modules/documentation/build.mjs   # regenera las vistas de todos los .md</code></pre>
 <h2>Flujo para un cambio</h2>
-<ol><li>Editar <code>GUION.md</code> y regenerar las vistas.</li><li>Llevar el cambio a <code>script.ts</code>, <code>theme.ts</code> o <code>Video.tsx</code>.</li><li>Revisar fotogramas de las escenas afectadas y correr <code>npx tsc --noEmit</code>.</li><li>Reconstruir el reproductor con <code>npm run web</code> y comprobarlo desde el Hub.</li><li>Actualizar el estado en <code>.project/project.yaml</code> y sumar la fila en <code>HISTORIAL.md</code>.</li></ol>
+<ol><li>Editar <code>GUION.md</code> y regenerar las vistas.</li><li>Llevar el cambio a <code>script.ts</code>, <code>theme.ts</code> o <code>Video.tsx</code>.</li><li>Revisar fotogramas de las escenas afectadas y correr <code>npx tsc --noEmit</code>.</li><li>Reconstruir el reproductor con <code>npm run web</code> y comprobarlo desde el Hub.</li><li>Actualizar el estado en <code>.project/project.yaml</code> y sumar la fila en <code>HISTORIAL.md</code>.</li><li>Commit y push al monorepo, cada uno con autorización explícita. Vercel despliega desde el mismo proyecto y la misma URL; no crear otro.</li></ol>
 <h2>Validación</h2>
-<ul><li><strong>Ejecutada (2026-10-08):</strong></li><li>TypeScript y ESLint sin errores;</li><li>un fotograma revisado por escena;</li><li>enlaces Hub ↔ módulos;</li><li>el video entra en la pantalla con sus controles en 1366×768, 1920×1080 y 1280×650;</li><li>documentación sin scroll horizontal en móvil.</li><li><strong>Pendiente:</strong> ver el video completo en reproducción continua, y la revisión de contenido de la persona responsable.</li></ul>
+<ul><li><strong>Ejecutada (2026-10-08):</strong></li><li>TypeScript y ESLint sin errores;</li><li>un fotograma revisado por escena;</li><li>enlaces Hub ↔ módulos;</li><li>el video entra en la pantalla con sus controles en 1366×768, 1920×1080 y 1280×650;</li><li>documentación sin scroll horizontal en móvil.</li><li><strong>Ejecutada (2026-10-09):</strong> vistas de la documentación regeneradas con el historial 0.5.0.</li><li><strong>Pendiente:</strong></li><li>ver el video completo en reproducción continua;</li><li>revisión de contenido de la persona responsable.</li></ul>
 <h2>Riesgos y pendientes</h2>
-<ul><li>La carpeta no tiene git: un cambio no se puede deshacer salvo con copias manuales.</li><li>El Hub enlaza a archivos locales; para compartirlo hay que copiar la carpeta completa (sin <code>node_modules</code>) o publicarlo con autorización.</li><li>El ejemplo del video es ilustrativo; no muestra resultados reales.</li></ul>
+<ul><li>El video y el guion describen la 0.4.0: quien lo vea no conoce lo nuevo de la 0.5.0. Mostrarlo aclarando la versión o actualizarlo cuando se decida.</li><li>La URL pública no debe enlazar a <code>localhost</code>; el Hub usa rutas relativas.</li><li>El ejemplo del video es ilustrativo; no muestra resultados reales.</li></ul>
 <p class="src">Vista derivada de <code>HANDOFF.md</code>. Para cambiar el contenido, editar el .md y ejecutar <code>node modules/documentation/build.mjs</code>.</p></main></body></html>

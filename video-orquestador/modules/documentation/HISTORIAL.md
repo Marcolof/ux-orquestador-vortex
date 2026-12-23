@@ -2,7 +2,7 @@
 
 Recorrido del plugin Project Orchestrator UX y de este Hub: qué se hizo, cómo se gestionan los cambios y qué sigue.
 
-Última actualización: 2026-10-08.
+Última actualización: 2026-12-23.
 
 ## Cómo leer este documento
 
@@ -20,6 +20,8 @@ Recorrido del plugin Project Orchestrator UX y de este Hub: qué se hizo, cómo 
 | 0.3.1 | 2026-09-04 | Reglas de repositorios remotos: el Orquestador nunca los crea; la persona da la URL. Inicializar git, conectar, hacer commit y push requieren autorizaciones separadas. |
 | 0.4.0 | 2026-10-07 | Evolutivo a partir de un reporte externo, revisado críticamente y validado con pruebas. Ver el detalle abajo. |
 | 0.4.1 | 2026-10-08 | Plantilla y procedimiento de handoff alineados con la 0.4: Hub y extracción opcionales, aprobación, vigencia y evidencia por separado, confirmado vs supuesto, validaciones ejecutadas y pendientes. |
+| 0.5.0 | 2026-10-09 | Repositorios externos según el caso (copia local, rama propia en el repo real con autorización, o sólo lectura), con el espacio de trabajo y el Hub al lado del repo. Datos sensibles: sin secretos ni datos personales reales, servicios simulados y nunca producción. Catálogo de métodos UX con propuesta agrupada y evidencia declarada (hipótesis o plantilla). Tarjetas del Hub con ícono, título, descripción breve y estado. Probada con 6 casos nuevos. |
+| 6.2 | 2026-12-23 | Orquestador nuevo, hecho de cero (`ux-orquestador`), que reemplaza a esta línea. Trae sus propias especialidades, un revisor independiente y controles automáticos. |
 
 ### Detalle de la 0.4.0
 
@@ -60,6 +62,7 @@ Fuentes: los ZIP de cada versión, el historial de git del plugin y `evals/resul
 | 2026-10-08 | Video acortado a 2:00 (misma coreografía, 1,5 veces más rápida), locución recortada y selector de velocidad hasta 2×. |
 | 2026-10-08 | Conectores nuevos (aro, curva y punta abierta), modelo centrado y clics del cursor sincronizados con el botón correcto. |
 | 2026-10-08 | Zonas que se compactan cuando su contenido no es relevante, Herramientas con más espacio al aparecer y flecha de actualización final desde la tarjeta de cierre. Portada del Hub más simple. |
+| 2026-12-23 | Video nuevo “El nuevo Orquestador UX” (0:55): el anterior frente a la 6.2, con textos en pantalla y sin locución. Primera tarjeta del Hub; el video de la 0.4.0 queda como versión anterior. |
 
 ## Gestión de cambios
 
@@ -84,8 +87,8 @@ Fuentes: los ZIP de cada versión, el historial de git del plugin y `evals/resul
 | Item | Estado |
 |---|---|
 | Revisar el video y el guion 0.4.0 | Pendiente de revisión |
-| Instalar la 0.4.1 en Claude Desktop y hacer la prueba manual (`PRUEBA-MANUAL.md`) | Pendiente (hoy está instalada la 0.4.0) |
-| Compartir el ZIP 0.4.1 por Drive | Pendiente de la prueba manual |
+| Instalar la 0.5.0 en Claude Desktop y hacer la prueba manual (`PRUEBA-MANUAL.md`) | Pendiente (hoy está instalada la 0.4.0) |
+| Compartir el ZIP 0.5.0 por Drive | Pendiente de la prueba manual |
 | Renderizar el MP4 del video | Pendiente de aprobar el video |
 
 ### Propuesto (a decidir)
