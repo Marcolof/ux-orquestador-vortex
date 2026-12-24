@@ -1,7 +1,8 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { GOLPES, Icono, K, PASO, Piezas, lupa, sans } from "./piezas";
-import { FPS, animacion, golpe, ida, lin, mix, prog, resorte, suave } from "./tiempo";
+import datos from "./datos.json";
+import { CREAR, FALTA, GOLPES, Icono, K, NOMBRES, PASO, Piezas, lupa, muestra, sans } from "./piezas";
+import { FPS, SISTEMA, animacion, golpe, ida, lin, mix, prog, resorte, suave } from "./tiempo";
 
 const letra = (s: number, c: string, w = 700): React.CSSProperties => ({ fontFamily: sans, fontSize: s, fontWeight: w, color: c, letterSpacing: s > 60 ? "-.045em" : "-.015em", lineHeight: 1.06 });
 
@@ -27,7 +28,7 @@ const Titulo: React.FC<{ t: number; a: number; b: number; lineas: string[]; x: n
   );
 };
 
-/** Antes → ahora: la línea de la 0.5 gira y deja ver la de la 6.2 */
+/** Antes → ahora: la línea de la 0.5 gira y deja ver la de hoy */
 const Versus: React.FC<{ t: number; a: number; b: number; gira: number; antes: string; ahora: string; x: number; y: number; oscuro?: boolean }> = ({ t, a, b, gira, antes, ahora, x, y, oscuro }) => {
   if (t < a || t > b + 0.6) return null;
   const e = prog(t, a, 0.7) * (1 - ida(t, b, 0.4)), g = resorte(t, gira, 0.9);
@@ -41,7 +42,7 @@ const Versus: React.FC<{ t: number; a: number; b: number; gira: number; antes: s
     <div style={{ position: "absolute", left: x, top: y, height: 68, opacity: e, transform: `translateY(${(1 - prog(t, a, 0.7)) * 30}px)`, perspective: 1400, zIndex: 5 }}>
       <div style={{ transformStyle: "preserve-3d", height: 68, transform: `translateZ(-34px) rotateX(${g * 90}deg)` }}>
         {cara("0.5", antes, 0, false)}
-        {cara("6.2", ahora, -90, true)}
+        {cara(datos.version, ahora, -90, true)}
       </div>
     </div>
   );
@@ -53,6 +54,10 @@ const Inunda: React.FC<{ t: number; a: number; x: number; y: number; c: string }
   const r = suave(t, a, a + 0.95) * 2300;
   return <div style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: "50%", background: c }} />;
 };
+
+/** Cantidades en palabras: si cambia la cantidad de especialidades, también cambian las piezas */
+const EN_PALABRAS: Record<number, string> = { 10: "Diez", 11: "Once", 12: "Doce", 13: "Trece" };
+if (NOMBRES.length !== datos.especialidades) throw new Error("Las piezas del video no coinciden con las especialidades de datos.json");
 
 const PEDIDO = "Revisá si este checkout es accesible";
 
@@ -77,9 +82,10 @@ const ARTEFACTOS = ["Prototipo", "Presentación", "Especificación", "Informe"];
 export const Comparacion: React.FC = () => {
   const frame = useCurrentFrame();
   const t = animacion(frame / FPS);
+  const u = t - SISTEMA; // las cifras y el cierre
 
   // Cámara: deriva lenta y un empuje en los cambios de escena.
-  const cam = 1 + 0.018 * Math.sin((frame / FPS) * 0.42) + 0.05 * (golpe(t, 6.1, 1.1) + golpe(t, 21.2, 1) + golpe(t, 36.4, 1) + golpe(t, 49.1, 1.2));
+  const cam = 1 + 0.018 * Math.sin((frame / FPS) * 0.42) + 0.05 * (golpe(t, 6.1, 1.1) + golpe(t, 21.2, 1) + golpe(t, 36.4, 1) + golpe(t, 43.8, 1) + golpe(t, 49.1 + SISTEMA, 1.2));
   const sacude = GOLPES.reduce((s, g) => s + Math.sin((t - g.t) * 70) * 9 * Math.max(0, 1 - Math.abs(t - g.t - 0.14) / 0.16), 0);
 
   const hojaSale = ida(t, 6.2, 0.55);
@@ -91,17 +97,19 @@ export const Comparacion: React.FC = () => {
   const listo = resorte(t, 34.95, 0.9);
   const lamina = resorte(t, 29.6, 1) * (1 - ida(t, 36.35, 0.4));
   const red = 1 - ida(t, 43.8, 0.35);
-  const cifras = 1 - ida(t, 48.9, 0.4);
+  const hoja = prog(t, 44.4, 0.9) * (1 - ida(t, 52.6, 0.4));
+  const consulta = resorte(t, 48.3, 0.9) * (1 - ida(t, CREAR, 0.3));
+  const cifras = 1 - ida(u, 48.9, 0.4);
   const cambio = resorte(t, 39.25, 0.8);
-  const cuenta = (a: number, de: number, h: number) => Math.round(mix(de, h, suave(t, a, a + 1.2))).toLocaleString("es-AR", { useGrouping: "always" } as unknown as Intl.NumberFormatOptions);
+  const cuenta = (a: number, de: number, h: number) => Math.round(mix(de, h, suave(u, a, a + 1.2))).toLocaleString("es-AR", { useGrouping: "always" } as unknown as Intl.NumberFormatOptions);
 
   const filaCifra = (n: number, y: number, a: number, nombre: string, de: number, h: number) => {
-    const e = prog(t, a, 0.8);
+    const e = prog(u, a, 0.8);
     return (
       <div key={nombre} style={{ position: "absolute", left: 120, top: y - 75, width: 830, height: 150, opacity: e * cifras, transform: `translateY(${(1 - e) * 50}px)`, display: "flex", alignItems: "center" }}>
         <span style={{ ...letra(38, K.lila, 600), width: 330, lineHeight: 1.2 }}>{nombre}</span>
         <span style={{ ...letra(42, K.claro, 600), width: 160, textAlign: "right" }}>{de.toLocaleString("es-AR", { useGrouping: "always" } as unknown as Intl.NumberFormatOptions)}</span>
-        <svg width={50} height={30} viewBox="0 0 50 30" style={{ margin: "0 22px" }} fill="none" stroke={K.claro} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round"><path d="M4 15h40M32 4l12 11-12 11" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(t, a + 0.4, 0.6)} opacity={t > a + 0.4 ? 1 : 0} /></svg>
+        <svg width={50} height={30} viewBox="0 0 50 30" style={{ margin: "0 22px" }} fill="none" stroke={K.claro} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round"><path d="M4 15h40M32 4l12 11-12 11" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(u, a + 0.4, 0.6)} opacity={u > a + 0.4 ? 1 : 0} /></svg>
         <span style={{ ...letra(n === 2 ? 76 : 96, K.blanco, 800), fontVariantNumeric: "tabular-nums" }}>{cuenta(a + 0.4, de, h)}</span>
       </div>
     );
@@ -113,8 +121,9 @@ export const Comparacion: React.FC = () => {
       <Inunda t={t} a={21.2} x={1210} y={742} c={K.tinta} />
       <Inunda t={t} a={29.2} x={1210} y={540} c={K.lila} />
       <Inunda t={t} a={36.4} x={1370} y={540} c={K.papel} />
-      <Inunda t={t} a={43.8} x={400} y={720} c={K.hondo} />
-      <Inunda t={t} a={49.1} x={960} y={390} c={K.violeta} />
+      <Inunda t={t} a={43.8} x={400} y={720} c={K.tinta} />
+      <Inunda t={u} a={43.8} x={1405} y={565} c={K.hondo} />
+      <Inunda t={u} a={49.1} x={960} y={390} c={K.violeta} />
 
       <AbsoluteFill style={{ transform: `translateX(${sacude}px) scale(${cam})` }}>
         {/* 1 · El manual */}
@@ -132,7 +141,7 @@ export const Comparacion: React.FC = () => {
 
         {/* 2 · El equipo */}
         <Titulo t={t} a={7.3} b={13.4} x={120} y={218} s={150} c={K.blanco} lineas={["Ahora es un equipo."]} />
-        <Versus t={t} a={7.9} b={13.4} gira={9.7} antes="Una sola skill" ahora="Diez especialidades que trabajan juntas" x={124} y={118} oscuro />
+        <Versus t={t} a={7.9} b={13.4} gira={9.7} antes="Una sola skill" ahora={`${EN_PALABRAS[datos.especialidades]} especialidades que trabajan juntas`} x={124} y={118} oscuro />
 
         {/* 3 · Con tus palabras */}
         <Titulo t={t} a={14.3} b={20.9} x={0} y={120} s={124} c={K.blanco} lineas={["Pedilo con tus palabras."]} centro />
@@ -206,25 +215,47 @@ export const Comparacion: React.FC = () => {
           </>
         )}
 
-        {/* 7 · Cifras y cierre */}
-        <Titulo t={t} a={44.5} b={48.8} x={120} y={120} s={112} c={K.blanco} lineas={["Más capacidad, menos texto."]} />
-        {t > 44.6 && t < 49.6 && (
+        {/* 7 · Sistema de diseño */}
+        {t > 43.9 && t < 53.5 && (
           <>
-            {filaCifra(0, 470, 44.9, "Especialidades", 1, 10)}
-            {filaCifra(1, 670, 45.3, "Casos de prueba", 22, 57)}
-            {filaCifra(2, 870, 45.7, "Palabras de instrucciones", 19900, 14800)}
-            {[[670, 22 / 57, 1, 45.7], [870, 1, 14.8 / 19.9, 46.1]].map(([y, de, h, a]) => (
-              <div key={y} style={{ position: "absolute", left: 987, top: y - 35, width: 844, height: 70, borderRadius: 18, background: "rgba(255,255,255,.14)", opacity: prog(t, a - 0.4, 0.6) * cifras, overflow: "hidden" }}>
-                <div style={{ width: 844 * mix(0, mix(de, h, suave(t, a + 0.1, a + 1.3)), prog(t, a - 0.4, 0.7)), height: 70, borderRadius: 18, background: K.blanco }} />
+            <div style={{ position: "absolute", left: 1010, top: 110, width: 790, height: 860, borderRadius: 40, background: K.blanco, opacity: hoja, transform: `translateY(${(1 - prog(t, 44.4, 0.9)) * 90}px)` }} />
+            <div style={{ position: "absolute", left: 112, top: 592, width: 800, height: 362, borderRadius: 34, background: "rgba(255,255,255,.08)", opacity: hoja, boxSizing: "border-box", padding: "30px 28px", ...letra(32, K.claro, 700) }}>Tu sistema de diseño</div>
+            {NOMBRES.map((nombre, n) => {
+              const m = muestra(n), nace = n < 10 ? lin(t, 45.6, 45.9) : resorte(t, CREAR + 0.35, 0.9);
+              return <div key={nombre} style={{ position: "absolute", left: m.x - m.w / 2, top: m.y - m.h / 2, width: m.w, height: m.h, borderRadius: m.r, background: m.c, opacity: Math.min(1, nace) * (n < 10 ? 0.55 : 1) * hoja, transform: `scale(${n < 10 ? 1 : nace})` }} />;
+            })}
+            <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: prog(t, 47.9, 0.5) * (1 - lin(t, CREAR, CREAR + 0.3)) }} fill="none" stroke={K.ambar} strokeWidth={5} strokeLinecap="round">
+              <rect x={FALTA.x - FALTA.w / 2 + 3} y={FALTA.y - FALTA.h / 2 + 3} width={FALTA.w - 6} height={FALTA.h - 6} rx={22} strokeDasharray="18 16" strokeDashoffset={-t * 26} />
+            </svg>
+            <div style={{ position: "absolute", left: 1075, top: 646, width: 660, height: 210, borderRadius: 34, background: K.tinta, boxShadow: "0 30px 70px rgba(18,26,47,.38)", zIndex: 6, opacity: Math.min(1, consulta), transform: `translateY(${(1 - consulta) * 40}px) scale(${0.92 + 0.08 * consulta})`, transformOrigin: "50% 0", boxSizing: "border-box", padding: "34px 40px" }}>
+              <div style={letra(38, K.blanco, 700)}>Esto falta en tu sistema.</div>
+              <div style={{ position: "absolute", left: 40, bottom: 38, ...letra(38, K.claro, 600) }}>¿Lo sumo?</div>
+              <div style={{ position: "absolute", right: 34, bottom: 28, borderRadius: 24, padding: "20px 34px", background: K.violeta, transform: `scale(${1 - 0.09 * golpe(t, CREAR - 0.35, 0.35)})`, ...letra(34, K.blanco, 700) }}>Sí, sumalo</div>
+            </div>
+          </>
+        )}
+        <Titulo t={t} a={44.7} b={52.2} x={120} y={204} s={104} c={K.blanco} lineas={["Usa lo que ya", "tenés. Consulta", "lo que falta."]} />
+        <div style={{ position: "absolute", left: 124, top: 104, borderRadius: 99, padding: "13px 26px", background: K.blanco, opacity: prog(t, 44.4, 0.7) * (1 - ida(t, 52.2, 0.4)), transform: `translateY(${(1 - prog(t, 44.4, 0.7)) * 30}px)`, zIndex: 5, ...letra(32, K.hondo, 800) }}>Nuevo en la 6.3</div>
+
+        {/* 8 · Cifras y cierre */}
+        <Titulo t={u} a={44.5} b={48.8} x={120} y={120} s={112} c={K.blanco} lineas={["Más capacidad, menos texto."]} />
+        {u > 44.6 && u < 49.6 && (
+          <>
+            {filaCifra(0, 470, 44.9, "Especialidades", 1, datos.especialidades)}
+            {filaCifra(1, 670, 45.3, "Casos de prueba", 22, datos.casos)}
+            {filaCifra(2, 870, 45.7, "Palabras de instrucciones", 19900, datos.palabras)}
+            {[[670, 22 / datos.casos, 1, 45.7], [870, 1, datos.palabras / 19900, 46.1]].map(([y, de, h, a]) => (
+              <div key={y} style={{ position: "absolute", left: 987, top: y - 35, width: 844, height: 70, borderRadius: 18, background: "rgba(255,255,255,.14)", opacity: prog(u, a - 0.4, 0.6) * cifras, overflow: "hidden" }}>
+                <div style={{ width: 844 * mix(0, mix(de, h, suave(u, a + 0.1, a + 1.3)), prog(u, a - 0.4, 0.7)), height: 70, borderRadius: 18, background: K.blanco }} />
               </div>
             ))}
           </>
         )}
-        {t > 49.8 && (
-          <div style={{ position: "absolute", left: 890, top: 320, width: 140, height: 140, borderRadius: 70, background: K.tinta, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${resorte(t, 49.9, 1)})`, zIndex: 3 }}><Icono n="Orquestar" s={78} c={K.blanco} /></div>
+        {u > 49.8 && (
+          <div style={{ position: "absolute", left: 890, top: 320, width: 140, height: 140, borderRadius: 70, background: K.tinta, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${resorte(u, 49.9, 1)})`, zIndex: 3 }}><Icono n="Orquestar" s={78} c={K.blanco} /></div>
         )}
-        <Titulo t={t} a={50.4} b={99} x={0} y={690} s={150} c={K.blanco} lineas={["Orquestador UX 6.2"]} centro />
-        <div style={{ position: "absolute", left: 0, width: 1920, top: 880, textAlign: "center", ...letra(44, K.blanco, 500), opacity: prog(t, 51.2, 1), transform: `translateY(${(1 - prog(t, 51.2, 1)) * 24}px)` }}>Un equipo UX que recuerda, revisa y cuida tus entregas.</div>
+        <Titulo t={u} a={50.4} b={99} x={0} y={690} s={150} c={K.blanco} lineas={[`Orquestador UX ${datos.version}`]} centro />
+        <div style={{ position: "absolute", left: 0, width: 1920, top: 880, textAlign: "center", ...letra(44, K.blanco, 500), opacity: prog(u, 51.2, 1), transform: `translateY(${(1 - prog(u, 51.2, 1)) * 24}px)` }}>Un equipo UX que recuerda, revisa y cuida tus entregas.</div>
 
         <Piezas t={t} />
 

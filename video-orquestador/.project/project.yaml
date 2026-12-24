@@ -1,5 +1,5 @@
 schema_version: "0.4.0"
-last_updated: "2026-12-23"
+last_updated: "2026-12-24"
 
 project:
   name: Cómo funciona Project Orchestrator UX
@@ -40,6 +40,9 @@ knowledge:
   superseded: []
 
 decisions:
+  - decision: "El video nuevo depende de la versión del plugin y se revisa en cada una"
+    basis: user
+    date: "2026-12-24"
   - decision: "No actualizar el video ni el guion a la 0.5.0 por ahora"
     basis: user
     date: "2026-10-09"
@@ -51,6 +54,10 @@ decisions:
     date: "2026-10-08"
 
 sources:
+  - id: plugin-ux-orquestador
+    type: code
+    location: "../UX orquestador - 2026 A/plugins/ux-orquestador"
+    role: canonical (qué hace el Orquestador, versión y cifras del video nuevo)
   - type: document
     location: modules/documentation/GUION.md
     role: canonical-draft
@@ -132,8 +139,10 @@ modules:
         path: modules/presentation/dist/comparacion/index.html
         audience: client
         provider: manual
-        status: review          # 2026-12-23: 0:55, 0.5 frente a 6.2, sólo ventajas; pendiente de revisión
+        status: review          # 2026-12-24: 1:04, 0.5 frente a 6.3, sólo ventajas; pendiente de revisión
         freshness: current
+        depends_on: [plugin-ux-orquestador]   # versión contada: 6.3
+        update_action: "En cada versión del plugin: npm run vigencia, en modules/presentation"
         evidence: observed      # cifras contadas en las carpetas de ambos plugins
         note: "Fuente en src/comparacion/; se construye con npm run web:comparacion. MP4 sin renderizar."
         verification: local-verified

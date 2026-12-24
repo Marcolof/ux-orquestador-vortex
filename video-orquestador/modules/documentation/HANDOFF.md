@@ -2,8 +2,8 @@
 
 Traspaso para quien continúe este proyecto: qué hay, en qué estado está y cómo se trabaja.
 
-- **Fecha:** 2026-12-23
-- **Versión que se entrega:** video nuevo de la 6.2 (0:55). El video y el guion v0.4.0 se conservan como versión anterior.
+- **Fecha:** 2026-12-24
+- **Versión que se entrega:** video nuevo de la 6.3 (1:04). El video y el guion v0.4.0 se conservan como versión anterior.
 - **Recorrido y pendientes:** ver `historial.html` en esta misma documentación.
 
 ## Estado y alcance
@@ -16,7 +16,7 @@ El proyecto explica cómo funciona Project Orchestrator UX con un video de 2 min
 
 | Artefacto | Aprobación | Vigencia | Ubicación |
 |---|---|---|---|
-| Video nuevo: el anterior frente a la 6.2 | para revisar | vigente | `modules/presentation/dist/comparacion/index.html` |
+| Video nuevo: el anterior frente a la 6.3 | para revisar | vigente | `modules/presentation/dist/comparacion/index.html` |
 | Video explicativo (reproductor web) | para revisar | desactualizado: muestra la 0.4.0 | `modules/presentation/dist/index.html` |
 | Guion del video | para revisar | desactualizado: describe la 0.4.0 | `modules/documentation/GUION.md` |
 | Historial y roadmap | borrador | vigente (incluye la 0.5.0) | `modules/documentation/HISTORIAL.md` |
@@ -26,7 +26,16 @@ Ningún artefacto está aprobado todavía.
 
 ### Cómo cambiar el video nuevo
 
-El código está en `modules/presentation/src/comparacion/`: `Comparacion.tsx` (escenas y textos), `piezas.tsx` (las diez piezas que se transforman) y `tiempo.ts` (duración, partes y ritmo). El reproductor es `web/comparacion.tsx`. En `modules/presentation`, `npm run web:comparacion` lo reconstruye. Las cifras (1 a 10 especialidades, 22 a 57 casos, 19.900 a 14.800 palabras) se contaron en las carpetas de la 0.5.0 y la 6.2.
+El código está en `modules/presentation/src/comparacion/`: `Comparacion.tsx` (escenas y textos), `piezas.tsx` (las piezas que se transforman, una por especialidad), `tiempo.ts` (duración, partes y ritmo) y `datos.json` (versión y cifras). El reproductor es `web/comparacion.tsx`. En `modules/presentation`, `npm run web:comparacion` lo reconstruye. Las cifras (1 a 11 especialidades, 22 a 60 casos, 19.900 a 15.500 palabras) se contaron en las carpetas de la 0.5.0 y la 6.3.
+
+### Cuándo revisarlo
+
+El video depende de la versión del plugin. **En cada versión nueva**, desde `modules/presentation`:
+
+1. `npm run vigencia` compara versión, especialidades, casos y palabras, y lista lo que quedó atrás. Necesita la carpeta del plugin al lado de `video-orquestador/`.
+2. `npm run vigencia -- --cifras` trae los números. Si cambió la cantidad de especialidades, hay que sumar o quitar su pieza en `piezas.tsx`.
+3. Decidir si la versión trae algo que valga la pena contar. Eso no lo resuelve el control.
+4. `npm run web:comparacion`, revisarlo en el Hub y actualizar la versión en la tarjeta, el historial y este documento.
 
 ### Qué le falta al video respecto de la 0.5.0
 

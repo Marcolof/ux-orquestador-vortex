@@ -2,7 +2,7 @@
 
 Recorrido del plugin Project Orchestrator UX y de este Hub: qué se hizo, cómo se gestionan los cambios y qué sigue.
 
-Última actualización: 2026-12-23.
+Última actualización: 2026-12-24.
 
 ## Cómo leer este documento
 
@@ -22,6 +22,7 @@ Recorrido del plugin Project Orchestrator UX y de este Hub: qué se hizo, cómo 
 | 0.4.1 | 2026-10-08 | Plantilla y procedimiento de handoff alineados con la 0.4: Hub y extracción opcionales, aprobación, vigencia y evidencia por separado, confirmado vs supuesto, validaciones ejecutadas y pendientes. |
 | 0.5.0 | 2026-10-09 | Repositorios externos según el caso (copia local, rama propia en el repo real con autorización, o sólo lectura), con el espacio de trabajo y el Hub al lado del repo. Datos sensibles: sin secretos ni datos personales reales, servicios simulados y nunca producción. Catálogo de métodos UX con propuesta agrupada y evidencia declarada (hipótesis o plantilla). Tarjetas del Hub con ícono, título, descripción breve y estado. Probada con 6 casos nuevos. |
 | 6.2 | 2026-12-23 | Orquestador nuevo, hecho de cero (`ux-orquestador`), que reemplaza a esta línea. Trae sus propias especialidades, un revisor independiente y controles automáticos. |
+| 6.3 | 2026-12-24 | Cuando falta algo en el sistema de diseño, usa lo que existe y consulta una sola vez antes de sumar lo demás. Nueva especialidad que revisa si lo hecho en Figma sale del sistema, con un recordatorio si no se revisó. Probada en un archivo de Figma real. |
 
 ### Detalle de la 0.4.0
 
@@ -63,6 +64,7 @@ Fuentes: los ZIP de cada versión, el historial de git del plugin y `evals/resul
 | 2026-10-08 | Conectores nuevos (aro, curva y punta abierta), modelo centrado y clics del cursor sincronizados con el botón correcto. |
 | 2026-10-08 | Zonas que se compactan cuando su contenido no es relevante, Herramientas con más espacio al aparecer y flecha de actualización final desde la tarjeta de cierre. Portada del Hub más simple. |
 | 2026-12-23 | Video nuevo “El nuevo Orquestador UX” (0:55): el anterior frente a la 6.2, con textos en pantalla y sin locución. Primera tarjeta del Hub; el video de la 0.4.0 queda como versión anterior. |
+| 2026-12-24 | El video pasa a la 6.3 (1:04): parte nueva sobre el sistema de diseño, 11 especialidades y cifras al día. Un control compara el video con el plugin y avisa qué quedó atrás. |
 
 ## Gestión de cambios
 
@@ -77,6 +79,7 @@ Fuentes: los ZIP de cada versión, el historial de git del plugin y `evals/resul
 ### En este Hub
 
 - **Guion → video:** el guion es la fuente; el video, la locución y los subtítulos se actualizan a partir de él y se reconstruye el reproductor.
+- **Video nuevo:** depende de la versión del plugin. En cada versión se corre `npm run vigencia`, en `modules/presentation`.
 - **Vistas de documentación:** se regeneran desde los `.md` con `node modules/documentation/build.mjs`.
 - **Estado de cada entregable:** se registra en `.project/project.yaml` (borrador, para revisar, aprobado; vigente o desactualizado).
 

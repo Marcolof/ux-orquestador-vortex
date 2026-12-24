@@ -1,7 +1,7 @@
 import React from "react";
 import { interpolateColors } from "remotion";
 import { sans as inter } from "../theme";
-import { golpe, lin, mix, prog, recorrido, resorte } from "./tiempo";
+import { SISTEMA, golpe, lin, mix, prog, recorrido, resorte } from "./tiempo";
 
 export const sans = `${inter}, system-ui, "Segoe UI", sans-serif`;
 export const K = {
@@ -20,6 +20,7 @@ const ICONOS: Record<string, React.ReactNode> = {
   Accesibilidad: <><circle cx="12" cy="4.6" r="1.8" /><path d="M4.5 8.5c5 1.4 10 1.4 15 0M12 9.6v5M12 14.4 8.8 21M12 14.4l3.2 6.6" /></>,
   Specs: <><path d="M6 3h8.5L19 7.5V21H6zM14 3v5h5M9.5 12.5h6M9.5 16.5h6" /></>,
   Configuración: <><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2.2" /><circle cx="9" cy="17" r="2.2" /></>,
+  "Revisión Figma": <><path d="M20.5 11V6.5a2.5 2.5 0 0 0-2.5-2.5H6a2.5 2.5 0 0 0-2.5 2.5v11A2.5 2.5 0 0 0 6 20h5" /><path d="M7.5 8.5h6M7.5 12h3M13.5 17l2.6 2.6 5-5.4" /></>,
 };
 export const NOMBRES = Object.keys(ICONOS);
 export const Icono: React.FC<{ n: string; s: number; c: string }> = ({ n, s, c }) => (
@@ -36,21 +37,21 @@ const F = (x: number, y: number, w: number, h: number, r: number, c: string, ext
   x, y, w, h, r, g: 0, c, o: 1, i: [0, 0, 10, 0], l: [0, 0, 10, 0], k: K.violeta, ...extra,
 });
 
-const ANCHOS = [430, 540, 500, 552, 360, 540, 520, 470, 548, 300];
+const ANCHOS = [430, 540, 500, 552, 360, 540, 520, 470, 548, 480, 300];
 const pagina = (n: number) => F(1090 + ANCHOS[n] / 2, 236 + n * 68, ANCHOS[n], n ? 20 : 36, n ? 10 : 12, n ? "#8E98B8" : K.tinta);
-const ficha = (n: number) => F(280 + (n % 5) * 340, n < 5 ? 602 : 870, 316, 244, 34, n ? K.blanco : K.tinta, {
-  i: [-94, -58, 72, 1], l: [-128, 66, 33, 1], k: n ? K.violeta : K.blanco,
+const ficha = (n: number) => F(n < 6 ? 254 + n * 288 : 398 + (n - 6) * 288, n < 6 ? 602 : 870, 268, 244, 34, n ? K.blanco : K.tinta, {
+  i: [-74, -58, 72, 1], l: [-108, 66, 31, 1], k: n ? K.violeta : K.blanco,
 });
-const fila = (n: number) => F(960 + (n - 4.5) * 134, 976, 108, 108, 28, n ? K.blanco : K.tinta, { i: [0, 0, 54, 1], k: n ? K.violeta : K.blanco });
+const fila = (n: number) => F(960 + (n - 5) * 134, 976, 108, 108, 28, n ? K.blanco : K.tinta, { i: [0, 0, 54, 1], k: n ? K.violeta : K.blanco });
 const ELEGIDAS: Record<number, number> = { 7: 660, 1: 1260 };
 const elegida = (n: number) => F(ELEGIDAS[n], 716, 540, 168, 42, K.blanco, { i: [-190, 0, 84, 1], l: [-120, 0, 46, 1] });
 const barrera = (n: number) => F(1210, 54 + n * 108, 30, 100, 15, K.claro);
 const nodo = (n: number) => n === 0 ? F(400, 720, 560, 220, 44, K.violeta)
   : n < 5 ? F(1500, 180 + (n - 1) * 240, 600, 178, 38, K.blanco)
   : n < 9 ? F(680, 720, 26, 26, 13, n === 6 ? K.ambar : K.verde) : F(400, 720, 40, 40, 20, K.violeta);
-const cuadro = (n: number) => F(1022 + n * 86, 470, 70, 70, 18, K.blanco, { i: [0, 0, 38, 1] });
+const cuadro = (n: number) => F(1020 + n * 77.8, 470, 64, 64, 17, K.blanco, { i: [0, 0, 38, 1] });
 export const anillo = (n: number, t: number) => {
-  const a = (n / 10) * Math.PI * 2 - Math.PI / 2 + Math.max(0, t - 49.6) * 0.16;
+  const a = (n / NOMBRES.length) * Math.PI * 2 - Math.PI / 2 + Math.max(0, t - 49.6 - SISTEMA) * 0.16;
   return F(960 + Math.cos(a) * 190, 390 + Math.sin(a) * 190, 76, 76, 38, K.blanco, { i: [0, 0, 40, 1] });
 };
 // Pantalla en revisión: [mal, bien]
@@ -58,11 +59,23 @@ const pantalla = (n: number): [Forma, Forma] => {
   const b = [
     F(1370, 236, 800, 60, 16, K.tinta), F(1160, 432, 380, 268, 24, K.claro), F(1575, 338, 390, 38, 12, K.tinta),
     F(1545, 400, 330, 20, 10, "#AEB6CE"), F(1563, 440, 366, 20, 10, "#AEB6CE"), F(1485, 524, 210, 72, 20, K.violeta),
-    F(1090, 742, 240, 256, 24, K.lila), F(1370, 742, 240, 256, 24, K.lila), F(1650, 742, 240, 256, 24, K.lila), F(1370, 916, 800, 14, 7, K.linea),
+    F(1090, 742, 240, 256, 24, K.lila), F(1370, 742, 240, 256, 24, K.lila), F(1650, 742, 240, 256, 24, K.lila), F(1370, 916, 800, 14, 7, K.linea), F(1690, 236, 120, 26, 13, K.claro),
   ][n];
   const m: Record<number, Partial<Forma>> = { 5: { c: "#E9EBF3" }, 4: { x: 1668, w: 580 }, 7: { g: 9, y: 790, x: 1392 } };
   return [{ ...b, ...m[n] }, b];
 };
+// Lo que ya existe en el sistema de diseño y la pantalla que se arma con eso. La última pieza es la que falta.
+export const muestra = (n: number) => F(190 + (n % 6) * 128, n < 6 ? 744 : 858, 104, 84, 20, SISTEMA_COLOR[n]);
+const SISTEMA_COLOR = [K.gris, K.claro, K.gris, "#AEB6CE", "#AEB6CE", K.violeta, K.lila, K.lila, K.lila, K.linea, K.ambar];
+const armada = (n: number): Forma => [
+  F(1405, 180, 710, 60, 16, K.gris), F(1235, 350, 370, 220, 24, K.claro), F(1605, 270, 310, 38, 12, K.gris),
+  F(1590, 326, 280, 20, 10, "#AEB6CE"), F(1570, 364, 240, 20, 10, "#AEB6CE"), F(1545, 430, 190, 60, 18, K.violeta),
+  F(1165, 785, 230, 230, 24, K.lila), F(1405, 785, 230, 230, 24, K.lila), F(1645, 785, 230, 230, 24, K.lila), F(1405, 930, 710, 14, 7, K.linea),
+  FALTA,
+][n];
+export const FALTA = F(1405, 565, 710, 100, 24, K.ambar);
+export const CREAR = 50.6;
+
 const ARREGLO: Record<number, number> = { 5: 32.35, 4: 33.35, 7: 34.45 };
 
 const unir = (a: Forma, b: Forma, p: number, arco = 0): Forma => {
@@ -106,8 +119,15 @@ const forma = (n: number, t: number): Forma => {
     const s = resorte(t, a + 0.7, 0.8);
     f = { ...f, x: mix(bez(680, 930, 950, 1200), 1730, prog(t, a + 0.7, 0.5)), y: bez(720, 720, y, y), w: mix(26, 66, s), h: mix(26, 66, s), r: 33 };
   }
-  pasar(cuadro(n), 44.0 + n * 0.05, 1.15, 120);
-  pasar(anillo(n, t), 49.3 + n * 0.04, 1.3, -160);
+  if (n < 10) {
+    pasar(muestra(n), 43.95 + n * 0.045, 1.15, 110);
+    pasar(armada(n), 46.1 + n * 0.13, 1.05, -120);
+  } else {
+    pasar({ ...FALTA, w: 40, h: 40, o: 0 }, 43.9, 0.3);
+    pasar(armada(n), CREAR, 0.9);
+  }
+  pasar(cuadro(n), 44.0 + SISTEMA + n * 0.05, 1.15, 120);
+  pasar(anillo(n, t), 49.3 + SISTEMA + n * 0.04, 1.3, -160);
   return f;
 };
 

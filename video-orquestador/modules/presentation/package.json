@@ -24,6 +24,7 @@
     "render": "remotion render Orquestador out/orquestador-ux-0.4.0.mp4",
     "lint": "eslint src && tsc",
     "web": "node web/build.mjs",
-    "web:comparacion": "node web/build-comparacion.mjs"
+    "web:comparacion": "node web/build-comparacion.mjs",
+    "vigencia": "node web/vigencia.mjs"
   }
 }

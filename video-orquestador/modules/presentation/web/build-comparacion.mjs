@@ -1,5 +1,8 @@
 import { build } from "esbuild";
 import fs from "fs";
+import { vigencia } from "./vigencia.mjs";
+const atras = vigencia()?.cambios ?? [];
+if (atras.length) console.warn("Ojo, el video no coincide con el plugin de hoy:\n- " + atras.join("\n- "));
 fs.mkdirSync("dist/comparacion", { recursive: true });
 const r = await build({
   entryPoints: ["web/comparacion.tsx"], bundle: true, minify: true, write: false,

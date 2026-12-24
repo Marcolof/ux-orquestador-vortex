@@ -1,7 +1,9 @@
 import { Easing, interpolate } from "remotion";
 
 export const FPS = 60;
-export const DURACION = 55;
+/** Lo que dura la parte del sistema de diseño; lo que viene después se corre ese tiempo */
+export const SISTEMA = 9;
+export const DURACION = 55 + SISTEMA;
 export const TOTAL = FPS * DURACION;
 
 export const ESCENAS = [
@@ -11,12 +13,13 @@ export const ESCENAS = [
   { titulo: "Frena lo que no debe salir", a: 20.2 },
   { titulo: "Una segunda mirada", a: 28.6 },
   { titulo: "Un cambio y todo lo que mueve", a: 35.8 },
-  { titulo: "Más capacidad, menos texto", a: 43.2 },
+  { titulo: "Consulta lo que falta", a: 43.2 },
+  { titulo: "Más capacidad, menos texto", a: 43.2 + SISTEMA },
 ];
 
 // La animación está escrita en su propia línea de tiempo. Acá se ajusta el ritmo sin moverla: se saltea o se
 // sostiene un momento en el que no hay nada en movimiento. [segundo real, segundo de la animación]
-const RITMO: [number, number][] = [[0, 0], [11.5, 11.5], [11.5001, 12.7], [27.6, 28.8], [28, 28.8], [47, 47.8], [48.8, 47.8], [55, 54]];
+const RITMO: [number, number][] = [[0, 0], [11.5, 11.5], [11.5001, 12.7], [27.6, 28.8], [28, 28.8], [47 + SISTEMA, 47.8 + SISTEMA], [48.8 + SISTEMA, 47.8 + SISTEMA], [55 + SISTEMA, 54 + SISTEMA]];
 export const animacion = (s: number) => interpolate(s, RITMO.map((r) => r[0]), RITMO.map((r) => r[1]), { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
 const fijo = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
