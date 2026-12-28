@@ -1,5 +1,5 @@
 schema_version: "0.4.0"
-last_updated: "2026-12-24"
+last_updated: "2026-12-28"
 
 project:
   name: Cómo funciona Project Orchestrator UX
@@ -139,9 +139,9 @@ modules:
         path: modules/presentation/dist/comparacion/index.html
         audience: client
         provider: manual
-        status: review          # 2026-12-24: 1:04, 0.5 frente a 6.3, sólo ventajas; pendiente de revisión
+        status: review          # 2026-12-28: 1:23, 0.5 frente a 6.5, sólo ventajas; pendiente de revisión
         freshness: current
-        depends_on: [plugin-ux-orquestador]   # versión contada: 6.3
+        depends_on: [plugin-ux-orquestador]   # versión contada: 6.5
         update_action: "En cada versión del plugin: npm run vigencia, en modules/presentation"
         evidence: observed      # cifras contadas en las carpetas de ambos plugins
         note: "Fuente en src/comparacion/; se construye con npm run web:comparacion. MP4 sin renderizar."

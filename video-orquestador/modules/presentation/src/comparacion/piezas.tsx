@@ -1,7 +1,7 @@
 import React from "react";
 import { interpolateColors } from "remotion";
 import { sans as inter } from "../theme";
-import { SISTEMA, golpe, lin, mix, prog, recorrido, resorte } from "./tiempo";
+import { AVANZA, CORRE, REGLAS, TUTOR, golpe, lin, mix, prog, recorrido, resorte } from "./tiempo";
 
 export const sans = `${inter}, system-ui, "Segoe UI", sans-serif`;
 export const K = {
@@ -21,6 +21,7 @@ const ICONOS: Record<string, React.ReactNode> = {
   Specs: <><path d="M6 3h8.5L19 7.5V21H6zM14 3v5h5M9.5 12.5h6M9.5 16.5h6" /></>,
   Configuración: <><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2.2" /><circle cx="9" cy="17" r="2.2" /></>,
   "Revisión Figma": <><path d="M20.5 11V6.5a2.5 2.5 0 0 0-2.5-2.5H6a2.5 2.5 0 0 0-2.5 2.5v11A2.5 2.5 0 0 0 6 20h5" /><path d="M7.5 8.5h6M7.5 12h3M13.5 17l2.6 2.6 5-5.4" /></>,
+  "Tutor Figma": <><path d="M2.5 9 12 4.5 21.5 9 12 13.5z" /><path d="M6.5 11.2v5c3.2 2.6 7.8 2.6 11 0v-5M21.5 9v6" /></>,
 };
 export const NOMBRES = Object.keys(ICONOS);
 export const Icono: React.FC<{ n: string; s: number; c: string }> = ({ n, s, c }) => (
@@ -37,21 +38,21 @@ const F = (x: number, y: number, w: number, h: number, r: number, c: string, ext
   x, y, w, h, r, g: 0, c, o: 1, i: [0, 0, 10, 0], l: [0, 0, 10, 0], k: K.violeta, ...extra,
 });
 
-const ANCHOS = [430, 540, 500, 552, 360, 540, 520, 470, 548, 480, 300];
-const pagina = (n: number) => F(1090 + ANCHOS[n] / 2, 236 + n * 68, ANCHOS[n], n ? 20 : 36, n ? 10 : 12, n ? "#8E98B8" : K.tinta);
-const ficha = (n: number) => F(n < 6 ? 254 + n * 288 : 398 + (n - 6) * 288, n < 6 ? 602 : 870, 268, 244, 34, n ? K.blanco : K.tinta, {
+const ANCHOS = [430, 540, 500, 552, 360, 540, 520, 470, 548, 480, 520, 300];
+const pagina = (n: number) => F(1090 + ANCHOS[n] / 2, 236 + n * 62, ANCHOS[n], n ? 20 : 36, n ? 10 : 12, n ? "#8E98B8" : K.tinta);
+const ficha = (n: number) => F(254 + (n % 6) * 288, n < 6 ? 602 : 870, 268, 244, 34, n ? K.blanco : K.tinta, {
   i: [-74, -58, 72, 1], l: [-108, 66, 31, 1], k: n ? K.violeta : K.blanco,
 });
-const fila = (n: number) => F(960 + (n - 5) * 134, 976, 108, 108, 28, n ? K.blanco : K.tinta, { i: [0, 0, 54, 1], k: n ? K.violeta : K.blanco });
+const fila = (n: number) => F(960 + (n - 5.5) * 134, 976, 108, 108, 28, n ? K.blanco : K.tinta, { i: [0, 0, 54, 1], k: n ? K.violeta : K.blanco });
 const ELEGIDAS: Record<number, number> = { 7: 660, 1: 1260 };
 const elegida = (n: number) => F(ELEGIDAS[n], 716, 540, 168, 42, K.blanco, { i: [-190, 0, 84, 1], l: [-120, 0, 46, 1] });
 const barrera = (n: number) => F(1210, 54 + n * 108, 30, 100, 15, K.claro);
 const nodo = (n: number) => n === 0 ? F(400, 720, 560, 220, 44, K.violeta)
   : n < 5 ? F(1500, 180 + (n - 1) * 240, 600, 178, 38, K.blanco)
   : n < 9 ? F(680, 720, 26, 26, 13, n === 6 ? K.ambar : K.verde) : F(400, 720, 40, 40, 20, K.violeta);
-const cuadro = (n: number) => F(1020 + n * 77.8, 470, 64, 64, 17, K.blanco, { i: [0, 0, 38, 1] });
+const cuadro = (n: number) => F(1018 + n * 71.2, 470, 60, 60, 16, K.blanco, { i: [0, 0, 38, 1] });
 export const anillo = (n: number, t: number) => {
-  const a = (n / NOMBRES.length) * Math.PI * 2 - Math.PI / 2 + Math.max(0, t - 49.6 - SISTEMA) * 0.16;
+  const a = (n / NOMBRES.length) * Math.PI * 2 - Math.PI / 2 + Math.max(0, t - 49.6 - CORRE) * 0.16;
   return F(960 + Math.cos(a) * 190, 390 + Math.sin(a) * 190, 76, 76, 38, K.blanco, { i: [0, 0, 40, 1] });
 };
 // Pantalla en revisión: [mal, bien]
@@ -59,22 +60,52 @@ const pantalla = (n: number): [Forma, Forma] => {
   const b = [
     F(1370, 236, 800, 60, 16, K.tinta), F(1160, 432, 380, 268, 24, K.claro), F(1575, 338, 390, 38, 12, K.tinta),
     F(1545, 400, 330, 20, 10, "#AEB6CE"), F(1563, 440, 366, 20, 10, "#AEB6CE"), F(1485, 524, 210, 72, 20, K.violeta),
-    F(1090, 742, 240, 256, 24, K.lila), F(1370, 742, 240, 256, 24, K.lila), F(1650, 742, 240, 256, 24, K.lila), F(1370, 916, 800, 14, 7, K.linea), F(1690, 236, 120, 26, 13, K.claro),
+    F(1090, 742, 240, 256, 24, K.lila), F(1370, 742, 240, 256, 24, K.lila), F(1650, 742, 240, 256, 24, K.lila), F(1370, 916, 800, 14, 7, K.linea), F(1690, 236, 120, 26, 13, K.claro), F(1550, 236, 120, 26, 13, K.claro),
   ][n];
   const m: Record<number, Partial<Forma>> = { 5: { c: "#E9EBF3" }, 4: { x: 1668, w: 580 }, 7: { g: 9, y: 790, x: 1392 } };
   return [{ ...b, ...m[n] }, b];
 };
-// Lo que ya existe en el sistema de diseño y la pantalla que se arma con eso. La última pieza es la que falta.
+// Lo que ya existe en el sistema de diseño y la pantalla que se arma con eso. La pieza NUEVA es la que falta.
 export const muestra = (n: number) => F(190 + (n % 6) * 128, n < 6 ? 744 : 858, 104, 84, 20, SISTEMA_COLOR[n]);
-const SISTEMA_COLOR = [K.gris, K.claro, K.gris, "#AEB6CE", "#AEB6CE", K.violeta, K.lila, K.lila, K.lila, K.linea, K.ambar];
+const SISTEMA_COLOR = [K.gris, K.claro, K.gris, "#AEB6CE", "#AEB6CE", K.violeta, K.lila, K.lila, K.lila, K.linea, K.ambar, K.claro];
 const armada = (n: number): Forma => [
   F(1405, 180, 710, 60, 16, K.gris), F(1235, 350, 370, 220, 24, K.claro), F(1605, 270, 310, 38, 12, K.gris),
   F(1590, 326, 280, 20, 10, "#AEB6CE"), F(1570, 364, 240, 20, 10, "#AEB6CE"), F(1545, 430, 190, 60, 18, K.violeta),
   F(1165, 785, 230, 230, 24, K.lila), F(1405, 785, 230, 230, 24, K.lila), F(1645, 785, 230, 230, 24, K.lila), F(1405, 930, 710, 14, 7, K.linea),
-  FALTA,
+  FALTA, F(1690, 180, 100, 22, 11, K.claro),
 ][n];
 export const FALTA = F(1405, 565, 710, 100, 24, K.ambar);
 export const CREAR = 50.6;
+export const NUEVA = 10;
+
+// Reglas del cliente: un índice y los proyectos que lo comparten. [regla, proyecto]
+export const VIAJES: [number, number][] = [[0, 0], [2, 1], [1, 2]];
+export const reglaY = (i: number) => 330 + i * 150;
+export const proyectoY = (i: number) => 270 + i * 270;
+export const llega = (i: number) => REGLAS + 2.5 + i * 0.75;
+const indice = (n: number) => n === 0 ? F(1180, 540, 420, 780, 40, K.blanco)
+  : n < 5 ? F(1180, reglaY(n - 1), 348, 118, 26, K.lila)
+  : n < 8 ? F(1650, proyectoY(n - 5), 330, 210, 34, K.blanco)
+  : n < 11 ? F(1354, reglaY(VIAJES[n - 8][0]), 24, 24, 12, K.violeta) : F(1180, 200, 24, 24, 12, K.blanco);
+// Autonomía: cuatro pasos que siguen solos y uno que espera a la persona.
+export const pasoY = (i: number) => 178 + i * 160;
+export const hecho = (i: number) => AVANZA + 1.9 + i * 0.5;
+export const FRENA = AVANZA + 4;
+const tarea = (n: number) => n > 0 && n < 6 ? F(1400, pasoY(n - 1), 800, 132, 32, K.blanco)
+  : n > 5 && n < 11 ? F(1600, pasoY(n - 6), 24, 24, 12, K.blanco) : F(1400, pasoY(0), 200, 60, 20, K.blanco);
+// Tutor: tres tarjetas desparejas que la persona va ordenando.
+export const ordena = (i: number) => TUTOR + 2.9 + i * 0.9;
+export const tarjetaY = (i: number) => 440 + i * 200;
+const clase = (n: number, bien: boolean): Forma => {
+  if (n === 0) return F(1400, 540, 840, 860, 40, K.blanco);
+  if (n === 10) return F(162, 648, 56, 56, 28, K.blanco);
+  if (n === 11) return F(1400, 218, 720, 124, 34, K.tinta);
+  const i = (n - 1) % 3, parte = Math.floor((n - 1) / 3), y = tarjetaY(i);
+  const [dx, dw, g] = bien ? [0, 0, 0] : [[-42, -60, -2.5], [34, -110, 2], [-14, 30, -1.5]][i];
+  if (parte === 0) return F(1400 + dx, y, 680 + dw, 166, 26, K.lila, { g });
+  if (parte === 1) return F(1230 + dx + (bien ? 0 : [22, -8, 40][i]), y - 28, bien ? 250 : [250, 190, 290][i], 28, 12, K.gris, { g });
+  return F(1620 + dx + (bien ? 0 : [-90, -30, -170][i]), y + 36, bien ? 160 : [160, 130, 190][i], 54, 17, bien ? K.violeta : [K.violeta, "#9B6CF0", "#6D28D9"][i], { g });
+};
 
 const ARREGLO: Record<number, number> = { 5: 32.35, 4: 33.35, 7: 34.45 };
 
@@ -119,15 +150,28 @@ const forma = (n: number, t: number): Forma => {
     const s = resorte(t, a + 0.7, 0.8);
     f = { ...f, x: mix(bez(680, 930, 950, 1200), 1730, prog(t, a + 0.7, 0.5)), y: bez(720, 720, y, y), w: mix(26, 66, s), h: mix(26, 66, s), r: 33 };
   }
-  if (n < 10) {
+  if (n !== NUEVA) {
     pasar(muestra(n), 43.95 + n * 0.045, 1.15, 110);
     pasar(armada(n), 46.1 + n * 0.13, 1.05, -120);
   } else {
     pasar({ ...FALTA, w: 40, h: 40, o: 0 }, 43.9, 0.3);
     pasar(armada(n), CREAR, 0.9);
   }
-  pasar(cuadro(n), 44.0 + SISTEMA + n * 0.05, 1.15, 120);
-  pasar(anillo(n, t), 49.3 + SISTEMA + n * 0.04, 1.3, -160);
+  pasar(indice(n), REGLAS + 0.15 + n * 0.04, 1.15, 110);
+  if (n > 7 && n < 11) {
+    const i = n - 8, y = proyectoY(VIAJES[i][1]);
+    pasar(F(1755, y, 24, 24, 12, K.violeta), llega(i) - 0.6, 0.8, 30);
+    pasar(F(1755, y, 64, 64, 32, K.verde), llega(i), 0.8);
+  }
+  pasar(tarea(n), AVANZA + 0.15 + n * 0.04, 1.15, -110);
+  if (n > 5 && n < 10) { pasar(F(1735, pasoY(n - 6), 66, 66, 33, K.verde), hecho(n - 6), 0.9); }
+  if (n === 5) pasar(F(1400, pasoY(4) + 38, 800, 208, 36, K.ambar), FRENA, 0.9);
+  if (n === 10) pasar(F(1720, pasoY(4) + 38, 96, 96, 48, K.tinta), FRENA + 0.15, 0.9);
+  pasar(clase(n, false), TUTOR + 0.15 + n * 0.04, 1.15, 110);
+  if (n > 0 && n < 10) pasar(clase(n, true), ordena((n - 1) % 3), 0.9);
+  if (n === 10) pasar(F(222, 648, 56, 56, 28, K.blanco), TUTOR + 1.7, 0.6);
+  pasar(cuadro(n), 44.0 + CORRE + n * 0.05, 1.15, 120);
+  pasar(anillo(n, t), 49.3 + CORRE + n * 0.04, 1.3, -160);
   return f;
 };
 

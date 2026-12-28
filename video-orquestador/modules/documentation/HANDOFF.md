@@ -2,8 +2,8 @@
 
 Traspaso para quien continúe este proyecto: qué hay, en qué estado está y cómo se trabaja.
 
-- **Fecha:** 2026-12-24
-- **Versión que se entrega:** video nuevo de la 6.3 (1:04). El video y el guion v0.4.0 se conservan como versión anterior.
+- **Fecha:** 2026-12-28
+- **Versión que se entrega:** video nuevo de la 6.5 (1:23). El video y el guion v0.4.0 se conservan como versión anterior.
 - **Recorrido y pendientes:** ver `historial.html` en esta misma documentación.
 
 ## Estado y alcance
@@ -16,7 +16,7 @@ El proyecto explica cómo funciona Project Orchestrator UX con un video de 2 min
 
 | Artefacto | Aprobación | Vigencia | Ubicación |
 |---|---|---|---|
-| Video nuevo: el anterior frente a la 6.3 | para revisar | vigente | `modules/presentation/dist/comparacion/index.html` |
+| Video nuevo: el anterior frente a la 6.5 | para revisar | vigente | `modules/presentation/dist/comparacion/index.html` |
 | Video explicativo (reproductor web) | para revisar | desactualizado: muestra la 0.4.0 | `modules/presentation/dist/index.html` |
 | Guion del video | para revisar | desactualizado: describe la 0.4.0 | `modules/documentation/GUION.md` |
 | Historial y roadmap | borrador | vigente (incluye la 0.5.0) | `modules/documentation/HISTORIAL.md` |
@@ -26,7 +26,7 @@ Ningún artefacto está aprobado todavía.
 
 ### Cómo cambiar el video nuevo
 
-El código está en `modules/presentation/src/comparacion/`: `Comparacion.tsx` (escenas y textos), `piezas.tsx` (las piezas que se transforman, una por especialidad), `tiempo.ts` (duración, partes y ritmo) y `datos.json` (versión y cifras). El reproductor es `web/comparacion.tsx`. En `modules/presentation`, `npm run web:comparacion` lo reconstruye. Las cifras (1 a 11 especialidades, 22 a 60 casos, 19.900 a 15.500 palabras) se contaron en las carpetas de la 0.5.0 y la 6.3.
+El código está en `modules/presentation/src/comparacion/`: `Comparacion.tsx` (escenas y textos), `piezas.tsx` (las piezas que se transforman, una por especialidad), `tiempo.ts` (duración, partes y ritmo) y `datos.json` (versión y cifras). El reproductor es `web/comparacion.tsx`. En `modules/presentation`, `npm run web:comparacion` lo reconstruye. Las cifras (1 a 12 especialidades, 22 a 65 casos, 19.900 a 16.800 palabras) se contaron en las carpetas de la 0.5.0 y la 6.5.
 
 ### Cuándo revisarlo
 

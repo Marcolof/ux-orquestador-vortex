@@ -3,7 +3,11 @@ import { Easing, interpolate } from "remotion";
 export const FPS = 60;
 /** Lo que dura la parte del sistema de diseño; lo que viene después se corre ese tiempo */
 export const SISTEMA = 9;
-export const DURACION = 55 + SISTEMA;
+/** Lo que duran las tres partes nuevas: reglas del cliente, autonomía y tutor */
+export const NOVEDADES = 19.5;
+export const REGLAS = 52.8, AVANZA = 59.3, TUTOR = 65.8;
+export const CORRE = SISTEMA + NOVEDADES;
+export const DURACION = 55 + CORRE;
 export const TOTAL = FPS * DURACION;
 
 export const ESCENAS = [
@@ -14,12 +18,15 @@ export const ESCENAS = [
   { titulo: "Una segunda mirada", a: 28.6 },
   { titulo: "Un cambio y todo lo que mueve", a: 35.8 },
   { titulo: "Consulta lo que falta", a: 43.2 },
-  { titulo: "Más capacidad, menos texto", a: 43.2 + SISTEMA },
+  { titulo: "Cada cliente, con sus reglas", a: REGLAS - 0.6 },
+  { titulo: "Avanza solo y pregunta lo importante", a: AVANZA - 0.6 },
+  { titulo: "Aprendé Figma, paso a paso", a: TUTOR - 0.6 },
+  { titulo: "Más capacidad, menos texto", a: 43.2 + CORRE },
 ];
 
 // La animación está escrita en su propia línea de tiempo. Acá se ajusta el ritmo sin moverla: se saltea o se
 // sostiene un momento en el que no hay nada en movimiento. [segundo real, segundo de la animación]
-const RITMO: [number, number][] = [[0, 0], [11.5, 11.5], [11.5001, 12.7], [27.6, 28.8], [28, 28.8], [47 + SISTEMA, 47.8 + SISTEMA], [48.8 + SISTEMA, 47.8 + SISTEMA], [55 + SISTEMA, 54 + SISTEMA]];
+const RITMO: [number, number][] = [[0, 0], [11.5, 11.5], [11.5001, 12.7], [27.6, 28.8], [28, 28.8], [47 + CORRE, 47.8 + CORRE], [48.8 + CORRE, 47.8 + CORRE], [55 + CORRE, 54 + CORRE]];
 export const animacion = (s: number) => interpolate(s, RITMO.map((r) => r[0]), RITMO.map((r) => r[1]), { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
 const fijo = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;

@@ -15,7 +15,7 @@ export function vigencia() {
   const palabras = fs.readdirSync(plugin, { recursive: true }).filter((f) => f.endsWith(".md"))
     .reduce((n, f) => n + fs.readFileSync(path.join(plugin, f), "utf8").split(/\s+/).filter(Boolean).length, 0);
   const hoy = {
-    version: JSON.parse(fs.readFileSync(path.join(plugin, ".claude-plugin/plugin.json"), "utf8")).version.replace(/\.0$/, ""),
+    version: JSON.parse(fs.readFileSync(path.join(plugin, ".claude-plugin/plugin.json"), "utf8")).version.split(".").slice(0, 2).join("."),
     especialidades: fs.readdirSync(path.join(plugin, "skills")).length,
     casos: JSON.parse(fs.readFileSync(path.join(raiz, "evals/cases.json"), "utf8")).cases.length,
     palabras: Math.round(palabras / 100) * 100,

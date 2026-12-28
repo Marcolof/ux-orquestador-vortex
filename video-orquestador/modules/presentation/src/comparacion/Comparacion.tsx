@@ -1,8 +1,8 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import datos from "./datos.json";
-import { CREAR, FALTA, GOLPES, Icono, K, NOMBRES, PASO, Piezas, lupa, muestra, sans } from "./piezas";
-import { FPS, SISTEMA, animacion, golpe, ida, lin, mix, prog, resorte, suave } from "./tiempo";
+import { CREAR, FALTA, FRENA, GOLPES, Icono, K, NOMBRES, NUEVA, PASO, Piezas, VIAJES, hecho, llega, lupa, muestra, ordena, pasoY, proyectoY, reglaY, sans, tarjetaY } from "./piezas";
+import { AVANZA, CORRE, FPS, REGLAS, TUTOR, animacion, golpe, ida, lin, mix, prog, recorrido, resorte, suave } from "./tiempo";
 
 const letra = (s: number, c: string, w = 700): React.CSSProperties => ({ fontFamily: sans, fontSize: s, fontWeight: w, color: c, letterSpacing: s > 60 ? "-.045em" : "-.015em", lineHeight: 1.06 });
 
@@ -48,6 +48,19 @@ const Versus: React.FC<{ t: number; a: number; b: number; gira: number; antes: s
   );
 };
 
+/** Marca de lo que suma esta versión */
+const Nuevo: React.FC<{ t: number; a: number; b: number; c: string; texto: string }> = ({ t, a, b, c, texto: color }) => t < a || t > b + 0.6 ? null : (
+  <div style={{ position: "absolute", left: 124, top: 226, borderRadius: 99, padding: "13px 26px", background: c, opacity: prog(t, a, 0.7) * (1 - ida(t, b, 0.4)), transform: `translateY(${(1 - prog(t, a, 0.7)) * 30}px)`, zIndex: 5, ...letra(32, color, 800) }}>Nuevo</div>
+);
+
+const Bajada: React.FC<{ t: number; a: number; b: number; y: number; c: string; lineas: string[] }> = ({ t, a, b, y, c, lineas }) => t < a || t > b + 0.6 ? null : (
+  <div style={{ position: "absolute", left: 124, top: y, ...letra(40, c, 500), lineHeight: 1.35, opacity: prog(t, a, 0.8) * (1 - ida(t, b, 0.4)), transform: `translateY(${(1 - prog(t, a, 0.8)) * 26}px)` }}>{lineas.map((l) => <div key={l}>{l}</div>)}</div>
+);
+
+const Tilde: React.FC<{ t: number; a: number; x: number; y: number; s: number }> = ({ t, a, x, y, s }) => t < a ? null : (
+  <svg width={s} height={s} viewBox="0 0 24 24" style={{ position: "absolute", left: x - s / 2, top: y - s / 2, zIndex: 5 }} fill="none" stroke={K.blanco} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round"><path d="m5.5 12.5 4.3 4.3 9-9.6" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(t, a, 0.45)} /></svg>
+);
+
 /** Color que inunda la pantalla desde un punto */
 const Inunda: React.FC<{ t: number; a: number; x: number; y: number; c: string }> = ({ t, a, x, y, c }) => {
   if (t < a) return null;
@@ -82,10 +95,10 @@ const ARTEFACTOS = ["Prototipo", "Presentación", "Especificación", "Informe"];
 export const Comparacion: React.FC = () => {
   const frame = useCurrentFrame();
   const t = animacion(frame / FPS);
-  const u = t - SISTEMA; // las cifras y el cierre
+  const u = t - CORRE; // las cifras y el cierre
 
   // Cámara: deriva lenta y un empuje en los cambios de escena.
-  const cam = 1 + 0.018 * Math.sin((frame / FPS) * 0.42) + 0.05 * (golpe(t, 6.1, 1.1) + golpe(t, 21.2, 1) + golpe(t, 36.4, 1) + golpe(t, 43.8, 1) + golpe(t, 49.1 + SISTEMA, 1.2));
+  const cam = 1 + 0.018 * Math.sin((frame / FPS) * 0.42) + 0.05 * (golpe(t, 6.1, 1.1) + golpe(t, 21.2, 1) + golpe(t, 36.4, 1) + golpe(t, 43.8, 1) + golpe(t, REGLAS, 1) + golpe(t, AVANZA, 1) + golpe(t, TUTOR, 1) + golpe(t, 49.1 + CORRE, 1.2));
   const sacude = GOLPES.reduce((s, g) => s + Math.sin((t - g.t) * 70) * 9 * Math.max(0, 1 - Math.abs(t - g.t - 0.14) / 0.16), 0);
 
   const hojaSale = ida(t, 6.2, 0.55);
@@ -102,6 +115,8 @@ export const Comparacion: React.FC = () => {
   const cifras = 1 - ida(u, 48.9, 0.4);
   const cambio = resorte(t, 39.25, 0.8);
   const cuenta = (a: number, de: number, h: number) => Math.round(mix(de, h, suave(u, a, a + 1.2))).toLocaleString("es-AR", { useGrouping: "always" } as unknown as Intl.NumberFormatOptions);
+
+  const mano = recorrido(t, [[TUTOR + 2.1, 1900, 1000], ...[0, 1, 2].map((i): [number, number, number] => [ordena(i) - 0.05, 1500, tarjetaY(i) + 10]), [ordena(2) + 0.6, 1500, tarjetaY(2) + 10], [ordena(2) + 1.5, 1960, 1000]]);
 
   const filaCifra = (n: number, y: number, a: number, nombre: string, de: number, h: number) => {
     const e = prog(u, a, 0.8);
@@ -122,6 +137,9 @@ export const Comparacion: React.FC = () => {
       <Inunda t={t} a={29.2} x={1210} y={540} c={K.lila} />
       <Inunda t={t} a={36.4} x={1370} y={540} c={K.papel} />
       <Inunda t={t} a={43.8} x={400} y={720} c={K.tinta} />
+      <Inunda t={t} a={REGLAS} x={1405} y={565} c={K.lila} />
+      <Inunda t={t} a={AVANZA} x={1650} y={540} c={K.violeta} />
+      <Inunda t={t} a={TUTOR} x={1400} y={850} c={K.papel} />
       <Inunda t={u} a={43.8} x={1405} y={565} c={K.hondo} />
       <Inunda t={u} a={49.1} x={960} y={390} c={K.violeta} />
 
@@ -221,8 +239,8 @@ export const Comparacion: React.FC = () => {
             <div style={{ position: "absolute", left: 1010, top: 110, width: 790, height: 860, borderRadius: 40, background: K.blanco, opacity: hoja, transform: `translateY(${(1 - prog(t, 44.4, 0.9)) * 90}px)` }} />
             <div style={{ position: "absolute", left: 112, top: 592, width: 800, height: 362, borderRadius: 34, background: "rgba(255,255,255,.08)", opacity: hoja, boxSizing: "border-box", padding: "30px 28px", ...letra(32, K.claro, 700) }}>Tu sistema de diseño</div>
             {NOMBRES.map((nombre, n) => {
-              const m = muestra(n), nace = n < 10 ? lin(t, 45.6, 45.9) : resorte(t, CREAR + 0.35, 0.9);
-              return <div key={nombre} style={{ position: "absolute", left: m.x - m.w / 2, top: m.y - m.h / 2, width: m.w, height: m.h, borderRadius: m.r, background: m.c, opacity: Math.min(1, nace) * (n < 10 ? 0.55 : 1) * hoja, transform: `scale(${n < 10 ? 1 : nace})` }} />;
+              const m = muestra(n), nace = n !== NUEVA ? lin(t, 45.6, 45.9) : resorte(t, CREAR + 0.35, 0.9);
+              return <div key={nombre} style={{ position: "absolute", left: m.x - m.w / 2, top: m.y - m.h / 2, width: m.w, height: m.h, borderRadius: m.r, background: m.c, opacity: Math.min(1, nace) * (n !== NUEVA ? 0.55 : 1) * hoja, transform: `scale(${n !== NUEVA ? 1 : nace})` }} />;
             })}
             <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: prog(t, 47.9, 0.5) * (1 - lin(t, CREAR, CREAR + 0.3)) }} fill="none" stroke={K.ambar} strokeWidth={5} strokeLinecap="round">
               <rect x={FALTA.x - FALTA.w / 2 + 3} y={FALTA.y - FALTA.h / 2 + 3} width={FALTA.w - 6} height={FALTA.h - 6} rx={22} strokeDasharray="18 16" strokeDashoffset={-t * 26} />
@@ -235,9 +253,53 @@ export const Comparacion: React.FC = () => {
           </>
         )}
         <Titulo t={t} a={44.7} b={52.2} x={120} y={204} s={104} c={K.blanco} lineas={["Usa lo que ya", "tenés. Consulta", "lo que falta."]} />
-        <div style={{ position: "absolute", left: 124, top: 104, borderRadius: 99, padding: "13px 26px", background: K.blanco, opacity: prog(t, 44.4, 0.7) * (1 - ida(t, 52.2, 0.4)), transform: `translateY(${(1 - prog(t, 44.4, 0.7)) * 30}px)`, zIndex: 5, ...letra(32, K.hondo, 800) }}>Nuevo en la 6.3</div>
+        <div style={{ position: "absolute", left: 124, top: 104, borderRadius: 99, padding: "13px 26px", background: K.blanco, opacity: prog(t, 44.4, 0.7) * (1 - ida(t, 52.2, 0.4)), transform: `translateY(${(1 - prog(t, 44.4, 0.7)) * 30}px)`, zIndex: 5, ...letra(32, K.hondo, 800) }}>Tu sistema de diseño manda</div>
 
-        {/* 8 · Cifras y cierre */}
+        {/* 8 · Reglas del cliente */}
+        <Nuevo t={t} a={REGLAS + 0.6} b={AVANZA - 0.7} c={K.hondo} texto={K.blanco} />
+        <Titulo t={t} a={REGLAS + 0.8} b={AVANZA - 0.7} x={120} y={330} s={108} c={K.tinta} lineas={["Cada cliente,", "con sus reglas."]} />
+        <Bajada t={t} a={REGLAS + 1.7} b={AVANZA - 0.7} y={620} c={K.gris} lineas={["Las cargás una vez y las", "comparte todo el equipo."]} />
+        {t > REGLAS + 0.4 && t < AVANZA + 0.4 && (
+          <div style={{ opacity: 1 - ida(t, AVANZA - 0.35, 0.35) }}>
+            <div style={{ position: "absolute", left: 1006, top: 190, ...letra(34, K.gris, 700), opacity: prog(t, REGLAS + 1, 0.6), zIndex: 5 }}>Reglas del cliente</div>
+            {["Cobros", "Fechas", "Listados", "Excepciones"].map((r, i) => <div key={r} style={{ position: "absolute", left: 1036, top: reglaY(i) - 22, ...letra(40, K.hondo, 700), opacity: prog(t, REGLAS + 1.1 + i * 0.1, 0.6), zIndex: 5 }}>{r}</div>)}
+            {["Sitio", "App", "Panel"].map((r, i) => (
+              <div key={r} style={{ position: "absolute", left: 1520, top: proyectoY(i) - 24, ...letra(44, K.tinta, 800), opacity: prog(t, REGLAS + 1.3 + i * 0.1, 0.6), zIndex: 5 }}>{r}</div>
+            ))}
+            <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }} fill="none" stroke={K.violeta} strokeWidth={6} strokeLinecap="round">
+              {VIAJES.map(([r, p], i) => { const a = llega(i) - 0.75; return t > a ? <path key={i} d={`M1354 ${reglaY(r)} C1440 ${reglaY(r)} 1420 ${proyectoY(p)} 1490 ${proyectoY(p)}`} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(t, a, 0.6)} /> : null; })}
+            </svg>
+            {VIAJES.map(([, p], i) => <Tilde key={i} t={t} a={llega(i) + 0.25} x={1755} y={proyectoY(p)} s={38} />)}
+          </div>
+        )}
+
+        {/* 9 · Autonomía */}
+        <Nuevo t={t} a={AVANZA + 0.6} b={TUTOR - 0.7} c={K.blanco} texto={K.hondo} />
+        <Titulo t={t} a={AVANZA + 0.8} b={TUTOR - 0.7} x={120} y={330} s={108} c={K.blanco} lineas={["Avanza solo.", "Pregunta lo", "importante."]} />
+        {t > AVANZA + 0.4 && t < TUTOR + 0.4 && (
+          <div style={{ opacity: 1 - ida(t, TUTOR - 0.35, 0.35) }}>
+            {["Decide los detalles", "Diseña y prueba", "Revisa el resultado", "Guarda lo que pediste"].map((r, i) => <div key={r} style={{ position: "absolute", left: 1050, top: pasoY(i) - 24, ...letra(44, K.tinta, 700), opacity: prog(t, AVANZA + 1 + i * 0.1, 0.6), zIndex: 5 }}>{r}</div>)}
+            {[0, 1, 2, 3].map((i) => <Tilde key={i} t={t} a={hecho(i) + 0.3} x={1735} y={pasoY(i)} s={40} />)}
+            <div style={{ position: "absolute", left: 1050, top: pasoY(4) - 24 + 10 * prog(t, FRENA, 0.6), ...letra(44, K.tinta, 800), opacity: prog(t, AVANZA + 1.4, 0.6), zIndex: 5 }}>Borrar archivos</div>
+            <div style={{ position: "absolute", left: 1050, top: pasoY(4) + 54, ...letra(34, K.tinta, 600), opacity: prog(t, FRENA + 0.4, 0.5), zIndex: 5 }}>Siempre te pregunta antes</div>
+            <div style={{ position: "absolute", left: 1720 - 48, width: 96, top: pasoY(4) + 38 - 34, textAlign: "center", ...letra(62, K.ambar, 800), opacity: prog(t, FRENA + 0.85, 0.3), zIndex: 5 }}>?</div>
+          </div>
+        )}
+
+        {/* 10 · Tutor de Figma */}
+        <Nuevo t={t} a={TUTOR + 0.6} b={CORRE + 43.1} c={K.violeta} texto={K.blanco} />
+        <Titulo t={t} a={TUTOR + 0.8} b={CORRE + 43.1} x={120} y={330} s={104} c={K.tinta} lineas={["Aprendé Figma,", "paso a paso."]} />
+        {t > TUTOR + 0.4 && t < CORRE + 44.2 && (
+          <div style={{ opacity: 1 - ida(t, CORRE + 43.45, 0.35) }}>
+            <div style={{ position: "absolute", left: 124, top: 610, width: 136, height: 76, borderRadius: 38, background: t > TUTOR + 1.8 ? K.verde : "#AEB6CE", opacity: prog(t, TUTOR + 0.8, 0.6) }} />
+            <div style={{ position: "absolute", left: 290, top: 626, ...letra(42, K.tinta, 700), opacity: prog(t, TUTOR + 1.1, 0.6) }}>Tutor de Figma</div>
+            <div style={{ position: "absolute", left: 124, top: 732, ...letra(40, K.gris, 500), lineHeight: 1.35, opacity: prog(t, TUTOR + 2, 0.8) }}>Lo activás cuando querés.<br />Vos diseñás y el tutor te guía.</div>
+            <div style={{ position: "absolute", left: 1040, width: 720, top: 195, textAlign: "center", ...letra(40, K.blanco, 700), opacity: prog(t, TUTOR + 1.9, 0.5), zIndex: 5 }}>{t < ordena(2) + 0.7 ? "¿Cómo harías que coincidan?" : "¡Bien! Ahora son iguales."}</div>
+            {t > TUTOR + 2.1 && <svg width={64} height={64} viewBox="0 0 24 24" style={{ position: "absolute", left: mano.x, top: mano.y, zIndex: 7, transform: `scale(${1 - 0.2 * [0, 1, 2].reduce((s, i) => s + golpe(t, ordena(i) - 0.15, 0.3), 0)})` }} fill={K.tinta} stroke={K.blanco} strokeWidth={1.6} strokeLinejoin="round"><path d="M5 3 19 11l-6 2-2.5 6z" /></svg>}
+          </div>
+        )}
+
+        {/* 11 · Cifras y cierre */}
         <Titulo t={u} a={44.5} b={48.8} x={120} y={120} s={112} c={K.blanco} lineas={["Más capacidad, menos texto."]} />
         {u > 44.6 && u < 49.6 && (
           <>
