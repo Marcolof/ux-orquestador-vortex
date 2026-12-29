@@ -1,5 +1,5 @@
 schema_version: "0.4.0"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 
 project:
   name: Cómo funciona Project Orchestrator UX
@@ -130,6 +130,16 @@ modules:
         update_action: "No se toca hasta que la persona lo pida (decisión 2026-10-09); el aviso está en HANDOFF.md"
         evidence: assumption    # contenido basado en las reglas del plugin 0.4.0; ejemplo ilustrativo
         verification: content-reviewed
+  installation:
+    path: modules/installation
+    landing: modules/installation/index.html
+    audience: internal
+    provider: manual
+    status: review
+    freshness: current
+    depends_on: [plugin-ux-orquestador]   # versión, link de Drive y huella del ZIP: 6.5.0
+    update_action: "En cada versión: subir el ZIP a Drive y actualizar versión, links y huella; npm run vigencia lo controla"
+    verification: local-verified   # 2026-12-29: comandos del prompt probados en una configuración aislada
   presentation:
     path: modules/presentation
     purpose: demo

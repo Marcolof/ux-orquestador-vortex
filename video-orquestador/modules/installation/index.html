@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalar el Orquestador UX</title><link rel="stylesheet" href="../documentation/docs.css">
+<style>
+:root{color-scheme:light dark}
+.doc{max-width:820px}
+.lead{font-size:18px;color:var(--mute);margin:0 0 28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 20px}
+.panel h2{margin:0 0 6px}.panel p{margin:0 0 14px}
+.head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:0 0 8px}
+label{font-weight:700;font-size:14px}
+textarea{display:block;width:100%;height:340px;resize:vertical;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--code);color:var(--ink);font:13px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace}
+textarea:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;min-width:168px}
+button:hover{background:#6D28D9;border-color:#6D28D9}
+.btn{border:1px solid var(--accent);color:var(--accent);background:transparent}.btn:hover{background:var(--tint)}
+ol{padding-left:22px;margin:0 0 16px}li{margin:0 0 8px}
+.panel a:not(.btn){color:var(--accent)}
+.aviso{min-height:24px;margin:10px 0 0!important;font-size:14px;color:var(--mute)}
+@media (prefers-color-scheme:dark){button{color:#121A2F}button:hover{background:#C4B5FD;border-color:#C4B5FD}}
+@media (max-width:520px){.head button{width:100%}}
+@media (prefers-reduced-motion:reduce){button,.btn{transition:none}}
+</style></head>
+<body><header class="bar"><a class="back" href="../../">← Volver al Hub</a><span>Instalación</span></header>
+<main class="doc">
+<h1>Instalar el Orquestador UX 6.5</h1>
+<p class="lead">Instala la versión nueva y apaga la anterior, sin borrar nada.</p>
+
+<section class="panel" aria-labelledby="con-claude">
+<h2 id="con-claude">Que lo haga Claude</h2>
+<p>Copiá el prompt y pegalo en una sesión de Claude Code.</p>
+<div class="head"><label for="prompt">Prompt de instalación</label><button type="button" id="copiar">Copiar prompt</button></div>
+<textarea id="prompt" readonly spellcheck="false">Instalá el plugin Orquestador UX 6.5.0 de VORTEX en mi cuenta de Claude Code y apagá el orquestador anterior. No borres nada y no toques otros plugins sin preguntarme. Si un paso falla, frená y explicame qué pasó.
+
+1. Revisá qué tengo.
+- Ejecutá: claude plugin list --json
+- El orquestador nuevo se llama "ux-orquestador". El viejo se llama "project-orchestrator-ux" (su comando es /ux-orchestrate u /orchestrate).
+- Si el comando "claude" no existe en la terminal, no lo instales: descargá el archivo del paso 2 y guiame para hacerlo a mano desde Customize → Plugins → Add plugin. Ahí tengo que subir el ZIP, dejar encendido "Orquestador UX" y apagar "Project Orchestrator UX".
+- Comprobá que haya Node.js 18 o más nuevo (node --version). Si falta, avisame: sin Node, los controles de seguridad del plugin no funcionan. Se descarga de nodejs.org, versión LTS.
+
+2. Descargá el plugin.
+- Archivo: https://drive.google.com/uc?export=download&id=1xa3B3T7uPgC9RP80bPm1p59BGucgRYcf
+- Guardalo como ux-orquestador-6.5.0.zip en mi carpeta de descargas.
+- Su SHA-256 tiene que ser 5d271f4a46222b9bfe25e9b7971810940391ace98fdbd531a0e54456c45170fd. Si no coincide, no lo instales.
+
+3. Prepará la carpeta de instalación.
+- Usá la carpeta "vortex-ux" dentro de mi carpeta de usuario. Tiene que quedar ahí: Claude la usa para las próximas versiones.
+- Si ya existe, mostrame qué tiene y preguntame antes de reemplazar algo. Si "vortex-ux" ya figura en claude plugin marketplace list con otra ubicación, preguntame también.
+- Descomprimí el ZIP en vortex-ux/ux-orquestador, de modo que exista vortex-ux/ux-orquestador/.claude-plugin/plugin.json.
+- Creá vortex-ux/.claude-plugin/marketplace.json con este contenido:
+{"name":"vortex-ux","owner":{"name":"VORTEX"},"plugins":[{"name":"ux-orquestador","source":"./ux-orquestador"}]}
+
+4. Instalá el nuevo.
+- Si no lo tengo: claude plugin marketplace add "<ruta completa de vortex-ux>" y después claude plugin install ux-orquestador@vortex-ux
+- Si ya tengo ux-orquestador@vortex-ux en una versión anterior: claude plugin marketplace update vortex-ux y después claude plugin update ux-orquestador@vortex-ux
+- Si tengo ux-orquestador instalado desde otro origen, apagá ese para que no quede repetido.
+
+5. Apagá el viejo, sin desinstalarlo.
+- Por cada plugin del paso 1 que se llame project-orchestrator-ux: claude plugin disable <su id completo, con @origen>
+- Si no se puede apagar con el comando, decime que lo apague yo desde Customize → Plugins.
+- Si está encendido "vortex-specs", no lo apagues: contame que trae otro orquestador UX que responde a los mismos pedidos, que apagarlo también apaga sus agentes de análisis funcional y QA, y preguntame qué prefiero.
+
+6. Comprobá y contame el resultado.
+- Ejecutá otra vez claude plugin list. Tiene que figurar ux-orquestador 6.5.0 encendido y project-orchestrator-ux apagado, o no figurar.
+- Decime en pocas líneas qué instalaste, qué apagaste y qué quedó pendiente.
+- Cerrá recordándome que abra una sesión nueva y escriba /ux-orquestador:ux-setup para terminar la configuración.</textarea>
+<p class="aviso" id="aviso" role="status"></p>
+</section>
+
+<section class="panel" aria-labelledby="a-mano">
+<h2 id="a-mano">A mano</h2>
+<ol>
+<li>Instalá <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> 18 o más nuevo, si no lo tenés.</li>
+<li>Descargá el ZIP. No hace falta descomprimirlo.</li>
+<li>En Claude, andá a <strong>Customize → Plugins → Add plugin</strong> y subilo.</li>
+<li>Dejá encendido <strong>Orquestador UX</strong> y apagá <strong>Project Orchestrator UX</strong>.</li>
+<li>Abrí una sesión nueva de Code y escribí <code>/ux-orquestador:ux-setup</code>.</li>
+</ol>
+<a class="btn" href="https://drive.google.com/file/d/1xa3B3T7uPgC9RP80bPm1p59BGucgRYcf/view?usp=drive_link" target="_blank" rel="noopener">Descargar de Drive (ZIP)</a>
+</section>
+
+<section class="panel" aria-labelledby="listo">
+<h2 id="listo">Empezar a usarlo</h2>
+<p style="margin:0">Abrí la carpeta del proyecto en Code y contá qué necesitás, por ejemplo “Auditá el checkout de este sitio”. También podés escribir <code>/ux-orquestador:orquestar</code>.</p>
+</section>
+</main>
+<script>
+const campo = document.getElementById("prompt"), boton = document.getElementById("copiar"), aviso = document.getElementById("aviso");
+let espera;
+boton.addEventListener("click", async () => {
+  let ok = false;
+  try { await navigator.clipboard.writeText(campo.value); ok = true; }
+  catch { campo.focus(); campo.select(); ok = document.execCommand("copy"); }
+  boton.textContent = ok ? "Copiado ✓" : "Copiar prompt";
+  aviso.textContent = ok ? "Listo. Pegalo en una sesión de Claude Code." : "No se pudo copiar. El texto quedó seleccionado: usá Ctrl + C o Cmd + C.";
+  clearTimeout(espera);
+  if (ok) espera = setTimeout(() => { boton.textContent = "Copiar prompt"; aviso.textContent = ""; }, 4000);
+});
+</script>
+</body></html>

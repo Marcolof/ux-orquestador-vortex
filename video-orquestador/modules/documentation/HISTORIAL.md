@@ -2,7 +2,7 @@
 
 Recorrido del plugin Project Orchestrator UX y de este Hub: qué se hizo, cómo se gestionan los cambios y qué sigue.
 
-Última actualización: 2026-12-24.
+Última actualización: 2026-12-29.
 
 ## Cómo leer este documento
 
@@ -69,6 +69,7 @@ Fuentes: los ZIP de cada versión, el historial de git del plugin y `evals/resul
 | 2026-12-24 | El video pasa a la 6.3 (1:04): parte nueva sobre el sistema de diseño, 11 especialidades y cifras al día. Un control compara el video con el plugin y avisa qué quedó atrás. |
 | 2026-12-28 | El video pasa a la 6.5 (1:23): tres partes nuevas (reglas de cada cliente, autonomía con preguntas en lo importante y tutor de Figma), 12 especialidades y cifras al día. |
 | 2026-12-28 | El video suma efectos de sonido suaves (golpecitos hechos con grabaciones reales de uso libre, un aviso agudo cuando algo sale bien, un golpe seco en los conteos, roces muy bajos en lo más chico y aire en los cambios de tema), con botón para apagarlos (tecla M). Se corrige la pausa, que no respondía al primer clic después de elegir otra parte con el video andando. |
+| 2026-12-29 | Guía de instalación en el Hub: descarga desde Drive y un prompt para copiar, que instala la 6.5 y apaga el orquestador anterior sin borrarlo. |
 
 ## Gestión de cambios
 
