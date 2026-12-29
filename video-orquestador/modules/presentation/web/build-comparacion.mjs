@@ -6,7 +6,7 @@ if (atras.length) console.warn("Ojo, el video no coincide con el plugin de hoy:\
 fs.mkdirSync("dist/comparacion", { recursive: true });
 const r = await build({
   entryPoints: ["web/comparacion.tsx"], bundle: true, minify: true, write: false,
-  format: "iife", jsx: "automatic", target: "es2020",
+  format: "iife", jsx: "automatic", target: "es2020", loader: { ".wav": "binary" },
   define: { "process.env.NODE_ENV": '"production"' },
 });
 const js = r.outputFiles[0].text.replace(/<\/script/g, "<\\/script");

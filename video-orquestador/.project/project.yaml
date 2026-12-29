@@ -144,7 +144,7 @@ modules:
         depends_on: [plugin-ux-orquestador]   # versión contada: 6.5
         update_action: "En cada versión del plugin: npm run vigencia, en modules/presentation"
         evidence: observed      # cifras contadas en las carpetas de ambos plugins
-        note: "Fuente en src/comparacion/; se construye con npm run web:comparacion. MP4 sin renderizar."
+        note: "Fuente en src/comparacion/; se construye con npm run web:comparacion. Los sonidos se arman en la página con grabaciones CC0 (src/comparacion/sonido.ts y grabaciones/, los tics salen del movimiento de cada pieza; el resto lleva su tiempo escrito): si se mueve una escena, revisarlos; un MP4 no los llevaría. MP4 sin renderizar."
         verification: local-verified
       - id: video-player
         path: modules/presentation/dist/index.html

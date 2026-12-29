@@ -68,6 +68,7 @@ Fuentes: los ZIP de cada versión, el historial de git del plugin y `evals/resul
 | 2026-12-23 | Video nuevo “El nuevo Orquestador UX” (0:55): el anterior frente a la 6.2, con textos en pantalla y sin locución. Primera tarjeta del Hub; el video de la 0.4.0 queda como versión anterior. |
 | 2026-12-24 | El video pasa a la 6.3 (1:04): parte nueva sobre el sistema de diseño, 11 especialidades y cifras al día. Un control compara el video con el plugin y avisa qué quedó atrás. |
 | 2026-12-28 | El video pasa a la 6.5 (1:23): tres partes nuevas (reglas de cada cliente, autonomía con preguntas en lo importante y tutor de Figma), 12 especialidades y cifras al día. |
+| 2026-12-28 | El video suma efectos de sonido suaves (golpecitos hechos con grabaciones reales de uso libre, un aviso agudo cuando algo sale bien, un golpe seco en los conteos, roces muy bajos en lo más chico y aire en los cambios de tema), con botón para apagarlos (tecla M). Se corrige la pausa, que no respondía al primer clic después de elegir otra parte con el video andando. |
 
 ## Gestión de cambios
 

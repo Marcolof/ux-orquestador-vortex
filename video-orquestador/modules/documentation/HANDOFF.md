@@ -3,7 +3,7 @@
 Traspaso para quien continúe este proyecto: qué hay, en qué estado está y cómo se trabaja.
 
 - **Fecha:** 2026-12-28
-- **Versión que se entrega:** video nuevo de la 6.5 (1:23). El video y el guion v0.4.0 se conservan como versión anterior.
+- **Versión que se entrega:** video nuevo de la 6.5 (1:23), con efectos de sonido suaves que se pueden apagar. El video y el guion v0.4.0 se conservan como versión anterior.
 - **Recorrido y pendientes:** ver `historial.html` en esta misma documentación.
 
 ## Estado y alcance

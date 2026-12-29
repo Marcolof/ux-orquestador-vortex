@@ -16,6 +16,8 @@ h1{font-size:26px;line-height:1.2;margin:4px 0 14px;letter-spacing:-.02em}
 .controles button:hover,nav button:hover{border-color:var(--accent)}
 .controles .principal{min-width:124px;background:#7C3AED;border-color:#7C3AED;color:#fff}
 .controles .principal:hover{background:#6D28D9}
+.controles .sonido{display:inline-flex;align-items:center;gap:8px}
+.controles .sonido[aria-pressed=false]{color:var(--mute)}
 .tiempo{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
 nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:18px}
 nav button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}

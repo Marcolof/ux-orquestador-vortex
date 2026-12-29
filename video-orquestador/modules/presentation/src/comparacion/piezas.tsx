@@ -123,11 +123,14 @@ const unir = (a: Forma, b: Forma, p: number, arco = 0): Forma => {
 export const GOLPES = [{ t: 24.4, y: 540 }, { t: 25.55, y: 702 }];
 export const PASO = 26.7;
 
+/** Cuando está puesto, recibe cada viaje de una pieza: así el sonido usa los mismos tiempos que el movimiento */
+let anota: ((hasta: Forma, a: number, d: number) => void) | null = null;
+
 const forma = (n: number, t: number): Forma => {
   let f = pagina(n);
   f = { ...f, w: Math.max(2, f.w * prog(t, 0.25 + n * 0.16, 0.7)) };
   f = { ...f, x: 1090 + f.w / 2 };
-  const pasar = (hasta: Forma, a: number, d = 1.15, arco = 0) => { if (t > a) f = unir(f, hasta, resorte(t, a, d), arco); };
+  const pasar = (hasta: Forma, a: number, d = 1.15, arco = 0) => { anota?.(hasta, a, d); if (t > a) f = unir(f, hasta, resorte(t, a, d), arco); };
   pasar(ficha(n), 6.45 + n * 0.055, 1.35, n % 2 ? 150 : -150);
   pasar(fila(n), 13.95 + n * 0.035, 1.1);
   if (n in ELEGIDAS) pasar(elegida(n), n === 7 ? 17.5 : 17.85, 1.0, 40);
@@ -173,6 +176,16 @@ const forma = (n: number, t: number): Forma => {
   pasar(cuadro(n), 44.0 + CORRE + n * 0.05, 1.15, 120);
   pasar(anillo(n, t), 49.3 + CORRE + n * 0.04, 1.3, -160);
   return f;
+};
+
+/** El momento en que cada pieza toca su lugar por primera vez, en cada viaje, y dónde */
+export const llegadas = () => {
+  const todas: { a: number; x: number }[] = [];
+  let n = 0;
+  anota = (hasta, a, d) => { if (hasta.o > 0) todas.push({ a: a + d * (Math.PI / 15) + n * 0.004, x: hasta.x }); }; // unas milésimas entre piezas que llegan juntas
+  NOMBRES.forEach((_, i) => { n = i; forma(i, 0); });
+  anota = null;
+  return todas;
 };
 
 export const Piezas: React.FC<{ t: number }> = ({ t }) => (
