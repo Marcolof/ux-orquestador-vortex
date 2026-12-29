@@ -25,6 +25,7 @@ Recorrido del plugin Project Orchestrator UX y de este Hub: qué se hizo, cómo 
 | 6.3 | 2026-12-24 | Cuando falta algo en el sistema de diseño, usa lo que existe y consulta una sola vez antes de sumar lo demás. Nueva especialidad que revisa si lo hecho en Figma sale del sistema, con un recordatorio si no se revisó. Probada en un archivo de Figma real. |
 | 6.4 | 2026-12-28 | Reglas y excepciones de cada cliente en un solo lugar, compartidas por el equipo. Menos confirmaciones: resuelve lo que se puede deshacer y siempre pregunta antes de borrar o de crear algo de alto impacto. |
 | 6.5 | 2026-12-28 | Tutor de Figma para quien está aprendiendo: se activa y se apaga cuando la persona quiere, enseña un paso por vez y no diseña por ella. |
+| 6.5.1 | 2026-12-29 | Corrige un informe que se repetía después de trabajar en Figma: la revisión se pide antes de entregarlo y, si algo cambia después, sólo se cuenta eso. |
 
 ### Detalle de la 0.4.0
 
@@ -70,6 +71,7 @@ Fuentes: los ZIP de cada versión, el historial de git del plugin y `evals/resul
 | 2026-12-28 | El video pasa a la 6.5 (1:23): tres partes nuevas (reglas de cada cliente, autonomía con preguntas en lo importante y tutor de Figma), 12 especialidades y cifras al día. |
 | 2026-12-28 | El video suma efectos de sonido suaves (golpecitos hechos con grabaciones reales de uso libre, un aviso agudo cuando algo sale bien, un golpe seco en los conteos, roces muy bajos en lo más chico y aire en los cambios de tema), con botón para apagarlos (tecla M). Se corrige la pausa, que no respondía al primer clic después de elegir otra parte con el video andando. |
 | 2026-12-29 | Guía de instalación en el Hub: descarga desde Drive y un prompt para copiar, que instala la 6.5 y apaga el orquestador anterior sin borrarlo. |
+| 2026-12-29 | La guía de instalación pasa a la 6.5.1: descarga, versión y comprobación del archivo. El video no cambia. |
 
 ## Gestión de cambios
 

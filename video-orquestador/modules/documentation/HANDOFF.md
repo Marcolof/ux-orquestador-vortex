@@ -2,7 +2,7 @@
 
 Traspaso para quien continúe este proyecto: qué hay, en qué estado está y cómo se trabaja.
 
-- **Fecha:** 2026-12-28
+- **Fecha:** 2026-12-29
 - **Versión que se entrega:** video nuevo de la 6.5 (1:23), con efectos de sonido suaves que se pueden apagar. El video y el guion v0.4.0 se conservan como versión anterior.
 - **Recorrido y pendientes:** ver `historial.html` en esta misma documentación.
 
@@ -17,7 +17,7 @@ El proyecto explica cómo funciona Project Orchestrator UX con un video de 2 min
 | Artefacto | Aprobación | Vigencia | Ubicación |
 |---|---|---|---|
 | Video nuevo: el anterior frente a la 6.5 | para revisar | vigente | `modules/presentation/dist/comparacion/index.html` |
-| Guía de instalación con prompt para copiar | para revisar | vigente (6.5) | `modules/installation/index.html` |
+| Guía de instalación con prompt para copiar | para revisar | vigente (6.5.1) | `modules/installation/index.html` |
 | Video explicativo (reproductor web) | para revisar | desactualizado: muestra la 0.4.0 | `modules/presentation/dist/index.html` |
 | Guion del video | para revisar | desactualizado: describe la 0.4.0 | `modules/documentation/GUION.md` |
 | Historial y roadmap | borrador | vigente (incluye la 0.5.0) | `modules/documentation/HISTORIAL.md` |
