@@ -12,20 +12,7 @@ Recorrido del plugin Project Orchestrator UX y de este Hub: qué se hizo, cómo 
 
 ## Historial del plugin
 
-| Versión | Fecha | Qué cambió |
-|---|---|---|
-| 0.1.0 | 2026-08-25 | Primera versión. Skill `orchestrate`: ciclo incremental (inspeccionar, recomendar, resolver capacidades, validar), principios, modelos de proyecto, contexto, decisión y artefactos, 10 procedimientos de respaldo y plantillas. Los artefactos se reúnen en un Hub. |
-| 0.2.0 | 2026-09-04 | La skill pasa a llamarse `ux-orchestrate`. Enfoque local-first con Hub modular, un solo build y una única URL. Suma estrategia de fuentes (copias locales trazables), estrategia de front (responsive, deep links) y arquitectura del workspace. |
-| 0.3.0 | 2026-09-04 | Inicio de proyectos desde repositorios externos completos, con clasificación del contenido y copia local independiente. Suma el Prototype Extraction Contract y la plantilla del módulo de prototipo. |
-| 0.3.1 | 2026-09-04 | Reglas de repositorios remotos: el Orquestador nunca los crea; la persona da la URL. Inicializar git, conectar, hacer commit y push requieren autorizaciones separadas. |
-| 0.4.0 | 2026-10-07 | Evolutivo a partir de un reporte externo, revisado críticamente y validado con pruebas. Ver el detalle abajo. |
-| 0.4.1 | 2026-10-08 | Plantilla y procedimiento de handoff alineados con la 0.4: Hub y extracción opcionales, aprobación, vigencia y evidencia por separado, confirmado vs supuesto, validaciones ejecutadas y pendientes. |
-| 0.5.0 | 2026-10-09 | Repositorios externos según el caso (copia local, rama propia en el repo real con autorización, o sólo lectura), con el espacio de trabajo y el Hub al lado del repo. Datos sensibles: sin secretos ni datos personales reales, servicios simulados y nunca producción. Catálogo de métodos UX con propuesta agrupada y evidencia declarada (hipótesis o plantilla). Tarjetas del Hub con ícono, título, descripción breve y estado. Probada con 6 casos nuevos. |
-| 6.2 | 2026-12-23 | Orquestador nuevo, hecho de cero (`ux-orquestador`), que reemplaza a esta línea. Trae sus propias especialidades, un revisor independiente y controles automáticos. |
-| 6.3 | 2026-12-24 | Cuando falta algo en el sistema de diseño, usa lo que existe y consulta una sola vez antes de sumar lo demás. Nueva especialidad que revisa si lo hecho en Figma sale del sistema, con un recordatorio si no se revisó. Probada en un archivo de Figma real. |
-| 6.4 | 2026-12-28 | Reglas y excepciones de cada cliente en un solo lugar, compartidas por el equipo. Menos confirmaciones: resuelve lo que se puede deshacer y siempre pregunta antes de borrar o de crear algo de alto impacto. |
-| 6.5 | 2026-12-28 | Tutor de Figma para quien está aprendiendo: se activa y se apaga cuando la persona quiere, enseña un paso por vez y no diseña por ella. |
-| 6.5.1 | 2026-12-29 | Corrige un informe que se repetía después de trabajar en Figma: la revisión se pide antes de entregarlo y, si algo cambia después, sólo se cuenta eso. |
+Qué cambió en cada versión está en [Versiones](versiones.html).
 
 ### Detalle de la 0.4.0
 
@@ -72,6 +59,7 @@ Fuentes: los ZIP de cada versión, el historial de git del plugin y `evals/resul
 | 2026-12-28 | El video suma efectos de sonido suaves (golpecitos hechos con grabaciones reales de uso libre, un aviso agudo cuando algo sale bien, un golpe seco en los conteos, roces muy bajos en lo más chico y aire en los cambios de tema), con botón para apagarlos (tecla M). Se corrige la pausa, que no respondía al primer clic después de elegir otra parte con el video andando. |
 | 2026-12-29 | Guía de instalación en el Hub: descarga desde Drive y un prompt para copiar, que instala la 6.5 y apaga el orquestador anterior sin borrarlo. |
 | 2026-12-29 | La guía de instalación pasa a la 6.5.1: descarga, versión y comprobación del archivo. El video no cambia. |
+| 2026-12-29 | Página de versiones: qué cambió en cada una, separado de este historial. |
 
 ## Gestión de cambios
 

@@ -109,6 +109,16 @@ modules:
         evidence: observed      # versiones y fechas tomadas de los ZIP, el git del plugin y este estado
         verification: content-reviewed
         update_action: "Sumar una fila al historial y actualizar el roadmap en cada cambio relevante"
+      - id: versiones
+        path: modules/documentation/VERSIONES.md
+        view: modules/documentation/versiones.html
+        audience: internal
+        provider: manual
+        status: review
+        freshness: current
+        depends_on: [plugin-ux-orquestador]   # última versión contada: 6.5.1
+        evidence: observed      # reconstruido comparando los ZIP de cada versión
+        update_action: "En cada versión: sumarla arriba en VERSIONES.md y ejecutar build.mjs; npm run vigencia lo controla"
       - id: handoff
         path: modules/documentation/HANDOFF.md
         view: modules/documentation/handoff.html

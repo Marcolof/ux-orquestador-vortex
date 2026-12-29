@@ -20,7 +20,8 @@ El proyecto explica cómo funciona Project Orchestrator UX con un video de 2 min
 | Guía de instalación con prompt para copiar | para revisar | vigente (6.5.1) | `modules/installation/index.html` |
 | Video explicativo (reproductor web) | para revisar | desactualizado: muestra la 0.4.0 | `modules/presentation/dist/index.html` |
 | Guion del video | para revisar | desactualizado: describe la 0.4.0 | `modules/documentation/GUION.md` |
-| Historial y roadmap | borrador | vigente (incluye la 0.5.0) | `modules/documentation/HISTORIAL.md` |
+| Versiones del Orquestador | para revisar | vigente (6.5.1) | `modules/documentation/VERSIONES.md` |
+| Historial y roadmap | borrador | vigente | `modules/documentation/HISTORIAL.md` |
 | Hub | borrador | vigente | `index.html` |
 
 Ningún artefacto está aprobado todavía.
@@ -37,7 +38,8 @@ El video depende de la versión del plugin. **En cada versión nueva**, desde `m
 2. `npm run vigencia -- --cifras` trae los números. Si cambió la cantidad de especialidades, hay que sumar o quitar su pieza en `piezas.tsx`.
 3. Decidir si la versión trae algo que valga la pena contar. Eso no lo resuelve el control.
 4. `npm run web:comparacion`, revisarlo en el Hub y actualizar la versión en la tarjeta, el historial y este documento.
-5. Subir el ZIP a la carpeta de Drive del equipo y actualizar en la guía de instalación la versión, los dos links y la huella SHA-256. El paso 1 avisa si la guía quedó atrás. La presentación del equipo en FigJam también nombra la versión y enlaza al ZIP.
+5. Sumar la versión arriba de todo en `VERSIONES.md`, contada para quien usa el Orquestador, y ejecutar `node modules/documentation/build.mjs`. El paso 1 avisa si falta.
+6. Subir el ZIP a la carpeta de Drive del equipo y actualizar en la guía de instalación la versión, los dos links y la huella SHA-256. El paso 1 avisa si la guía quedó atrás. La presentación del equipo en FigJam también nombra la versión y enlaza al ZIP.
 
 ### Qué le falta al video respecto de la 0.5.0
 
@@ -72,7 +74,7 @@ ux-orquestador-vortex/                       monorepo (git)
 ## Fuentes de verdad
 
 - **Contenido del video:** `GUION.md`. Primero se cambia el guion; después `script.ts`, `theme.ts` y `Video.tsx`.
-- **Qué hace el Orquestador:** el plugin en `Orquestador de proyectos UX v1/plugins/project-orchestrator-ux/`; su historial, en `HISTORIAL.md`.
+- **Qué hace el Orquestador:** el plugin en `Orquestador de proyectos UX v1/plugins/project-orchestrator-ux/`; sus versiones, en `VERSIONES.md`.
 - **Estado de cada entregable:** `.project/project.yaml`.
 - **Vistas HTML de la documentación:** son derivadas de los `.md`; no se editan a mano.
 

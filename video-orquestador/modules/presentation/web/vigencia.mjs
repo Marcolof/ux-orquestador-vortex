@@ -1,5 +1,5 @@
 // Compara lo que cuenta el video con el plugin de hoy: versión, especialidades, casos de prueba y palabras de instrucciones.
-// También comprueba que la guía de instalación nombre la versión completa y la huella del ZIP que se entrega.
+// También comprueba que la guía de instalación nombre la versión completa y la huella del ZIP que se entrega, y que la página de versiones cuente la última.
 // Uso: npm run vigencia            avisa qué quedó atrás (termina con error si hay algo)
 //      npm run vigencia -- --cifras   además trae los números a datos.json; lo nuevo que haya que contar se escribe a mano
 import fs from "fs";
@@ -23,6 +23,14 @@ function guia() {
   return faltan;
 }
 
+// 6.5.0 figura como 6.5; 6.5.1, completa. La vista tiene que estar generada con ese texto.
+function versiones() {
+  const version = JSON.parse(fs.readFileSync(path.join(plugin, ".claude-plugin/plugin.json"), "utf8")).version.replace(/\.0$/, "");
+  const leer = (f) => fs.readFileSync(path.join(aqui, "../../documentation", f), "utf8");
+  if (leer("VERSIONES.md").match(/^## (\S+)/m)?.[1] !== version) return `Falta contar la ${version} arriba de todo en VERSIONES.md.`;
+  return leer("versiones.html").includes(`>${version}</h2>`) ? "" : "VERSIONES.md cambió: ejecutá node modules/documentation/build.mjs.";
+}
+
 export function vigencia() {
   if (!fs.existsSync(plugin)) return null;
   const palabras = fs.readdirSync(plugin, { recursive: true }).filter((f) => f.endsWith(".md"))
@@ -42,6 +50,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!r) { console.log("No está la carpeta del plugin; no se puede comparar."); process.exit(0); }
   const pendientes = guia();
   if (pendientes.length) { console.log("La guía de instalación quedó atrás:\n- " + pendientes.join("\n- ") + "\nSubí el ZIP a Drive y actualizá versión, link y huella."); process.exitCode = 1; }
+  const falta = versiones();
+  if (falta) { console.log(falta); process.exitCode = 1; }
   if (!r.cambios.length) { console.log(`El video está al día con la ${r.hoy.version}.`); process.exit(); }
   console.log("El video quedó atrás:\n- " + r.cambios.join("\n- ") + "\nRevisá también si la versión trae algo que haya que contar.");
   if (process.argv.includes("--cifras")) { fs.writeFileSync(archivo, JSON.stringify(r.hoy, null, 2) + "\n"); console.log("Números actualizados en datos.json. Falta reconstruir: npm run web:comparacion"); }

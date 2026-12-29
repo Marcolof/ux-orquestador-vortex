@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 
 function md(src) {
   const out = [];
@@ -46,17 +46,28 @@ function md(src) {
   return out.join("\n");
 }
 
+// VERSIONES.md: cada versión en su tarjeta, con la fecha y una etiqueta por tipo de cambio.
+const TIPOS = { Nuevo: "nuevo", Mejora: "mejora", Corrección: "correccion" };
+const tarjetas = (body) => body
+  .replace(/<h2>(.*?)<\/h2>\n<p>(.*?)<\/p>\n([\s\S]*?)(?=\n<h2>|$)/g, (_, v, fecha, resto) => {
+    const id = /^\d/.test(v) ? "v" + v.replace(/\./g, "-") : "anterior";
+    return `<section class="version" aria-labelledby="${id}"><header><h2 id="${id}">${v}</h2><p>${fecha}</p></header>\n${resto}</section>`;
+  })
+  .replace(/<li><strong>(Nuevo|Mejora|Corrección):<\/strong> (.)/g, (_, t, letra) => `<li><span class="tipo ${TIPOS[t]}">${t}</span><span>${letra.toUpperCase()}`)
+  .replace(/(<li><span class="tipo.*?)<\/li>/g, "$1</span></li>");
+
 // Cada .md de la carpeta genera su vista: GUION.md → guion.html, HISTORIAL.md → historial.html.
 for (const source of fs.readdirSync(dir).filter((f) => f.endsWith(".md"))) {
-  const body = md(fs.readFileSync(path.join(dir, source), "utf8"));
+  const versiones = source === "VERSIONES.md";
+  const body = (versiones ? tarjetas : String)(md(fs.readFileSync(path.join(dir, source), "utf8")));
   const title = (body.match(/<h1>(.*?)<\/h1>/) || [, source])[1].replace(/<[^>]+>/g, "");
   const out = source.replace(/\.md$/, "").toLowerCase() + ".html";
   fs.writeFileSync(path.join(dir, out), `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><link rel="stylesheet" href="docs.css"></head>
-<body><header class="bar"><a class="back" href="../../">← Volver al Hub</a><a href="./">Documentación</a></header>
-<main class="doc">${body}
-<p class="src">Vista derivada de <code>${source}</code>. Para cambiar el contenido, editar el .md y ejecutar <code>node modules/documentation/build.mjs</code>.</p></main></body></html>
+<body><header class="bar"><a class="back" href="../../">← Volver al Hub</a>${versiones ? "<span>Versiones</span>" : `<a href="./">Documentación</a>`}</header>
+<main class="doc${versiones ? " angosto" : ""}">${body}
+${versiones ? "" : `<p class="src">Vista derivada de <code>${source}</code>. Para cambiar el contenido, editar el .md y ejecutar <code>node modules/documentation/build.mjs</code>.</p>`}</main></body></html>
 `);
   console.log(`OK ${out} — ${title}`);
 }
