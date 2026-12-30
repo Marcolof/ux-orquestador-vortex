@@ -280,8 +280,8 @@ export const Comparacion: React.FC = () => {
           <div style={{ opacity: 1 - ida(t, TUTOR - 0.35, 0.35) }}>
             {["Decide los detalles", "Diseña y prueba", "Revisa el resultado", "Guarda lo que pediste"].map((r, i) => <div key={r} style={{ position: "absolute", left: 1050, top: pasoY(i) - 24, ...letra(44, K.tinta, 700), opacity: prog(t, AVANZA + 1 + i * 0.1, 0.6), zIndex: 5 }}>{r}</div>)}
             {[0, 1, 2, 3].map((i) => <Tilde key={i} t={t} a={hecho(i) + 0.3} x={1735} y={pasoY(i)} s={40} />)}
-            <div style={{ position: "absolute", left: 1050, top: pasoY(4) - 24 + 10 * prog(t, FRENA, 0.6), ...letra(44, K.tinta, 800), opacity: prog(t, AVANZA + 1.4, 0.6), zIndex: 5 }}>Borrar archivos</div>
-            <div style={{ position: "absolute", left: 1050, top: pasoY(4) + 54, ...letra(34, K.tinta, 600), opacity: prog(t, FRENA + 0.4, 0.5), zIndex: 5 }}>Siempre te pregunta antes</div>
+            <div style={{ position: "absolute", left: 1050, top: pasoY(4) - 24 + 10 * prog(t, FRENA, 0.6), ...letra(44, K.tinta, 800), opacity: prog(t, AVANZA + 1.4, 0.6), zIndex: 5 }}>Borrar tus archivos</div>
+            <div style={{ position: "absolute", left: 1050, top: pasoY(4) + 54, ...letra(34, K.tinta, 600), opacity: prog(t, FRENA + 0.4, 0.5), zIndex: 5 }}>Te pregunta antes</div>
             <div style={{ position: "absolute", left: 1720 - 48, width: 96, top: pasoY(4) + 38 - 34, textAlign: "center", ...letra(62, K.ambar, 800), opacity: prog(t, FRENA + 0.85, 0.3), zIndex: 5 }}>?</div>
           </div>
         )}

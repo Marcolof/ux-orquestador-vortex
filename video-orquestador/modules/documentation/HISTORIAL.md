@@ -60,6 +60,7 @@ Fuentes: los ZIP de cada versión, el historial de git del plugin y `evals/resul
 | 2026-12-29 | Guía de instalación en el Hub: descarga desde Drive y un prompt para copiar, que instala la 6.5 y apaga el orquestador anterior sin borrarlo. |
 | 2026-12-29 | La guía de instalación pasa a la 6.5.1: descarga, versión y comprobación del archivo. El video no cambia. |
 | 2026-12-29 | Página de versiones: qué cambió en cada una, separado de este historial. |
+| 2026-12-30 | El Hub pasa a la 6.6: guía de instalación, página de versiones y video. En el video cambian el número de versión y el texto sobre borrar archivos. |
 
 ## Gestión de cambios
 

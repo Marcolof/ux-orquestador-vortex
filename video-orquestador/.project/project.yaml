@@ -116,7 +116,7 @@ modules:
         provider: manual
         status: review
         freshness: current
-        depends_on: [plugin-ux-orquestador]   # última versión contada: 6.5.1
+        depends_on: [plugin-ux-orquestador]   # última versión contada: 6.6
         evidence: observed      # reconstruido comparando los ZIP de cada versión
         update_action: "En cada versión: sumarla arriba en VERSIONES.md y ejecutar build.mjs; npm run vigencia lo controla"
       - id: handoff
@@ -147,7 +147,7 @@ modules:
     provider: manual
     status: review
     freshness: current
-    depends_on: [plugin-ux-orquestador]   # versión, link de Drive y huella del ZIP: 6.5.1
+    depends_on: [plugin-ux-orquestador]   # versión, link de Drive y huella del ZIP: 6.6.0
     update_action: "En cada versión: subir el ZIP a Drive y actualizar versión, links y huella; npm run vigencia lo controla"
     verification: local-verified   # 2026-12-29: comandos del prompt probados en una configuración aislada
   presentation:
@@ -159,9 +159,9 @@ modules:
         path: modules/presentation/dist/comparacion/index.html
         audience: client
         provider: manual
-        status: review          # 2026-12-28: 1:23, 0.5 frente a 6.5, sólo ventajas; pendiente de revisión
+        status: review          # 2026-12-30: 1:23, 0.5 frente a 6.6, sólo ventajas; pendiente de revisión
         freshness: current
-        depends_on: [plugin-ux-orquestador]   # versión contada: 6.5
+        depends_on: [plugin-ux-orquestador]   # versión contada: 6.6
         update_action: "En cada versión del plugin: npm run vigencia, en modules/presentation"
         evidence: observed      # cifras contadas en las carpetas de ambos plugins
         note: "Fuente en src/comparacion/; se construye con npm run web:comparacion. Los sonidos se arman en la página con grabaciones CC0 (src/comparacion/sonido.ts y grabaciones/, los tics salen del movimiento de cada pieza; el resto lleva su tiempo escrito): si se mueve una escena, revisarlos; un MP4 no los llevaría. MP4 sin renderizar."

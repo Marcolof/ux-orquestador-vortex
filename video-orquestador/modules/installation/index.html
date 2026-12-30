@@ -24,14 +24,14 @@ ol{padding-left:22px;margin:0 0 16px}li{margin:0 0 8px}
 </style></head>
 <body><header class="bar"><a class="back" href="../../">← Volver al Hub</a><span>Instalación</span></header>
 <main class="doc">
-<h1>Instalar el Orquestador UX 6.5.1</h1>
+<h1>Instalar el Orquestador UX 6.6</h1>
 <p class="lead">Instala la versión nueva y apaga la anterior, sin borrar nada.</p>
 
 <section class="panel" aria-labelledby="con-claude">
 <h2 id="con-claude">Que lo haga Claude</h2>
 <p>Copiá el prompt y pegalo en una sesión de Claude Code.</p>
 <div class="head"><label for="prompt">Prompt de instalación</label><button type="button" id="copiar">Copiar prompt</button></div>
-<textarea id="prompt" readonly spellcheck="false">Instalá el plugin Orquestador UX 6.5.1 de VORTEX en mi cuenta de Claude Code y apagá el orquestador anterior. No borres nada y no toques otros plugins sin preguntarme. Si un paso falla, frená y explicame qué pasó.
+<textarea id="prompt" readonly spellcheck="false">Instalá el plugin Orquestador UX 6.6 de VORTEX en mi cuenta de Claude Code y apagá el orquestador anterior. No borres nada y no toques otros plugins sin preguntarme. Si un paso falla, frená y explicame qué pasó.
 
 1. Revisá qué tengo.
 - Ejecutá: claude plugin list --json
@@ -40,9 +40,9 @@ ol{padding-left:22px;margin:0 0 16px}li{margin:0 0 8px}
 - Comprobá que haya Node.js 18 o más nuevo (node --version). Si falta, avisame: sin Node, los controles de seguridad del plugin no funcionan. Se descarga de nodejs.org, versión LTS.
 
 2. Descargá el plugin.
-- Archivo: https://drive.google.com/uc?export=download&id=1S8Shb_FEkgnukXdNvUSuyprgLirH5Kq1
-- Guardalo como ux-orquestador-6.5.1.zip en mi carpeta de descargas.
-- Su SHA-256 tiene que ser 382f0fe069bfe5b3e991e96a99b7cb3ff45425e5d4809e7eed7791622af9fcc9. Si no coincide, no lo instales.
+- Archivo: https://drive.google.com/uc?export=download&id=1Gd0nabYJLXABHzOk-vabu9_m6e2eLhln
+- Guardalo como ux-orquestador-6.6.0.zip en mi carpeta de descargas.
+- Su SHA-256 tiene que ser fe456a4cdfff807a05348306ce56e475417a92917037643ea6713481e8169775. Si no coincide, no lo instales.
 
 3. Prepará la carpeta de instalación.
 - Usá la carpeta "vortex-ux" dentro de mi carpeta de usuario. Tiene que quedar ahí: Claude la usa para las próximas versiones.
@@ -62,7 +62,7 @@ ol{padding-left:22px;margin:0 0 16px}li{margin:0 0 8px}
 - Si está encendido "vortex-specs", no lo apagues: contame que trae otro orquestador UX que responde a los mismos pedidos, que apagarlo también apaga sus agentes de análisis funcional y QA, y preguntame qué prefiero.
 
 6. Comprobá y contame el resultado.
-- Ejecutá otra vez claude plugin list. Tiene que figurar ux-orquestador 6.5.1 encendido y project-orchestrator-ux apagado, o no figurar.
+- Ejecutá otra vez claude plugin list. Tiene que figurar ux-orquestador 6.6.0 encendido y project-orchestrator-ux apagado, o no figurar.
 - Decime en pocas líneas qué instalaste, qué apagaste y qué quedó pendiente.
 - Cerrá recordándome que abra una sesión nueva y escriba /ux-orquestador:ux-setup para terminar la configuración.</textarea>
 <p class="aviso" id="aviso" role="status"></p>
@@ -77,7 +77,7 @@ ol{padding-left:22px;margin:0 0 16px}li{margin:0 0 8px}
 <li>Dejá encendido <strong>Orquestador UX</strong> y apagá <strong>Project Orchestrator UX</strong>. Si ya tenías una versión anterior del nuevo, apagala también.</li>
 <li>Abrí una sesión nueva de Code y escribí <code>/ux-orquestador:ux-setup</code>.</li>
 </ol>
-<a class="btn" href="https://drive.google.com/file/d/1S8Shb_FEkgnukXdNvUSuyprgLirH5Kq1/view?usp=drive_link" target="_blank" rel="noopener">Descargar de Drive (ZIP)</a>
+<a class="btn" href="https://drive.google.com/file/d/1Gd0nabYJLXABHzOk-vabu9_m6e2eLhln/view?usp=drive_link" target="_blank" rel="noopener">Descargar de Drive (ZIP)</a>
 </section>
 
 <section class="panel" aria-labelledby="listo">

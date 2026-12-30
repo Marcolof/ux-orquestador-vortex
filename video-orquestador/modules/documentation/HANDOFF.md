@@ -2,8 +2,8 @@
 
 Traspaso para quien continúe este proyecto: qué hay, en qué estado está y cómo se trabaja.
 
-- **Fecha:** 2026-12-29
-- **Versión que se entrega:** video nuevo de la 6.5 (1:23), con efectos de sonido suaves que se pueden apagar. El video y el guion v0.4.0 se conservan como versión anterior.
+- **Fecha:** 2026-12-30
+- **Versión que se entrega:** video nuevo de la 6.6 (1:23), con efectos de sonido suaves que se pueden apagar. El video y el guion v0.4.0 se conservan como versión anterior.
 - **Recorrido y pendientes:** ver `historial.html` en esta misma documentación.
 
 ## Estado y alcance
@@ -16,11 +16,11 @@ El proyecto explica cómo funciona Project Orchestrator UX con un video de 2 min
 
 | Artefacto | Aprobación | Vigencia | Ubicación |
 |---|---|---|---|
-| Video nuevo: el anterior frente a la 6.5 | para revisar | vigente | `modules/presentation/dist/comparacion/index.html` |
-| Guía de instalación con prompt para copiar | para revisar | vigente (6.5.1) | `modules/installation/index.html` |
+| Video nuevo: el anterior frente a la 6.6 | para revisar | vigente | `modules/presentation/dist/comparacion/index.html` |
+| Guía de instalación con prompt para copiar | para revisar | vigente (6.6) | `modules/installation/index.html` |
 | Video explicativo (reproductor web) | para revisar | desactualizado: muestra la 0.4.0 | `modules/presentation/dist/index.html` |
 | Guion del video | para revisar | desactualizado: describe la 0.4.0 | `modules/documentation/GUION.md` |
-| Versiones del Orquestador | para revisar | vigente (6.5.1) | `modules/documentation/VERSIONES.md` |
+| Versiones del Orquestador | para revisar | vigente (6.6) | `modules/documentation/VERSIONES.md` |
 | Historial y roadmap | borrador | vigente | `modules/documentation/HISTORIAL.md` |
 | Hub | borrador | vigente | `index.html` |
 
@@ -28,7 +28,7 @@ Ningún artefacto está aprobado todavía.
 
 ### Cómo cambiar el video nuevo
 
-El código está en `modules/presentation/src/comparacion/`: `Comparacion.tsx` (escenas y textos), `piezas.tsx` (las piezas que se transforman, una por especialidad), `tiempo.ts` (duración, partes y ritmo) y `datos.json` (versión y cifras). El reproductor es `web/comparacion.tsx`. En `modules/presentation`, `npm run web:comparacion` lo reconstruye. Las cifras (1 a 12 especialidades, 22 a 65 casos, 19.900 a 16.800 palabras) se contaron en las carpetas de la 0.5.0 y la 6.5.
+El código está en `modules/presentation/src/comparacion/`: `Comparacion.tsx` (escenas y textos), `piezas.tsx` (las piezas que se transforman, una por especialidad), `tiempo.ts` (duración, partes y ritmo) y `datos.json` (versión y cifras). El reproductor es `web/comparacion.tsx`. En `modules/presentation`, `npm run web:comparacion` lo reconstruye. Las cifras (1 a 12 especialidades, 22 a 65 casos, 19.900 a 16.800 palabras) se contaron en las carpetas de la 0.5.0 y la 6.6.
 
 ### Cuándo revisarlo
 

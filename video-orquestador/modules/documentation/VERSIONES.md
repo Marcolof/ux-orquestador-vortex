@@ -4,6 +4,14 @@ Qué cambió en cada versión, de la más nueva a la más vieja. [Instalar la ú
 
 El primer número cambia cuando el orquestador es otro; el segundo, cuando suma algo o cambia su forma de trabajar; el tercero, cuando sólo corrige o ajusta.
 
+## 6.6
+30 de diciembre de 2026
+
+- **Mejora:** muchos menos pedidos de permiso. Editar en Figma, Jira o Confluence, instalar y guardar cambios en una rama propia dependen sólo de los permisos que cada persona ya dio en Claude.
+- **Mejora:** lo que ya autorizaste no se vuelve a preguntar en la misma conversación, si es lo mismo en el mismo lugar.
+- **Mejora:** los archivos auxiliares que Claude creó en la conversación los borra sin preguntar. Los tuyos, nunca.
+- **Corrección:** reconoce a Figma aunque el conector figure con otro nombre.
+
 ## 6.5.1
 29 de diciembre de 2026
 
